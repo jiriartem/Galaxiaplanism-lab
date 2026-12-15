@@ -1,0 +1,2 @@
+import {field,gaussian,blur} from '../lib/wave-field.js';import {seededRandom} from '../lib/runtime.js';
+export function simulate(w,h,p){const rng=seededRandom(42),a=field(w,h,(x,y)=>gaussian(x,y,.12)+.5*gaussian(x-.2,y+.1,.04));const b=blur(a,w,h,p.blur);return [a,Float32Array.from(b,v=>Math.max(0,v+p.noise*(rng()-.5)))]}
