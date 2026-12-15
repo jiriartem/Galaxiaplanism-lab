@@ -39,5 +39,17 @@
     "validation": "pending",
     "version": "0.1.0",
     "module": "models/differential-rotation.js"
+  },
+  {
+    "id": "M011",
+    "module": "models/observer-motion.js",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M017",
+    "module": "models/optical-screen.js",
+    "status": "implemented",
+    "validation": "pending"
   }
 ]
