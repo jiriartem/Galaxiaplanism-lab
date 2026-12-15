@@ -3,3 +3,6 @@ Laboratorio de reconstrucción inversa de imágenes. M001: esfera móvil y ocult
 
 ## M007
 Transporte semi-lagrangiano, difusión explícita (coeficiente 0–0.24), decaimiento exponencial y fuente circular móvil. Dos campos escalares con distinta persistencia; falso color posterior. Sin validación física ni comparación cuantitativa con REF-0002. Referencias locales. Exportación manual de ensayos.
+
+## M008–M010
+M008 integra emisividad anisótropa y absorción a lo largo de la línea visual; M009 compara una máscara de ausencia de emisores con absorción exponencial en dos coeficientes; M010 integra una fuente bilateral con transporte radial y rotación diferencial prescritos. Son modelos idealizados, no ajustes a datos ni validaciones físicas. La interfaz compartida exporta parámetros y PNG; catalogación de ensayos manual.
