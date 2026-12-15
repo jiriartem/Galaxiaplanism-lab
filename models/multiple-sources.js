@@ -1,0 +1,2 @@
+import {field,gaussian} from '../lib/wave-field.js';
+export function simulate(w,h,p){const make=s=>field(w,h,(x,y)=>{let v=0;for(let i=0;i<p.count;i++){const a=2*Math.PI*i/p.count+p.phase;v+=gaussian(x-p.radius*Math.cos(a),y-p.radius*Math.sin(a),s)}return v/p.count});return [make(p.width),make(p.width*2)]}
