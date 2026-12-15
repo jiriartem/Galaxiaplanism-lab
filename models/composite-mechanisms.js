@@ -1,0 +1,2 @@
+import {simulate as waves} from './wave-superposition.js';import {simulate as sources} from './multiple-sources.js';import {blur} from '../lib/wave-field.js';
+export function simulate(w,h,p){const [a,b]=waves(w,h,{separation:p.radius,frequency:p.frequency,phase:p.phase});const [c,d]=sources(w,h,{count:3,radius:p.radius,width:.09,phase:p.phase});return [blur(Float32Array.from(a,(v,i)=>v*c[i]),w,h,p.blur),blur(Float32Array.from(b,(v,i)=>v*d[i]),w,h,p.blur)]}
