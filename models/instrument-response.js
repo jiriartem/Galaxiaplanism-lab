@@ -1,0 +1,2 @@
+import {field,gaussian,blur} from '../lib/wave-field.js';
+export function simulate(w,h,p){const a=field(w,h,(x,y)=>gaussian(x,y,.025)+.6*gaussian(x-p.offset,y,.025));const make=f=>field(w,h,(x,y)=>{const r=Math.hypot(x,y)*f;const q=r===0?1:Math.sin(r)/r;return q*q});return [blur(a,w,h,p.blur),make(p.frequency)]}
