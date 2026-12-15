@@ -1,0 +1,2 @@
+import {field} from '../lib/wave-field.js';
+export function simulate(w,h,p){const make=f=>field(w,h,(x,y)=>{const a=Math.hypot(x-p.separation,y),b=Math.hypot(x+p.separation,y);return (Math.cos(f*a)+Math.cos(f*b+p.phase))**2/4});return [make(p.frequency),make(p.frequency*1.2)]}
