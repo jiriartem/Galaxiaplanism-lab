@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {machine,analysisGraph} from '../lib/state-machine.js';
+import {runModel,seededRandom} from '../lib/runtime.js';
+import {bresenham} from '../lib/bresenham.js';
+import {bestResponses} from '../lib/nash.js';
+import {models} from '../demo/models.js';
+test('state lifecycle and illegal transitions',()=>{const m=machine('idle',analysisGraph);assert.throws(()=>m.go('running'));for(const s of ['loading','ready','running','stopping','cancelled','running','error','loading','ready','running','done'])m.go(s);assert.equal(m.state,'done')});
+test('runtime rejects malformed and nonfinite channels',()=>{assert.throws(()=>runModel({run:()=>[[NaN],[0]]},1,1,{}));assert.throws(()=>runModel({run:()=>[[0],[0]]},2,2,{}));assert.throws(()=>runModel({run:()=>null},1,1,{}))});
+test('seed reproducibility',()=>{const a=seededRandom(42),b=seededRandom(42);for(let i=0;i<100;i++)assert.equal(a(),b())});
+test('Bresenham all octants and zero length',()=>{for(const x of [-4,0,4])for(const y of [-3,0,3]){const p=bresenham(0,0,x,y);assert.deepEqual(p[0],[0,0]);assert.deepEqual(p.at(-1),[x,y]);assert.equal(p.length,Math.max(Math.abs(x),Math.abs(y))+1)}});
+test('Nash equilibrium verified',()=>{const r=bestResponses([{initial:0,actions:[0,1]},{initial:0,actions:[0,1]}],(i,s)=>(s[i]-1)**2);assert.equal(r.equilibrium,true);assert.deepEqual(r.state,[1,1])});
+for(const [id,m] of Object.entries(models))test(id+' finite channels',()=>{runModel(m,32,32,m.params)});
