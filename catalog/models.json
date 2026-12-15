@@ -12,5 +12,26 @@
     "module": "models/medium-memory.js",
     "status": "implemented",
     "validation": "pending"
+  },
+  {
+    "id": "M008",
+    "hypothesis": "Superposición de profundidades y proyecciones",
+    "reference": "REF-0003",
+    "status": "planned",
+    "validation": "pending"
+  },
+  {
+    "id": "M009",
+    "hypothesis": "Absorción selectiva frente a ausencia de emisores",
+    "reference": "REF-0004",
+    "status": "planned",
+    "validation": "pending"
+  },
+  {
+    "id": "M010",
+    "hypothesis": "Rotación diferencial, propagación radial y memoria",
+    "reference": "REF-0005",
+    "status": "planned",
+    "validation": "pending"
   }
 ]
