@@ -1,0 +1,66 @@
+# Referencias científicas y técnicas
+
+Registro retrospectivo y prospectivo. Una cita no implica que se haya copiado código ni que la fuente avale las hipótesis del laboratorio. No se han importado datos ni código externo en esta revisión. Las licencias de reutilización se verifican antes de incorporar material. Las referencias de imágenes se mantienen separadas.
+
+## BIB-001 — Algorithm for Computer Control of a Digital Plotter
+J. E. Bresenham (1965). [Fuente](https://doi.org/10.1147/SJ.41.0025). Consulta: 2026-12-15.
+
+- Relación: fundamento
+- Ámbito: lib/bresenham.js; players/
+- Nota: Rasterización; no ley de propagación.
+
+## BIB-002 — Equilibrium Points in N-Person Games
+J. F. Nash (1950). [Fuente](https://doi.org/10.1073/pnas.36.1.48). Consulta: 2026-12-15.
+
+- Relación: fundamento
+- Ámbito: lib/nash.js; players/
+- Nota: Equilibrio estratégico; no estabilidad orbital.
+
+## BIB-003 — Bresenham's algorithm
+NIST. [Fuente](https://xlinux.nist.gov/dads/HTML/bresenham.html). Consulta: 2026-12-15.
+
+- Relación: consulta técnica
+- Ámbito: lib/bresenham.js
+- Nota: Comparar rasterización y supercover.
+
+## BIB-004 — Morphological Properties
+Photutils contributors. [Fuente](https://docs.astropy.org/projects/photutils/en/stable/user_guide/morphology.html). Consulta: 2026-12-15.
+
+- Relación: contraste futuro
+- Ámbito: lib/image-metrics.js
+- Nota: Momentos, orientación, Gini y fondo.
+
+## BIB-005 — Overview
+Photutils contributors. [Fuente](https://docs.astropy.org/projects/photutils/en/latest/getting_started/overview.html). Consulta: 2026-12-15.
+
+- Relación: desarrollo futuro
+- Ámbito: M001; M011; M017
+- Nota: PSF, fuentes sintéticas y fotometría.
+
+## BIB-006 — Image metrics
+scikit-image contributors. [Fuente](https://scikit-image.org/docs/stable/api/skimage.metrics.html). Consulta: 2026-12-15.
+
+- Relación: contraste futuro
+- Ámbito: analysis/
+- Nota: SSIM, NRMSE y otras métricas; no implementadas por esta cita.
+
+## BIB-007 — Data Archive
+NASA HEASARC. [Fuente](https://heasarc.gsfc.nasa.gov/docs/archive.html). Consulta: 2026-12-15.
+
+- Relación: datos futuros
+- Ámbito: catalog/; analysis/
+- Nota: Datos observacionales; verificar metadatos y condiciones por misión.
+
+## BIB-008 — Fluid Simulation for Computer Graphics, 2nd ed.
+Robert Bridson (2016). [Fuente](https://www.routledge.com/Fluid-Simulation-for-Computer-Graphics-Second-Edition-2nd-Edition/Bridson/p/book/9781315266008). Consulta: 2026-12-15.
+
+- Relación: consulta técnica
+- Ámbito: M007; lib/advection.js; lib/diffusion.js
+- Nota: Referencia bibliográfica y temario consultados; no libro completo.
+
+## BIB-009 — Image quality assessment: From error visibility to structural similarity
+Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://scikit-image.org/docs/stable/auto_examples/transform/plot_ssim.html). Consulta: 2026-12-15.
+
+- Relación: contraste futuro
+- Ámbito: analysis/
+- Nota: Referencia secundaria consultada; artículo original pendiente.
