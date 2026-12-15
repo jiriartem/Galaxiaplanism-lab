@@ -51,5 +51,68 @@
     "module": "models/optical-screen.js",
     "status": "implemented",
     "validation": "pending"
+  },
+  {
+    "id": "M018",
+    "name": "Superposición de ondas",
+    "hypothesis": "Interferencia de dos fuentes coherentes",
+    "module": "models/wave-superposition.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M019",
+    "name": "Respuesta instrumental",
+    "hypothesis": "Desenfoque gaussiano y patrón sinc² ilustrativo",
+    "module": "models/instrument-response.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M020",
+    "name": "Síntesis armónica",
+    "hypothesis": "Reconstrucción sintética por armónicos, no FFT inversa de una imagen",
+    "module": "models/fourier-reconstruction.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M021",
+    "name": "Ruido y resolución",
+    "hypothesis": "Fuentes con desenfoque y ruido reproducible",
+    "module": "models/noise-resolution.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M022",
+    "name": "Geometría cuadriculada",
+    "hypothesis": "Comparación de un anillo con dos discretizaciones",
+    "module": "models/grid-geometry.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M023",
+    "name": "Fuentes múltiples",
+    "hypothesis": "Superposición de emisores gaussianos",
+    "module": "models/multiple-sources.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M024",
+    "name": "Mecanismos combinados",
+    "hypothesis": "Interferencia modulada por emisores y desenfoque",
+    "module": "models/composite-mechanisms.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
   }
 ]
