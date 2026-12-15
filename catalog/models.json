@@ -17,21 +17,27 @@
     "id": "M008",
     "hypothesis": "Superposición de profundidades y proyecciones",
     "reference": "REF-0003",
-    "status": "planned",
-    "validation": "pending"
+    "status": "implemented",
+    "validation": "pending",
+    "version": "0.1.0",
+    "module": "models/depth-projection.js"
   },
   {
     "id": "M009",
     "hypothesis": "Absorción selectiva frente a ausencia de emisores",
     "reference": "REF-0004",
-    "status": "planned",
-    "validation": "pending"
+    "status": "implemented",
+    "validation": "pending",
+    "version": "0.1.0",
+    "module": "models/selective-absorption.js"
   },
   {
     "id": "M010",
     "hypothesis": "Rotación diferencial, propagación radial y memoria",
     "reference": "REF-0005",
-    "status": "planned",
-    "validation": "pending"
+    "status": "implemented",
+    "validation": "pending",
+    "version": "0.1.0",
+    "module": "models/differential-rotation.js"
   }
 ]
