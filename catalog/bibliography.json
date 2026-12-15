@@ -1,0 +1,101 @@
+[
+  {
+    "id": "BIB-001",
+    "author": "J. E. Bresenham (1965)",
+    "title": "Algorithm for Computer Control of a Digital Plotter",
+    "url": "https://doi.org/10.1147/SJ.41.0025",
+    "relation": "fundamento",
+    "scope": "lib/bresenham.js; players/",
+    "note": "Rasterización; no ley de propagación.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-002",
+    "author": "J. F. Nash (1950)",
+    "title": "Equilibrium Points in N-Person Games",
+    "url": "https://doi.org/10.1073/pnas.36.1.48",
+    "relation": "fundamento",
+    "scope": "lib/nash.js; players/",
+    "note": "Equilibrio estratégico; no estabilidad orbital.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-003",
+    "author": "NIST",
+    "title": "Bresenham's algorithm",
+    "url": "https://xlinux.nist.gov/dads/HTML/bresenham.html",
+    "relation": "consulta técnica",
+    "scope": "lib/bresenham.js",
+    "note": "Comparar rasterización y supercover.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-004",
+    "author": "Photutils contributors",
+    "title": "Morphological Properties",
+    "url": "https://docs.astropy.org/projects/photutils/en/stable/user_guide/morphology.html",
+    "relation": "contraste futuro",
+    "scope": "lib/image-metrics.js",
+    "note": "Momentos, orientación, Gini y fondo.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-005",
+    "author": "Photutils contributors",
+    "title": "Overview",
+    "url": "https://docs.astropy.org/projects/photutils/en/latest/getting_started/overview.html",
+    "relation": "desarrollo futuro",
+    "scope": "M001; M011; M017",
+    "note": "PSF, fuentes sintéticas y fotometría.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-006",
+    "author": "scikit-image contributors",
+    "title": "Image metrics",
+    "url": "https://scikit-image.org/docs/stable/api/skimage.metrics.html",
+    "relation": "contraste futuro",
+    "scope": "analysis/",
+    "note": "SSIM, NRMSE y otras métricas; no implementadas por esta cita.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-007",
+    "author": "NASA HEASARC",
+    "title": "Data Archive",
+    "url": "https://heasarc.gsfc.nasa.gov/docs/archive.html",
+    "relation": "datos futuros",
+    "scope": "catalog/; analysis/",
+    "note": "Datos observacionales; verificar metadatos y condiciones por misión.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-008",
+    "author": "Robert Bridson (2016)",
+    "title": "Fluid Simulation for Computer Graphics, 2nd ed.",
+    "url": "https://www.routledge.com/Fluid-Simulation-for-Computer-Graphics-Second-Edition-2nd-Edition/Bridson/p/book/9781315266008",
+    "relation": "consulta técnica",
+    "scope": "M007; lib/advection.js; lib/diffusion.js",
+    "note": "Referencia bibliográfica y temario consultados; no libro completo.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-009",
+    "author": "Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004)",
+    "title": "Image quality assessment: From error visibility to structural similarity",
+    "url": "https://scikit-image.org/docs/stable/auto_examples/transform/plot_ssim.html",
+    "relation": "contraste futuro",
+    "scope": "analysis/",
+    "note": "Referencia secundaria consultada; artículo original pendiente.",
+    "accessed": "2026-12-15",
+    "reuseLicense": null
+  }
+]
