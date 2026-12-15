@@ -1,1 +1,16 @@
-[{"id":"M001","version":"0.1.0","module":"models/moving-sphere.js","status":"implemented","validation":"pending"}]
+[
+  {
+    "id": "M001",
+    "version": "0.1.0",
+    "module": "models/moving-sphere.js",
+    "status": "implemented",
+    "validation": "pending"
+  },
+  {
+    "id": "M007",
+    "version": "0.1.0",
+    "module": "models/medium-memory.js",
+    "status": "implemented",
+    "validation": "pending"
+  }
+]
