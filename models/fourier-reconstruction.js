@@ -1,0 +1,2 @@
+import {field} from '../lib/wave-field.js';
+export function simulate(w,h,p){const make=n=>field(w,h,(x,y)=>{let a=0;for(let k=1;k<=n;k++){a+=Math.cos(2*Math.PI*k*(x*Math.cos(p.angle)+y*Math.sin(p.angle))+p.phase)/k}return (a/(1+Math.log(n)))**2});return [make(p.harmonics),make(Math.max(1,Math.floor(p.harmonics/2)))]}
