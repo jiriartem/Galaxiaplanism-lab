@@ -1,0 +1,2 @@
+import {field} from '../lib/wave-field.js';
+export function simulate(w,h,p){const make=n=>field(w,h,(x,y)=>{const u=Math.round(x*n)/n,v=Math.round(y*n)/n;return Math.exp(-(((Math.hypot(u,v)-p.radius)/p.width)**2))});return [make(p.grid),make(Math.max(w,h)*4)]}
