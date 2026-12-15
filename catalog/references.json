@@ -12,5 +12,29 @@
     "identity": null,
     "captureMetadata": null,
     "status": "local-only"
+  },
+  {
+    "id": "REF-0003",
+    "description": "Superposición aparente y estructura alargada",
+    "file": null,
+    "identity": null,
+    "captureMetadata": null,
+    "status": "local-only"
+  },
+  {
+    "id": "REF-0004",
+    "description": "Déficit central de fuentes visibles",
+    "file": null,
+    "identity": null,
+    "captureMetadata": null,
+    "status": "local-only"
+  },
+  {
+    "id": "REF-0005",
+    "description": "Estructura espiral y centro alargado",
+    "file": null,
+    "identity": null,
+    "captureMetadata": null,
+    "status": "local-only"
   }
 ]
