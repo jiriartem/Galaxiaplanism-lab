@@ -1,0 +1,2 @@
+import {position} from '../lib/motion.js';import {inside} from '../lib/geometry.js';import {integrate} from '../lib/exposure.js';
+export function simulate(bg,w,h,p){const centers=Array.from({length:p.samples},(_,t)=>position(t/p.samples*2*Math.PI*p.cycles,p.amplitude,p.mode));const sample=(i,t)=>{const [x,y]=centers[t];return bg[i]*(inside(i%w,Math.floor(i/w),w/2+x,h/2+y,p.radius)?1-p.opacity:1)};return {instant:Float32Array.from(bg,(_,i)=>sample(i,0)),raw:integrate(p.samples,bg.length,sample)};}
