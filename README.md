@@ -6,3 +6,11 @@ Transporte semi-lagrangiano, difusión explícita (coeficiente 0–0.24), decaim
 
 ## M008–M010
 M008 integra emisividad anisótropa y absorción a lo largo de la línea visual; M009 compara una máscara de ausencia de emisores con absorción exponencial en dos coeficientes; M010 integra una fuente bilateral con transporte radial y rotación diferencial prescritos. Son modelos idealizados, no ajustes a datos ni validaciones físicas. La interfaz compartida exporta parámetros y PNG; catalogación de ensayos manual.
+
+
+## Referencias y atribución
+
+- [Bibliografía científica y técnica](research/BIBLIOGRAPHY.md)
+- [Catálogo estructurado de citas](catalog/bibliography.json)
+
+Las referencias distinguen fundamento, consulta técnica y futuras comparaciones. No constituyen validación física de los modelos.
