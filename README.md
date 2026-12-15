@@ -1,0 +1,2 @@
+# Galaxiaplanismo Lab
+Laboratorio de reconstrucción inversa de imágenes. M001: esfera móvil y ocultación de un fondo sintético. El falso color se aplica después de integrar las muestras. No implica bandas físicas ni plausibilidad astronómica demostrada. REF-0001 se conserva localmente hasta aclarar derechos. Ejecutar mediante GitHub Pages o `python -m http.server 8000`. Registrar ensayos exitosos y fallidos.
