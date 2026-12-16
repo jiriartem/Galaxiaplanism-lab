@@ -71,3 +71,8 @@ Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://sc
 - [OpenStax · Dispersion](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion). Explicación física de la dispersión. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
 - [OpenStax · Wave optics](https://openstax.org/books/college-physics-2e/pages/27-introduction-to-wave-optics). Interferencia y difracción; no valida la hipótesis orbital. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
 - [NIST DLMF §4.24](https://dlmf.nist.gov/4.24). Series de funciones trigonométricas inversas. Ámbito: pi/.
+
+## Espacio-tiempo y espacios de estados
+
+- [Einstein Online](https://www.einstein-online.info/en/), Instituto Max Planck: divulgación de relatividad. Ámbito: dimensions/.
+- [BIPM, SI Brochure](https://www.bipm.org/en/publications/si-brochure): constantes definitorias y unidades. Ámbito: dimensions/.
