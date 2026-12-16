@@ -76,3 +76,5 @@ Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://sc
 
 - [Einstein Online](https://www.einstein-online.info/en/), Instituto Max Planck: divulgación de relatividad. Ámbito: dimensions/.
 - [BIPM, SI Brochure](https://www.bipm.org/en/publications/si-brochure): constantes definitorias y unidades. Ámbito: dimensions/.
+
+- [NIST DLMF §1.8: Fourier Series](https://dlmf.nist.gov/1.8). Descomposición y convergencia de series de Fourier. Ámbito: dimensions/.
