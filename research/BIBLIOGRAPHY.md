@@ -78,3 +78,9 @@ Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://sc
 - [BIPM, SI Brochure](https://www.bipm.org/en/publications/si-brochure): constantes definitorias y unidades. Ámbito: dimensions/.
 
 - [NIST DLMF §1.8: Fourier Series](https://dlmf.nist.gov/1.8). Descomposición y convergencia de series de Fourier. Ámbito: dimensions/.
+
+## Geometría y medición del tiempo
+- [MacTutor: Euclid](https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/).
+- [MathWorld: Euclidean Space](https://mathworld.wolfram.com/EuclideanSpace.html).
+- [NIST Time and Frequency Division](https://www.nist.gov/pml/time-and-frequency-division).
+- [BIPM SI Brochure](https://www.bipm.org/en/publications/si-brochure).
