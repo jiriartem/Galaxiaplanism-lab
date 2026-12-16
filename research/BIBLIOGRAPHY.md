@@ -64,3 +64,10 @@ Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://sc
 - Relación: contraste futuro
 - Ámbito: analysis/
 - Nota: Referencia secundaria consultada; artículo original pendiente.
+
+## Propagación y representación
+
+- [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
+- [OpenStax · Dispersion](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion). Explicación física de la dispersión. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
+- [OpenStax · Wave optics](https://openstax.org/books/college-physics-2e/pages/27-introduction-to-wave-optics). Interferencia y difracción; no valida la hipótesis orbital. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
+- [NIST DLMF §4.24](https://dlmf.nist.gov/4.24). Series de funciones trigonométricas inversas. Ámbito: pi/.
