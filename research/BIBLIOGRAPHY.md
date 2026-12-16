@@ -84,3 +84,14 @@ Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://sc
 - [MathWorld: Euclidean Space](https://mathworld.wolfram.com/EuclideanSpace.html).
 - [NIST Time and Frequency Division](https://www.nist.gov/pml/time-and-frequency-division).
 - [BIPM SI Brochure](https://www.bipm.org/en/publications/si-brochure).
+
+## Sesgos, procedencia y naturaleza
+- [Margaret W. Rossiter (1993), The Matthew Matilda Effect in Science](https://doi.org/10.1177/030631293023002004).
+- [MacTutor: Hipatia de Alejandría](https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/).
+- [MacTutor: Madhava y la escuela de Kerala](https://mathshistory.st-andrews.ac.uk/Projects/Pearce/chapter-18/).
+- [Harvard–Smithsonian: cuadernos de Henrietta Swan Leavitt](https://transcription.si.edu/projects/cfa/9691).
+- [Marie Dacke, Emily Baird et al. (2013), Dung beetles use the Milky Way for orientation](https://pubmed.ncbi.nlm.nih.gov/23352694/).
+- [The Role of Astronomy in Australian Indigenous Knowledge (2025)](https://doi.org/10.1093/oxfordhb/9780197607695.013.17).
+- [APS: Chien-Shiung Wu y la violación de paridad](https://www.aps.org/apsnews/2022/09/lee-yang-parity).
+
+Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber leído todos los textos completos. Revisión inicial, no exhaustiva.
