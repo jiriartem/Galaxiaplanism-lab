@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M025 · El observador en movimiento | Galaxiaplanismo Lab</title>
+<link rel="stylesheet" href="../style/lab.css">
+<style>
+*{box-sizing:border-box}html body{max-width:1180px}h1{margin:.4em 0 0}p{margin:.3em 0 1em}
+nav,.bar,.modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{justify-content:space-between;font-size:.88rem}
+.stage{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px 0}
+figure{margin:0;position:relative;background:#070d1b;border-radius:14px;overflow:hidden}
+figure:first-child{grid-row:span 2}canvas{display:block;width:100%;height:100%;position:absolute}
+figure:first-child{aspect-ratio:1.55}figcaption{position:absolute;top:10px;left:14px;color:#bfd6ec!important;font-size:.84rem;pointer-events:none}
+#reading{position:absolute;bottom:10px;left:14px;color:#86efda;font:13px monospace}
+button{color:inherit;background:var(--panel);border:1px solid var(--line);font:inherit;font-size:.9rem;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true],#send{background:var(--ink);color:var(--surface)}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin:12px 0;border-block:1px solid var(--line)}
+input{width:100%;display:block;margin:8px 0}output{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600}
+@media(max-width:740px){.stage{grid-template-columns:1fr 1fr}figure:first-child{grid-column:span 2;aspect-ratio:1.15}figure:not(:first-child){aspect-ratio:1.1}.sliders{grid-template-columns:1fr 1fr}button{padding:7px 11px}figcaption{font-size:.74rem;top:5px;left:8px}}
+</style></head>
+<body><nav><a href="../index.html">← Galaxiaplanismo Lab</a><small>M025 · Perspectiva 3D</small></nav>
+<h1>El observador en movimiento</h1>
+<p>¿Puede parecer que una galaxia gira aunque sus estrellas permanezcan fijas?</p>
+<div class="modes" aria-label="Movimiento del sistema">
+<button data-mode="0">A · Todo fijo</button><button data-mode="1">B · Solo observador</button>
+<button data-mode="2">C · Solo galaxia</button><button data-mode="3">D · Ambos</button>
+</div>
+<div class="stage">
+<figure><canvas id="sky" aria-label="Proyección de la galaxia"></canvas><figcaption>01 / Cielo aparente</figcaption><span id="reading"></span></figure>
+<figure><canvas id="topView" aria-label="Órbita vista desde arriba"></canvas><figcaption>02 / Planta · XY</figcaption></figure>
+<figure><canvas id="side" aria-label="Altura del observador"></canvas><figcaption>03 / Perfil · XZ</figcaption></figure>
+</div>
+<div class="bar"><button id="pause">Pausa</button><button id="reset">Reiniciar</button>
+<button id="png">Guardar PNG</button><button id="json">Parámetros JSON</button><button id="send">Enviar al analizador →</button></div>
+<div class="sliders" id="sliders"></div>
+<p>El punto verde es el observador. En el modo B, mira el perfil cuando cruza el plano del disco. La galaxia se ve de canto mientras la planta permanece fija.</p>
+<small>O · mover o detener el observador &nbsp; G · girar o detener la galaxia &nbsp; ↑ ↓ · amplitud &nbsp; + − · zoom &nbsp; R · reiniciar</small>
+<details><summary>Geometría y límites del modelo</summary>
+<p>La cámara apunta al centro dorado desde (R cos t, R sen t, 3 + h sen 3t). Cada estrella se proyecta dividiendo sus coordenadas de cámara por su profundidad. Las tres vistas comparten 4.500 puntos de semilla fija. El zoom afecta solo al cielo aparente.</p>
+<p>Las distancias son arbitrarias y el giro es rígido. Es un experimento geométrico sin gravedad ni propagación de luz. El analizador compara una captura cuadrada sin rótulos con mapas sintéticos de densidad. Una semejanza visual admite distintas explicaciones.</p>
+<a href="https://github.com/jiriartem/C_sharpGalaxiaPlanism_emulator">Versión de escritorio en C#</a></details>
+<script type="module" src="./moving-observer.js"></script></body></html>
