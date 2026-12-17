@@ -1,4 +1,4 @@
-import {defaults,eye,project} from '../models/moving-observer.js';
+import {defaults,eye,simulate,paintGalaxy} from '../models/moving-observer.js?v=2';
 import {downloadJSON} from '../lib/runtime.js';
 
 const $=id=>document.getElementById(id);
@@ -45,7 +45,7 @@ window.addEventListener('keydown',e=>{
 
 function surface(canvas,resize=true){
   if(resize){
-    const scale=Math.min(2,window.devicePixelRatio||1);
+    const scale=Math.min(2,window.devicePixelRatio||1,640/Math.max(1,canvas.clientWidth));
     const w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   }
@@ -74,15 +74,15 @@ function draw(capture=false){
   if(capture)canvas.width=canvas.height=900;
   const {ctx:c,w,h}=surface(canvas,!capture);
   const refs=capture?[]:[reference($('topView'),1),reference($('side'),2)];
-  const size=Math.max(1.3,w/380);
-  project(p,(u,v,x,y,z,i)=>{
-    c.fillStyle=i%9===0?'#ffdda0':i%4===0?'#ffffff':'#709fffbb';
-    c.fillRect(w*(.5+u),h/2-w*v,size,size);
+  if(!w||!h)return canvas;
+  const [warm,blue]=simulate(w,h,p,capture?null:(x,y,z)=>{
     for(const ref of refs)ref.plot(x,y,z);
   });
+  const image=c.createImageData(w,h);
+  paintGalaxy(image,warm,blue);
+  c.putImageData(image,0,0);
   refs.forEach(r=>r.finish());
   if(!capture){
-    dot(c,w/2,h/2,size*2,'#ffcb71');
     $('reading').textContent='Z = '+eye(p)[2].toFixed(2)+'  ·  '+(Math.atan2(eye(p)[2],p.radius)*180/Math.PI).toFixed(1)+'°';
   }
   return canvas;
@@ -91,7 +91,7 @@ $('png').onclick=()=>{
   const link=document.createElement('a');
   link.href=draw(true).toDataURL();link.download='M025.png';link.click();
 };
-$('json').onclick=()=>downloadJSON({model:'M025',version:'0.1.0',seed:42,mode,paused,params:p},'M025.json');
+$('json').onclick=()=>downloadJSON({model:'M025',version:'0.2.0',seed:42,mode,paused,params:p},'M025.json');
 $('send').onclick=()=>{
   try{
     sessionStorage.setItem('lab.M025',draw(true).toDataURL());
@@ -99,6 +99,7 @@ $('send').onclick=()=>{
   }catch{alert('No se pudo transferir la imagen. Guarda el PNG y ábrelo en el analizador.')}
 };
 function frame(now){
+  if(now-last<33){requestAnimationFrame(frame);return}
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(mode&&!paused){
     if(mode&1)p.orbit+=dt*p.speed;
