@@ -1,5 +1,5 @@
 import {paintGalaxy} from '../models/moving-observer.js?v=2';
-import {models} from '../demo/models.js';
+import {models} from '../demo/models.js?v=25b';
 import {runModel,downloadJSON} from '../lib/runtime.js';
 import {render} from '../lib/filters.js';
 import {simulate as depth} from '../models/depth-projection.js';
