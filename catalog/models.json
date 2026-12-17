@@ -123,5 +123,14 @@
     "version": "0.1.0",
     "status": "implemented",
     "validation": "pending"
+  },
+  {
+    "id": "M026",
+    "name": "La estela de una esfera fija",
+    "hypothesis": "La exposición acumulada registra el movimiento aparente de una fuente fija al desplazarse la cámara.",
+    "module": "models/observer-halo.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
   }
 ]
