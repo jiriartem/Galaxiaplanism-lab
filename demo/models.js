@@ -1,3 +1,4 @@
+import {simulate as M025, defaults as cameraDefaults} from '../models/moving-observer.js';
 import {simulate as M018} from '../models/wave-superposition.js';
 import {simulate as M019} from '../models/instrument-response.js';
 import {simulate as M020} from '../models/fourier-reconstruction.js';
@@ -21,4 +22,12 @@ M021:{...{"name":"Ruido y resolución","description":"Fuentes con desenfoque y r
 M022:{...{"name":"Geometría cuadriculada","description":"Comparación de un anillo con dos discretizaciones","params":{"grid":12,"radius":0.25,"width":0.025},"controls":[["grid","Divisiones",4,64,1],["radius","Radio relativo",0.05,0.4,0.01],["width","Grosor relativo",0.01,0.1,0.005]],"ref":null},run:M022},
 M023:{...{"name":"Fuentes múltiples","description":"Superposición de emisores gaussianos","params":{"count":5,"radius":0.25,"width":0.05,"phase":0},"controls":[["count","Fuentes",1,16,1],["radius","Radio relativo",0.05,0.4,0.01],["width","Anchura",0.01,0.2,0.01],["phase","Orientación",0,6.28,0.05]],"ref":null},run:M023},
 M024:{...{"name":"Mecanismos combinados","description":"Interferencia modulada por emisores y desenfoque","params":{"radius":0.2,"frequency":65,"phase":0,"blur":1},"controls":[["radius","Radio relativo",0.05,0.4,0.01],["frequency","Frecuencia",5,150,1],["phase","Fase",0,6.28,0.05],["blur","Desenfoque (px)",0.2,3,0.1]],"ref":null},run:M024}});
-export const phenomena=[['Ocultación y ausencia de luz',['M001','M009']],['Halos y estelas',['M007','M008','M001']],['Espirales y rotación',['M010','M007']],['Estructuras superpuestas',['M008','M009']],['Movimiento del observador',['M011','M001']],['Transformación óptica',['M017','M009','M008']],['Ondas y óptica',['M018','M019','M020']],['Ruido y geometría',['M021','M022']],['Fuentes y composición',['M023','M024']],['Todos los fenómenos',Object.keys(models)]];
+models.M025={
+  name:'El observador en movimiento',description:'Proyección de un disco espiral desde una órbita con oscilación vertical',ref:null,
+  params:{...cameraDefaults},
+  controls:[['orbit','Fase orbital',0,6.28,.01],['spin','Giro del disco',0,6.28,.01],
+    ['height','Amplitud vertical',0,8,.5],['radius','Radio orbital',8,30,.5],
+    ['arms','Brazos',1,8,1],['zoom','Zoom',.5,2,.1]],
+  run:M025
+};
+export const phenomena=[['Ocultación y ausencia de luz',['M001','M009']],['Halos y estelas',['M007','M008','M001']],['Espirales y rotación',['M010','M025','M007']],['Estructuras superpuestas',['M008','M009']],['Movimiento del observador',['M011','M025','M001']],['Transformación óptica',['M017','M009','M008']],['Ondas y óptica',['M018','M019','M020']],['Ruido y geometría',['M021','M022']],['Fuentes y composición',['M023','M024']],['Todos los fenómenos',Object.keys(models)]];
