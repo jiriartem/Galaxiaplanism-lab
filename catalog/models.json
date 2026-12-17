@@ -114,5 +114,14 @@
     "version": "0.1.0",
     "status": "implemented",
     "validation": "pending"
+  },
+  {
+    "id": "M025",
+    "name": "El observador en movimiento",
+    "hypothesis": "Proyección de un disco espiral desde una órbita con oscilación vertical",
+    "module": "models/moving-observer.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending"
   }
 ]
