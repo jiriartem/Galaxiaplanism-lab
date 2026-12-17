@@ -1,3 +1,4 @@
+import {simulate as M026, defaults as haloDefaults} from '../models/observer-halo.js';
 import {simulate as M025, defaults as cameraDefaults} from '../models/moving-observer.js';
 import {simulate as M018} from '../models/wave-superposition.js';
 import {simulate as M019} from '../models/instrument-response.js';
@@ -30,4 +31,10 @@ models.M025={
     ['arms','Brazos',1,8,1],['zoom','Zoom',.5,2,.1]],
   run:M025
 };
-export const phenomena=[['Ocultación y ausencia de luz',['M001','M009']],['Halos y estelas',['M007','M008','M001']],['Espirales y rotación',['M010','M025','M007']],['Estructuras superpuestas',['M008','M009']],['Movimiento del observador',['M011','M025','M001']],['Transformación óptica',['M017','M009','M008']],['Ondas y óptica',['M018','M019','M020']],['Ruido y geometría',['M021','M022']],['Fuentes y composición',['M023','M024']],['Todos los fenómenos',Object.keys(models)]];
+models.M026={
+  name:'La estela de una esfera fija',description:'Proyección de una esfera inmóvil desde una cámara móvil con exposición acumulada.',ref:null,
+  params:{...haloDefaults},controls:[['turns','Vueltas',0,8,.25],['radius','Radio orbital',0,1.9,.05],
+  ['advance','Avance',0,20,.5],['progress','Exposición',.01,1,.01],['memory','Memoria (0 = infinita)',0,1,.01],
+  ['width','Anchura del halo',.5,2,.1],['track','Seguimiento',0,1,1]],run:M026
+};
+export const phenomena=[['Ocultación y ausencia de luz',['M001','M009']],['Halos y estelas',['M007','M026','M008','M001']],['Espirales y rotación',['M010','M026','M025','M007']],['Estructuras superpuestas',['M008','M009']],['Movimiento del observador',['M026','M011','M025','M001']],['Transformación óptica',['M017','M009','M008']],['Ondas y óptica',['M018','M019','M020']],['Ruido y geometría',['M021','M022']],['Fuentes y composición',['M023','M024']],['Todos los fenómenos',Object.keys(models)]];
