@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M026 · La estela de una esfera fija</title><link rel="stylesheet" href="../style/lab.css">
+<style>
+*{box-sizing:border-box}html body{max-width:1120px}nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{justify-content:space-between;font-size:.88rem}
+h1{margin:.5em 0 0}p{margin:.4em 0 1em}figure{position:relative;margin:0;background:#04091a;border-radius:16px;overflow:hidden}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:12px;margin:15px 0}
+figure:first-child{grid-row:span 2}canvas{display:block;width:100%;height:auto}
+figcaption{position:absolute;top:10px;left:15px;color:#c6def7!important;font-size:.84rem}
+#read{position:absolute;bottom:10px;left:15px;color:#75eddf;font:13px monospace}
+button{color:inherit;background:var(--panel);border:1px solid var(--line);font:inherit;font-size:.9rem;cursor:pointer}
+button:hover{border-color:var(--ink)}#play,button[aria-pressed=true]{color:var(--surface);background:var(--ink)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;border-block:1px solid var(--line);margin:14px 0}
+input[type=range]{display:block;width:100%;margin:7px 0}output{float:right;color:var(--muted)}
+summary{cursor:pointer;font-weight:600}small{display:block;margin:10px 0}
+@media(max-width:720px){.grid,.controls{grid-template-columns:1fr 1fr}.grid{gap:6px}figure:first-child{grid-column:span 2}figcaption{font-size:.72rem;top:4px;left:7px}button{padding:7px 10px}}
+</style></head>
+<body><nav><a href="../index.html">← Galaxiaplanismo Lab</a><small>M026 · Exposición acumulada</small></nav>
+<h1>La estela de una esfera fija</h1>
+<p>La esfera permanece en el origen. Solo viaja el observador. ¿Qué dibujo deja la luz en su cámara?</p>
+<div class="bar" id="modes"><button>Hélice de aproximación</button><button>Órbita circular</button><button>Seguir la esfera</button><button>Observador fijo</button></div>
+<div class="grid">
+<figure><canvas id="halo" width="800" height="800" aria-label="Luz acumulada en la cámara"></canvas><figcaption>01 / Halo acumulado</figcaption><span id="read"></span></figure>
+<figure><canvas id="real" width="500" height="405" aria-label="Trayectoria del observador"></canvas><figcaption>02 / Movimiento real · 3D</figcaption></figure>
+<figure><canvas id="instant" width="500" height="405" aria-label="Posición aparente actual"></canvas><figcaption>03 / Imagen instantánea</figcaption></figure>
+</div>
+<div class="bar"><button id="play">Pausa</button><button id="restart">Desde cero</button><button id="end">Ver rastro completo</button>
+<label><input type="checkbox" id="show"> Mostrar esfera sobre el halo</label></div>
+<div class="controls" id="controls"></div>
+<p id="note"></p>
+<div class="bar"><button id="png">Guardar halo PNG</button><button id="send">Enviar al analizador →</button></div>
+<small>Verde · observador &nbsp; / &nbsp; Dorado · esfera fija &nbsp; / &nbsp; Azul · luz acumulada</small>
+<details><summary>¿De dónde sale la espiral?</summary>
+<p>El observador gira a radio constante mientras avanza hacia el plano de la esfera. Con la cámara orientada siempre en la misma dirección, la proyección de la esfera es (−0,9 x/d, −0,9 y/d). La profundidad d disminuye, así que aumenta el radio aparente. Con avance cero se obtiene un círculo. Al apuntar siempre al centro de la esfera, su imagen permanece centrada.</p>
+<p>El halo suma hasta 1.201 muestras de luz con un núcleo y una envolvente difusa. La memoria se expresa como fracción del recorrido y determina cuánto tardan en atenuarse las muestras. La velocidad solo cambia la reproducción. Al ajustar la geometría se recalcula toda la exposición. El esquema 3D exagera el radio transversal para facilitar su lectura.</p>
+<p>Es una simulación de perspectiva y exposición en unidades arbitrarias. La estela pertenece a la imagen acumulada, no al espacio recorrido por la fuente. El modelo no demuestra el origen de las galaxias.</p></details>
+<script type="module" src="observer-halo.js"></script></body></html>
