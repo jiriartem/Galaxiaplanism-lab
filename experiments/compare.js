@@ -1,3 +1,4 @@
+import {paintGalaxy} from '../models/moving-observer.js?v=2';
 import {models} from '../demo/models.js';
 import {runModel,downloadJSON} from '../lib/runtime.js';
 import {render} from '../lib/filters.js';
@@ -87,7 +88,8 @@ function panel(side,initial){
       const [a,b]=runModel(data?{run:()=>data.slice(1)}:m,160,160,params);
       const peak=Math.max(1,Math.max(...a),Math.max(...b));
       const ctx=result.getContext('2d'),image=ctx.createImageData(160,160);
-      for(let i=0;i<a.length;i++){
+      if(id==='M025')paintGalaxy(image,a,b,gain/peak);
+      else for(let i=0;i<a.length;i++){
         const x=Math.min(1,a[i]*gain/peak),y=Math.min(1,b[i]*gain/peak);
         image.data.set([255*x,180*y,255*y,255],4*i);
       }
@@ -101,7 +103,7 @@ function panel(side,initial){
         render(canvas,values,'gray',name==='Control'?1:gain/peak);
         figure.append(canvas,text('figcaption',name));channels.append(figure);
       }
-      record={model:id,reference:m.ref,version:'0.1.0',parameters:{...params,gain},scale:peak,assessment:'pending'};
+      record={model:id,reference:m.ref,version:id==='M025'?'0.2.0':'0.1.0',parameters:{...params,gain},scale:peak,assessment:'pending'};
       el('.status').textContent=[id,m.ref,'Simulación lista'].filter(Boolean).join(' · ');
       el('.save').disabled=el('.png').disabled=false;
     }catch(error){invalidate('Error en '+id+' · '+error.message)}
