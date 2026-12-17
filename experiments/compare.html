@@ -1,1 +1,54 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelos M008–M010</title><script defer src="../lib/visual-intro.js?v=4" data-intro="compare"></script><style>body{background:#141720;color:#eee;font:16px system-ui;max-width:900px;margin:auto;padding:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}canvas{width:100%}figure{margin:0}label{display:block;margin:8px}a{color:#9cf}input,button,select{font:inherit}</style><link rel="stylesheet" href="../style/lab.css?v=1"><link rel="stylesheet" href="../style/wizard.css?v=1"><a href="../index.html">Inicio</a><h1>Modelos comparativos</h1><div data-lab-wizard><div data-step="Referencia"><select id="model"><option>M009</option><option>M010</option><option>M008</option></select><label>Referencia local <input id="ref" type="file" accept="image/*"></label><img id="preview" style="max-width:240px"></div><div data-step="Parámetros"><div id="controls"></div><button id="run" data-next-step="2">Simular</button></div><div data-step="Resultados"><section><figure><canvas id="bg" width="160" height="160"></canvas><figcaption>Control</figcaption></figure><figure><canvas id="a" width="160" height="160"></canvas><figcaption>Campo A</figcaption></figure><figure><canvas id="b" width="160" height="160"></canvas><figcaption>Campo B</figcaption></figure><figure><canvas id="color" width="160" height="160"></canvas><figcaption>Falso color</figcaption></figure></section> <button id="save">Exportar JSON</button> <button id="png">Exportar PNG</button><p id="status"></p><p>Modelos idealizados, sin unidades físicas calibradas. Los colores no identifican bandas observadas. Validación pendiente.</p></div></div><script type="module" src="compare.js"></script><script src="../lib/page-wizard.js?v=2"></script></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelos y comparador · Galaxiaplanismo Lab</title>
+<link rel="stylesheet" href="../style/lab.css?v=1">
+<style>
+*{box-sizing:border-box}html body{max-width:1100px}nav,.bar,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:.9rem}h1{margin:.65em 0 .15em}h2{font-size:1.15rem;margin:1.4em 0 .5em}p{margin:0 0 .9em}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,select,input[type=search],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--ink)}button:focus-visible{outline:2px solid #5498ce}
+.actions{margin:20px 0}.actions a,.pill{padding:7px 16px;border:1px solid var(--line);border-radius:30px;text-decoration:none}
+.actions [aria-current=page],.primary{background:var(--ink);color:var(--surface)!important}
+.bar input{flex:1;min-width:170px}.bar{margin:1em 0}
+.grid,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);min-width:0}
+article{display:flex;flex-direction:column}article h3{margin:0 0 6px;font-size:1.02rem}article p,.desc{font-size:.91rem;color:var(--muted)}
+article .bar{margin:auto 0 0;font-size:.88rem}article a{font-weight:550}
+code{font:600 .85rem monospace;color:var(--muted);margin-right:8px}
+.panel select{width:100%;margin:5px 0 10px}.panel header{font-weight:600}
+canvas{display:block;width:100%;max-width:320px;margin:auto;background:#080b13;image-rendering:auto}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields label{display:flex;flex-direction:column;justify-content:end;margin:0;font-size:.85rem}
+.fields input{width:100%;margin-top:4px}figure{margin:0}figcaption{text-align:center;font-size:.82rem}
+.channels{display:flex;gap:8px;margin:12px 0}.channels figure{flex:1;min-width:0}
+summary{cursor:pointer}details{margin:12px 0}#preview{max-width:240px;display:block;margin:10px auto}
+[hidden]{display:none!important}.status{font-size:.85rem;min-height:1.6em}
+@media(max-width:720px){.grid,.twins{grid-template-columns:1fr}.actions a{padding:6px 10px}.panel{padding:12px}}
+</style></head>
+<body><main>
+<nav><a href="../index.html">← Galaxiaplanismo Lab</a><a href="../demo/">Demostración guiada →</a></nav>
+<h1>Modelos y experimentos</h1>
+<div class="actions"><a id="browse" href="#catalogo">Catálogo</a><a id="compare" href="#comparar">Comparar dos modelos</a></div>
+<p id="loading" role="status">Cargando modelos…</p>
+<section id="catalogo" hidden>
+<p>Elige un modelo para ajustar sus parámetros o abre su simulador interactivo cuando esté disponible.</p>
+<div class="bar"><input id="query" type="search" aria-label="Buscar modelo" placeholder="Buscar por nombre, tema o código"><select id="group" aria-label="Filtrar por tema"><option value="">Todos los temas</option></select><button id="clear">Limpiar</button></div>
+<small id="count" aria-live="polite"></small><div id="list"></div>
+</section>
+<section id="comparar" hidden>
+<p>Elige un modelo en cada columna. También puedes comparar dos configuraciones del mismo modelo.</p>
+<details><summary>Imagen de referencia local</summary><input type="file" id="ref" accept="image/*" aria-label="Referencia local"><img id="preview" alt="Referencia local" hidden><small>La imagen se queda en este navegador y sirve para la comparación visual.</small></details>
+<div class="twins"></div>
+<small>Imágenes de 160 × 160 píxeles. La intensidad se ajusta por separado para cada simulación. El falso color combina dos campos sintéticos. Validación física pendiente.</small>
+</section>
+</main>
+<template id="panel"><section class="panel">
+<header></header><select></select><p class="desc"></p>
+<figure><canvas class="result" width="160" height="160"></canvas><figcaption>Falso color</figcaption></figure>
+<div class="status" role="status"></div><details><summary>Ver campos y control disponible</summary><div class="channels"></div></details>
+<form><div class="fields"></div><div class="bar"><button class="primary">Simular</button><button type="button" class="reset">Restablecer</button></div></form>
+<div class="bar"><button class="save">Exportar JSON</button><button class="png">Exportar PNG</button></div>
+<a class="live">Abrir simulador interactivo →</a>
+</section></template>
+<script type="module" src="compare.js?v=3"></script></body></html>
