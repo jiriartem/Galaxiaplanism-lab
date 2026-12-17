@@ -1,5 +1,5 @@
-import {paintGalaxy} from '../models/moving-observer.js?v=2';
-import {models} from '../demo/models.js?v=25b';
+import {paintGalaxy} from '../models/moving-observer.js';
+import {models} from '../demo/models.js';
 import {runModel,downloadJSON} from '../lib/runtime.js';
 import {render} from '../lib/filters.js';
 import {simulate as depth} from '../models/depth-projection.js';
@@ -103,7 +103,7 @@ function panel(side,initial){
         render(canvas,values,'gray',name==='Control'?1:gain/peak);
         figure.append(canvas,text('figcaption',name));channels.append(figure);
       }
-      record={model:id,reference:m.ref,version:id==='M025'?'0.2.0':'0.1.0',parameters:{...params,gain},scale:peak,assessment:'pending'};
+      record={model:id,reference:m.ref,version:globalThis.labVersions[id],parameters:{...params,gain},scale:peak,assessment:'pending'};
       el('.status').textContent=[id,m.ref,'Simulación lista'].filter(Boolean).join(' · ');
       el('.save').disabled=el('.png').disabled=false;
     }catch(error){invalidate('Error en '+id+' · '+error.message)}

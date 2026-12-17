@@ -19,3 +19,11 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 - Revisar también metáforas, humor, ilustraciones y personificaciones que reproduzcan jerarquías injustificadas entre especies. No eliminar referencias afectuosas ni metáforas respetuosas por el mero hecho de mencionar animales.
 - Considerar las capacidades de cada especie en su contexto ecológico: orientación, memoria, aprendizaje, locomoción, cooperación y protección. Explorar posibles aprendizajes humanos de la naturaleza sin presentar analogías o hipótesis históricas como hechos demostrados.
 - No confundir diferencias entre especies con inferioridad general. Aplicar este criterio antiespecista de revisión del lenguaje y del conocimiento en todas las secciones y futuras contribuciones.
+
+
+## Actualización conjunta de modelos
+
+- Ante cualquier cambio en un modelo, revisar su simulador, el catálogo, ambas columnas del comparador, la demostración guiada, el analizador, las capturas y las exportaciones. Mantener el cálculo en models/ y compartirlo entre las vistas. Comprobar también las copias locales entregadas y las versiones en otros lenguajes cuando correspondan al cambio.
+- Registrar módulo y versión en catalog/models.json, actualizar la versión si cambia el modelo y mantener demo/models.js sincronizado. Evitar copias de parámetros, versiones o algoritmos en las vistas.
+- Cargar las páginas mediante lib/model-loader.js con data-entry. Importar rutas relativas sin sufijos de versión. Registrar en el cargador las bibliotecas compartidas nuevas y en la prueba las páginas consumidoras nuevas.
+- Ejecutar las pruebas del repositorio. Verificar el despliegue y el funcionamiento de las vistas afectadas en GitHub Pages al recargar, incluida una sesión que ya hubiera visitado la versión anterior. Indicar cualquier vista que no se haya podido comprobar.

@@ -1,5 +1,5 @@
 import {simulate as M026, defaults as haloDefaults} from '../models/observer-halo.js';
-import {simulate as M025, defaults as cameraDefaults} from '../models/moving-observer.js?v=2';
+import {simulate as M025, defaults as cameraDefaults} from '../models/moving-observer.js';
 import {simulate as M018} from '../models/wave-superposition.js';
 import {simulate as M019} from '../models/instrument-response.js';
 import {simulate as M020} from '../models/fourier-reconstruction.js';

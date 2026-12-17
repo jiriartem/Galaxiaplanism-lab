@@ -1,7 +1,7 @@
 [
   {
     "id": "M001",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "module": "models/moving-sphere.js",
     "status": "implemented",
     "validation": "pending"
@@ -44,13 +44,15 @@
     "id": "M011",
     "module": "models/observer-motion.js",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "version": "0.1.0"
   },
   {
     "id": "M017",
     "module": "models/optical-screen.js",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "version": "0.1.0"
   },
   {
     "id": "M018",

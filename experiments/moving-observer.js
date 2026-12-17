@@ -1,4 +1,4 @@
-import {defaults,eye,simulate,paintGalaxy} from '../models/moving-observer.js?v=2';
+import {defaults,eye,simulate,paintGalaxy} from '../models/moving-observer.js';
 import {downloadJSON} from '../lib/runtime.js';
 
 const $=id=>document.getElementById(id);
@@ -91,7 +91,7 @@ $('png').onclick=()=>{
   const link=document.createElement('a');
   link.href=draw(true).toDataURL();link.download='M025.png';link.click();
 };
-$('json').onclick=()=>downloadJSON({model:'M025',version:'0.2.0',seed:42,mode,paused,params:p},'M025.json');
+$('json').onclick=()=>downloadJSON({model:'M025',version:globalThis.labVersions['M025'],seed:42,mode,paused,params:p},'M025.json');
 $('send').onclick=()=>{
   try{
     sessionStorage.setItem('lab.M025',draw(true).toDataURL());
