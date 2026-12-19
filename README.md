@@ -14,3 +14,7 @@ M008 integra emisividad anisótropa y absorción a lo largo de la línea visual;
 - [Catálogo estructurado de citas](catalog/bibliography.json)
 
 Las referencias distinguen fundamento, consulta técnica y futuras comparaciones. No constituyen validación física de los modelos.
+
+## Criterio editorial permanente
+
+Cada demostración comienza por el resultado visual o la pregunta sorprendente, sin presentar una hipótesis como un descubrimiento. Después: explicación intuitiva, experimentación y finalmente fórmulas, algoritmos, referencias y límites. Mantener accesibles las fuentes y distinguir observación, simulación, metáfora e hipótesis. El humor cuestiona nuestras interpretaciones, no inferioriza especies ni colectivos. Aplicar los mismos controles a modelos propios y establecidos. Conservar resultados negativos y documentar incertidumbres.
