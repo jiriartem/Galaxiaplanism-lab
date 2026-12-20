@@ -27,3 +27,9 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 - Registrar módulo y versión en catalog/models.json, actualizar la versión si cambia el modelo y mantener demo/models.js sincronizado. Evitar copias de parámetros, versiones o algoritmos en las vistas.
 - Cargar las páginas mediante lib/model-loader.js con data-entry. Importar rutas relativas sin sufijos de versión. Registrar en el cargador las bibliotecas compartidas nuevas y en la prueba las páginas consumidoras nuevas.
 - Ejecutar las pruebas del repositorio. Verificar el despliegue y el funcionamiento de las vistas afectadas en GitHub Pages al recargar, incluida una sesión que ya hubiera visitado la versión anterior. Indicar cualquier vista que no se haya podido comprobar.
+
+## Un globo sonda de ideas
+
+- El laboratorio es un espacio de exploración conceptual, no una colección de experimentos físicos validados. Distinguir conocimiento contrastado, demostración conceptual, hipótesis abierta y autocrítica.
+- Diversificar en vez de machacar: contrastar lenguajes de magnitudes, ondas, geometría, relaciones e información; examinar también los sesgos propios. No equiparar hipótesis con evidencia ni extrapolar mecanismos entre tipos de ondas.
+- Priorizar preguntas divulgativas y reutilizar animaciones existentes antes de añadir imágenes aisladas.
