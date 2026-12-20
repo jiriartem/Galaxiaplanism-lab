@@ -1,7 +1,9 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laniakea · Viaje al tronco</title>
-<style>body{margin:0;background:#020411;color:white;overflow:hidden}canvas{display:block;width:100vw;height:100vh}footer{position:fixed;bottom:2vh;left:5%;width:90%;display:flex;align-items:center;gap:14px;opacity:0;transition:.5s;font:13px monospace}footer:hover,footer.on,footer:focus-within{opacity:1}button{background:#101b30bb;color:white;border:1px solid #abcdef55;border-radius:20px;padding:8px 14px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#91e4ff}</style>
+<style>body{margin:0;background:#020411;color:white;overflow:hidden}html,body{width:100%;height:100%;height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:manipulation}footer{position:fixed;bottom:2vh;left:5%;width:90%;display:flex;align-items:center;gap:14px;opacity:0;transition:.5s;font:13px monospace}footer:hover,footer.on,footer:focus-within{opacity:1}button{background:#101b30bb;color:white;border:1px solid #abcdef55;border-radius:20px;padding:8px 14px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#91e4ff}@media(pointer:coarse),(max-width:600px){footer{opacity:1;box-sizing:border-box;left:0;width:100%;bottom:0;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px;background:#020411aa}button{padding:7px 9px;white-space:nowrap}footer span{white-space:nowrap;font-size:11px}}</style>
 <canvas id="sky"></canvas><footer class="on"><button id="play">Pausa</button><button id="reset">↺</button><input id="seek" aria-label="Tiempo" type="range" min="0" max="36" step=".01" value="0"><span id="time"></span><button id="full">⛶</button></footer>
 <script>
+const sky=document.getElementById('sky'),play=document.getElementById('play'),reset=document.getElementById('reset'),seek=document.getElementById('seek'),time=document.getElementById('time'),full=document.getElementById('full');
+const mobile=matchMedia('(pointer:coarse), (max-width:600px)').matches;
 const c=sky.getContext('2d'),tau=2*Math.PI,{sin,cos,sqrt}=Math;
 let seed=71,R=()=> (seed=seed*16807%2147483647)/2147483647;
 const add=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k),mix=(a,b,k)=>add(a,add(b,a,-1),k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>a.map(v=>v/Math.hypot(...a)),cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X],smooth=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
@@ -77,19 +79,20 @@ let b=t-start,light=Math.exp(-90*b*b)+.52*Math.exp(-52*(b-.31)**2);
 glow([w*x,h*y,1],w*.68,2,.34*light);glow([w*x,h*y,1],w*.31,0,.19*light)}
 }
 function frame(t){
-let scale=Math.min(1.5,devicePixelRatio,1900/innerWidth);
-w=Math.round(innerWidth*scale);h=Math.round(innerHeight*scale);if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
-f=Math.min(w*.82,h*.99);
+let rect=sky.getBoundingClientRect(),vw=Math.max(1,rect.width),vh=Math.max(1,rect.height);
+let scale=Math.min(mobile?1:1.5,devicePixelRatio||1,1900/vw,Math.sqrt((mobile?550000:2200000)/(vw*vh)));
+w=Math.max(1,Math.round(vw*scale));h=Math.max(1,Math.round(vh*scale));if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
+f=Math.min(w*.82,h*.99);if(mobile)f*=.82;
 let zoom=smooth((t-3)/10),back=smooth((t-16)/18),orbit=.18*sin(t*.31),dist=Math.max(82,84*f/w,69*f/h);
 eye=mix([dist*cos(orbit),dist*sin(orbit),-12],[0,0,38.7],zoom);eye[2]-=back*57;
 let target=mix([0,0,10],[0,0,43],smooth((t-3)/7));
 F=unit(add(target,eye,-1));B=unit(cross([0,1,0],F));U=cross(F,B);
 c.globalCompositeOperation='source-over';c.globalAlpha=1;c.fillStyle='#020410';c.fillRect(0,0,w,h);c.globalCompositeOperation='lighter';
 glow([w*.42,h*.46,1],w*.68,4,.14);glow([w*.78,h*.65,1],w*.45,2,.07);
-for(let [p,l,i] of stars){let q=project(p);if(!q)continue;c.globalAlpha=.16+.72*l;c.fillStyle='#d5eaff';c.fillRect(q[0],q[1],.5+l*scale,.5+l*scale);if(l>.91)glow([q[0],q[1],1],5*scale,i,.45)}
+for(let si=0;si<stars.length;si+=mobile?3:1){let [p,l,i]=stars[si];let q=project(p);if(!q)continue;c.globalAlpha=.16+.72*l;c.fillStyle='#d5eaff';c.fillRect(q[0],q[1],.5+l*scale,.5+l*scale);if(l>.91)glow([q[0],q[1],1],5*scale,i,.45)}
 for(let [rows,col] of tubes){
 let grid=rows.map(row=>row.map(project)),color=['#69dbff','#a594ff','#589aff'][col];
-for(let i=0;i<20;i++){let pts=grid.map(row=>row[i]);line(pts,color,.032,5);line(pts,color,i%5?.107:.32,1);
+for(let i=0;i<20;i+=mobile?2:1){let pts=grid.map(row=>row[i]);line(pts,color,.032,5);line(pts,color,i%5?.107:.32,1);
 let j=(t*4+i*7)%46|0;line(pts.slice(j,j+3),color,.36,1.2)}
 for(let j=0;j<49;j+=4)line([...grid[j],grid[j][0]],color,j===48?.43:.1,1)}
 let reveal=smooth((t-26)/5);
@@ -98,7 +101,7 @@ opacity=index?1:1-reveal;
 if(!opacity)continue;
 let q=project(p);if(!q)continue;
 glow(q,r*1.7,4,.44);glow(q,r*.65,1,.76);
-for(let [d,a,z,size,i,alpha] of dust){
+for(let di=0;di<dust.length;di+=mobile?4:1){let [d,a,z,size,i,alpha]=dust[di];
 let ang=a+t*speed,dx=d*cos(ang),dy=d*sin(ang),s=project([p[0]+u[0]*dx+v[0]*dy,p[1]+u[1]*dx+v[1]*dy,p[2]+v[2]*dy+z]);
 if(s)glow(s,Math.max(size,1.35/s[2]),i,alpha)}
 glow(q,r*.28,3,1);glow(q,r*.13,3,1);
@@ -113,7 +116,7 @@ let angle=id*2.4+t*speed+sign*tau*turns*x;
 let radius=extent*x**power;
 return project(add(add(p,u,radius*cos(angle)),v,radius*sin(angle)))}
 const pixels=r*q[2],width=Math.max(1.15,Math.min(3.2,pixels*.018));
-const steps=pixels>90?150:72;
+const steps=mobile?36:pixels>90?150:72;
 const path=Array.from({length:steps+1},(_,j)=>spiral(j/steps));
 c.save();c.globalCompositeOperation='source-over';c.lineJoin='round';c.lineCap='round';
 line(path,'#090d24',.72*opacity,width*2.6);
@@ -139,7 +142,7 @@ seek.value=t;time.textContent=Math.floor(t)+' / 36 s'}
 let t=0,last=performance.now(),run=true,timer,bar=document.querySelector('footer');
 function show(){bar.className='on';clearTimeout(timer);if(run)timer=setTimeout(()=>bar.className='',2100)}
 function toggle(){run=!run;play.textContent=run?'Pausa':'Reproducir';show()}
-play.onclick=toggle;reset.onclick=()=>{t=0;frame(t);if(!run)toggle()};seek.oninput=()=>{t=+seek.value;frame(t)};full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-onpointermove=show;onpointerdown=show;onresize=()=>frame(t);onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}};
-function tick(now){if(run){t+=Math.min(.1,(now-last)/1000);if(t>=36){t=36;toggle();play.textContent='Repetir';play.onclick=()=>{if(t>=36)t=0;toggle()}}frame(t)}last=now;requestAnimationFrame(tick)}show();requestAnimationFrame(tick)
+play.onclick=toggle;reset.onclick=()=>{t=0;frame(t);if(!run)toggle()};seek.oninput=()=>{t=+seek.value;frame(t)};full.hidden=!document.documentElement.requestFullscreen;full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){show()}};
+onpointermove=show;onpointerdown=show;onresize=()=>{if(!run)frame(t)};window.visualViewport?.addEventListener("resize",()=>{if(!run)frame(t)});onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}};
+let rendered=0;function tick(now){if(mobile&&now-rendered<32){requestAnimationFrame(tick);return}rendered=now;if(run){t+=Math.min(.25,(now-last)/1000);if(t>=36){t=36;toggle();play.textContent='Repetir';play.onclick=()=>{if(t>=36)t=0;toggle()}}frame(t)}last=now;requestAnimationFrame(tick)}show();requestAnimationFrame(tick)
 </script></html>
