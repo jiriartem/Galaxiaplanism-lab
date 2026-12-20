@@ -146,3 +146,4 @@ play.onclick=toggle;reset.onclick=()=>{t=0;frame(t);if(!run)toggle()};seek.oninp
 onpointermove=show;onpointerdown=show;onresize=()=>{if(!run)frame(t)};window.visualViewport?.addEventListener("resize",()=>{if(!run)frame(t)});onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}};
 let rendered=0;function tick(now){if(mobile&&now-rendered<32){requestAnimationFrame(tick);return}rendered=now;if(run){t+=Math.min(.25,(now-last)/1000);if(t>=36){t=36;toggle();play.textContent='Repetir';play.onclick=()=>{if(t>=36)t=0;toggle()}}frame(t)}last=now;requestAnimationFrame(tick)}show();requestAnimationFrame(tick)
 </script></html>
+<script defer src="../lib/navigation.js"></script>
