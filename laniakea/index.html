@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laniakea · Viaje al tronco</title>
-<style>body{margin:0;background:#020411;color:white;overflow:hidden}html,body{width:100%;height:100%;height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:manipulation}footer{position:fixed;bottom:2vh;left:5%;width:90%;display:flex;align-items:center;gap:14px;opacity:0;transition:.5s;font:13px monospace}footer:hover,footer.on,footer:focus-within{opacity:1}button{background:#101b30bb;color:white;border:1px solid #abcdef55;border-radius:20px;padding:8px 14px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#91e4ff}@media(pointer:coarse),(max-width:600px){footer{opacity:1;box-sizing:border-box;left:0;width:100%;bottom:0;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px;background:#020411aa}button{padding:7px 9px;white-space:nowrap}footer span{white-space:nowrap;font-size:11px}}.back-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:10px;z-index:2;color:#fff;background:#101b30bb;border:1px solid #abcdef55;border-radius:20px;padding:7px 12px;text-decoration:none;font:13px system-ui}</style>
+<style>body{margin:0;background:#020411;color:white;overflow:hidden}html,body{width:100%;height:100%;height:100dvh}canvas{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100dvh;touch-action:manipulation}footer{position:fixed;bottom:2vh;left:5%;width:90%;display:flex;align-items:center;gap:14px;opacity:0;transition:.5s;font:13px monospace}footer:hover,footer.on,footer:focus-within{opacity:1}button{background:#101b30bb;color:white;border:1px solid #abcdef55;border-radius:20px;padding:8px 14px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#91e4ff}@media(pointer:coarse),(max-width:600px){footer{opacity:1;box-sizing:border-box;left:0;width:100%;bottom:0;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px;background:#020411aa}button{padding:7px 9px;white-space:nowrap}footer span{white-space:nowrap;font-size:11px}}.back-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:10px;z-index:2;color:#fff;background:#101b30bb;border:1px solid #abcdef55;border-radius:20px;padding:7px 12px;text-decoration:none;font:13px system-ui}</style>
 <canvas id="sky"></canvas><a class="back-home" href="../index.html" aria-label="Volver al inicio">← Inicio</a><footer class="on"><button id="play">Pausa</button><button id="reset">↺</button><input id="seek" aria-label="Tiempo" type="range" min="0" max="36" step=".01" value="0"><span id="time"></span><button id="full">⛶</button></footer>
-<script>
+<div id="render-status" role="status" style="position:fixed;top:48px;left:12px;right:12px;color:#fff;font:14px system-ui;pointer-events:none">Cargando animación de Laniakea…</div><script>window.addEventListener("error",e=>{document.getElementById("render-status").textContent="Error de animación: "+e.message+" (línea "+e.lineno+")";document.getElementById("render-status").hidden=false});</script><script>
 const sky=document.getElementById('sky'),play=document.getElementById('play'),reset=document.getElementById('reset'),seek=document.getElementById('seek'),time=document.getElementById('time'),full=document.getElementById('full');
 const mobile=matchMedia('(pointer:coarse), (max-width:600px)').matches;
 const c=sky.getContext('2d'),tau=2*Math.PI,{sin,cos,sqrt}=Math;
@@ -16,7 +16,7 @@ const sprites=['111,220,255','255,192,115','190,157,255','255,248,226','75,110,2
 let a=document.createElement('canvas');a.width=a.height=128;let g=a.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
 for(let [s,v] of [[0,1],[.08,.82],[.23,.38],[.52,.11],[1,0]])r.addColorStop(s,'rgba('+rgb+','+v+')');g.fillStyle=r;g.fillRect(0,0,128,128);return a});
 let opacity=1;
-function glow(p,r,i,a){if(!p)return;let [x,y,s]=p,q=r*s;if(x<-q||y<-q||x>w+q||y>h+q)return;c.globalAlpha=Math.min(1,a)*opacity;c.drawImage(sprites[i],x-q,y-q,2*q,2*q)}
+function glow(p,r,i,a){if(!p)return;let [x,y,s]=p,q=r*s;if(!Number.isFinite(q)||q<=0||!Number.isFinite(x)||!Number.isFinite(y))return;if(x<-q||y<-q||x>w+q||y>h+q)return;c.globalAlpha=Math.min(1,a)*opacity;c.drawImage(sprites[i],x-q,y-q,2*q,2*q)}
 let stars=Array.from({length:6200},()=>{let a=R()*tau,b=R()*2-1,d=sqrt(1-b*b);return [[d*cos(a)*500,b*500,d*sin(a)*500],R(),R()<.8?0:1]});
 let tubes=[],discs=[];
 function tube(path,radius,color){
@@ -138,11 +138,11 @@ glow(xy,size*1.8,3,.75)}
 c.restore();
 }
 opacity=1;if(reveal)solar(t,reveal);
-seek.value=t;time.textContent=Math.floor(t)+' / 36 s'}
+seek.value=t;time.textContent=Math.floor(t)+' / 36 s';document.getElementById('render-status').hidden=false;document.getElementById('render-status').textContent='Laniakea · '+Math.floor(t)+' / 36 s';}
 let t=0,last=performance.now(),run=true,timer,bar=document.querySelector('footer');
 function show(){bar.className='on';clearTimeout(timer);if(run)timer=setTimeout(()=>bar.className='',2100)}
 function toggle(){run=!run;play.textContent=run?'Pausa':'Reproducir';show()}
 play.onclick=toggle;reset.onclick=()=>{t=0;frame(t);if(!run)toggle()};seek.oninput=()=>{t=+seek.value;frame(t)};full.hidden=!document.documentElement.requestFullscreen;full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){show()}};
-onpointermove=show;onpointerdown=show;onresize=()=>{if(!run)frame(t)};window.visualViewport?.addEventListener("resize",()=>{if(!run)frame(t)});onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}};
+window.onpointermove=show;window.onpointerdown=show;window.onresize=()=>{if(!run)frame(t)};window.visualViewport?.addEventListener("resize",()=>{if(!run)frame(t)});window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}};
 let rendered=0;function tick(now){if(mobile&&now-rendered<32){requestAnimationFrame(tick);return}rendered=now;if(run){t+=Math.min(.25,(now-last)/1000);if(t>=36){t=36;toggle();play.textContent='Repetir';play.onclick=()=>{if(t>=36)t=0;toggle()}}frame(t)}last=now;requestAnimationFrame(tick)}show();frame(0);requestAnimationFrame(tick)
 </script></html>
