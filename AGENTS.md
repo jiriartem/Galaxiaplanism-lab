@@ -33,3 +33,7 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 - El laboratorio es un espacio de exploración conceptual, no una colección de experimentos físicos validados. Distinguir conocimiento contrastado, demostración conceptual, hipótesis abierta y autocrítica.
 - Diversificar en vez de machacar: contrastar lenguajes de magnitudes, ondas, geometría, relaciones e información; examinar también los sesgos propios. No equiparar hipótesis con evidencia ni extrapolar mecanismos entre tipos de ondas.
 - Priorizar preguntas divulgativas y reutilizar animaciones existentes antes de añadir imágenes aisladas.
+
+## Controles numéricos
+
+- Preferir barras deslizantes con mínimo, máximo y valor actual visible para parámetros acotados. Conservar límites, paso, unidades y precisión del modelo. Mantener entrada numérica exacta para semillas, rangos muy amplios y magnitudes sin límites justificados. Aplicar también a controles dinámicos y animados; revisar en móvil.
