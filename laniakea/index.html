@@ -102,15 +102,37 @@ for(let [d,a,z,size,i,alpha] of dust){
 let ang=a+t*speed,dx=d*cos(ang),dy=d*sin(ang),s=project([p[0]+u[0]*dx+v[0]*dy,p[1]+u[1]*dx+v[1]*dy,p[2]+v[2]*dy+z]);
 if(s)glow(s,Math.max(size,1.35/s[2]),i,alpha)}
 glow(q,r*.28,3,1);glow(q,r*.13,3,1);
-for(let j=9;j>=0;j--){
-let time=t-j*.027,phase=time*.85+index*2.4,angle=time*speed+phase*3;
-let radius=r*.49*(1-cos(phase)),point=project(add(add(p,u,radius*cos(angle)),v,radius*sin(angle)));
-if(!point)continue;
-let size=Math.max(2.2,point[2]*r*.034),pulse=.18+.82*(.5+.5*cos(time*5+index))**2;
+// Each moving light follows a distinct spiral in its galaxy's own plane.
+const id=index,period=6.4+((id*17)%23)*.145;
+const phase=t/period+id*.381966,head=.5-.5*cos(tau*phase);
+const turns=1.28+((id*7+6)%13)*.075,sign=id%3===1?-1:1;
+const extent=r*(1.16+.065*((id*3)%5)),power=.84+.075*((id*5)%7);
+const tint=['#ffab47','#63ffdd','#ff83c6','#ffe479','#aa92ff'][id%5];
+function spiral(x){
+let angle=id*2.4+t*speed+sign*tau*turns*x;
+let radius=extent*x**power;
+return project(add(add(p,u,radius*cos(angle)),v,radius*sin(angle)))}
+const pixels=r*q[2],width=Math.max(1.15,Math.min(3.2,pixels*.018));
+const steps=pixels>90?150:72;
+const path=Array.from({length:steps+1},(_,j)=>spiral(j/steps));
+c.save();c.globalCompositeOperation='source-over';c.lineJoin='round';c.lineCap='round';
+line(path,'#090d24',.72*opacity,width*2.6);
+line(path,tint,.64*opacity,width);
+for(let k=0;k<8;k++){
+let trail=[];
+for(let j=0;j<=10;j++){
+let x=.5-.5*cos(tau*(phase-(k+j/10)*.048));
+trail.push(spiral(x))}
+line(trail,tint,opacity*(1-k/9),width*1.65)}
+let point=spiral(head);
+if(point){
+let size=Math.max(2.6,Math.min(13,pixels*.042)),pulse=.5+.5*cos(t*(4+id%4)+id);
 let xy=[point[0],point[1],1];
-if(j)glow(xy,size*2,0,(10-j)*.033);
-else {glow(xy,size*6,0,pulse);glow(xy,size*3,3,pulse);
-c.globalAlpha=opacity*pulse;c.fillStyle='#fffae5';c.beginPath();c.arc(xy[0],xy[1],size*.73,0,tau);c.fill()}}
+c.globalAlpha=opacity;c.fillStyle='#141329';c.beginPath();c.arc(xy[0],xy[1],size*1.28,0,tau);c.fill();
+c.fillStyle=tint;c.beginPath();c.arc(xy[0],xy[1],size,0,tau);c.fill();
+c.globalCompositeOperation='lighter';glow(xy,size*(3+2*pulse),id%2?0:1,.45+.54*pulse);
+glow(xy,size*1.8,3,.75)}
+c.restore();
 }
 opacity=1;if(reveal)solar(t,reveal);
 seek.value=t;time.textContent=Math.floor(t)+' / 36 s'}
