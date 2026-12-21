@@ -65,6 +65,27 @@ Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli (2004). [Fuente](https://sc
 - Ámbito: analysis/
 - Nota: Referencia secundaria consultada; artículo original pendiente.
 
+## BIB-010 — Badly Behaved Curves
+John D. Norton. [Fuente](https://sites.pitt.edu/~jdnorton/teaching/paradox/chapters/measure_curves/measure_curves.html). Consulta: 2026-12-21.
+
+- Relación: fundamento
+- Ámbito: euclid/; lib/inverse-geometry.js
+- Nota: Paradoja de π = 2 y no continuidad de la longitud bajo límites de curvas.
+
+## BIB-011 — Pointwise Convergence and Length
+Purple Bear Consulting (2009). [Fuente](https://www.ms.uky.edu/~droyster/apcalculus/Pointwise_Convergence_Length.pdf). Consulta: 2026-12-21.
+
+- Relación: fundamento
+- Ámbito: euclid/; lib/inverse-geometry.js
+- Nota: Documento alojado en University of Kentucky: subdivisión de semicircunferencias.
+
+## BIB-012 — What Is Backward Error?
+Nicholas J. Higham (2020). [Fuente](https://nhigham.com/2020/03/25/what-is-backward-error/). Consulta: 2026-12-21.
+
+- Relación: consulta metodológica
+- Ámbito: euclid/; lib/inverse-geometry.js
+- Nota: Análisis del error hacia atrás; la demo no implementa un análisis general.
+
 ## Propagación y representación
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.

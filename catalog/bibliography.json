@@ -97,5 +97,38 @@
     "note": "Referencia secundaria consultada; artículo original pendiente.",
     "accessed": "2026-12-15",
     "reuseLicense": null
+  },
+  {
+    "id": "BIB-010",
+    "author": "John D. Norton",
+    "title": "Badly Behaved Curves",
+    "url": "https://sites.pitt.edu/~jdnorton/teaching/paradox/chapters/measure_curves/measure_curves.html",
+    "relation": "fundamento",
+    "scope": "euclid/; lib/inverse-geometry.js",
+    "note": "Paradoja de π = 2 y no continuidad de la longitud bajo límites de curvas.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-011",
+    "author": "Purple Bear Consulting (2009)",
+    "title": "Pointwise Convergence and Length",
+    "url": "https://www.ms.uky.edu/~droyster/apcalculus/Pointwise_Convergence_Length.pdf",
+    "relation": "fundamento",
+    "scope": "euclid/; lib/inverse-geometry.js",
+    "note": "Documento alojado en University of Kentucky: subdivisión de semicircunferencias.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-012",
+    "author": "Nicholas J. Higham (2020)",
+    "title": "What Is Backward Error?",
+    "url": "https://nhigham.com/2020/03/25/what-is-backward-error/",
+    "relation": "consulta metodológica",
+    "scope": "euclid/; lib/inverse-geometry.js",
+    "note": "Análisis del error hacia atrás; la demo no implementa un análisis general.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
   }
 ]
