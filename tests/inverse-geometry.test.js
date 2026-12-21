@@ -39,3 +39,33 @@ test('Corregir cada error por separado recupera la figura cuando es la única pe
     assert.ok(metric.maxError < 1e-12);
   }
 });
+
+import {observedMeshPoint,reconstructMeshPoint,meshMetrics,appearance} from '../lib/inverse-geometry.js';
+
+test('La malla puede aparentar convergencia o divergencia sin cambiar de métrica', () => {
+  const convergent = {pi:12,sin:-18,cos:15};
+  assert.equal(appearance(meshMetrics(p=>observedMeshPoint(p,convergent)).ratio),'Convergente');
+  assert.equal(appearance(meshMetrics(p=>observedMeshPoint(p,DEFAULT_ERRORS)).ratio),'Divergente');
+  assert.equal(appearance(meshMetrics(p=>observedMeshPoint(p,NO_ERRORS)).ratio),'Paralela');
+});
+test('La reconstrucción de la malla invierte las perturbaciones, no los datos de referencia', () => {
+  for (const errors of [DEFAULT_ERRORS,{pi:15,sin:-30,cos:30},{pi:-15,sin:30,cos:-30}]) {
+    const obs=p=>observedMeshPoint(p,errors);
+    const raw=meshMetrics(obs);
+    const unchanged=meshMetrics(p=>reconstructMeshPoint(obs(p),NO_ERRORS));
+    assert.ok(Math.abs(raw.maxError-unchanged.maxError)<1e-12);
+    const restored=meshMetrics(p=>reconstructMeshPoint(obs(p),errors));
+    assert.ok(restored.maxError<1e-12);
+    assert.ok(Math.abs(restored.ratio-1)<1e-12);
+  }
+});
+test('La malla se mantiene finita en las correcciones parciales y extremos de los controles', () => {
+  for(const pi of [-15,15]) for(const sin of [-30,30]) for(const cos of [-30,30]) {
+    const errors={pi,sin,cos};
+    for (const a of [0,50,100]) for (const b of [0,50,100]) for (const c of [0,50,100]) {
+      const guess=estimatedErrors(errors,{pi:a,sin:b,cos:c});
+      const m=meshMetrics(p=>reconstructMeshPoint(observedMeshPoint(p,errors),guess),8);
+      assert.ok(Object.values(m).every(Number.isFinite));
+    }
+  }
+});

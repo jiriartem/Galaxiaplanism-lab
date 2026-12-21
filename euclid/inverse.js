@@ -1,4 +1,4 @@
-import { DEFAULT_ERRORS, NO_ERRORS, observedPoint, reconstructPoint, estimatedErrors, parameters, sampleArc, arcMetrics } from '../lib/inverse-geometry.js';
+import { DEFAULT_ERRORS, observedPoint, estimatedErrors, parameters, sampleArc, observedMeshPoint, reconstructMeshPoint, meshMetrics, appearance } from '../lib/inverse-geometry.js';
 
 const root = document.getElementById('inverse-geometry');
 const $ = id => root.querySelector('#ig-' + id);
@@ -14,7 +14,7 @@ function element(tag, attributes) {
   Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
   return node;
 }
-// Ambos paneles usan exactamente la misma escala y los mismos centros.
+// El panel izquierdo conserva la construcción original de circunferencias.
 const centerX = 160, centerY = 160, R = 108;
 function pathFor(points, level) {
   const count = 2 ** level, radius = R / count;
@@ -57,14 +57,63 @@ function guide(svg) {
   label.textContent = 'Diámetro = 2R';
   svg.append(label);
 }
+// Malla regular y mallas esquemáticas de espaciamiento geodésico.
+// El panel principal solo transforma coordenadas, no la métrica intrínseca.
+function meshPath(pointAt, cx, cy, scale, divisions = 8, samples = 32) {
+  const path = [];
+  for (let i = 0; i <= divisions; i++) {
+    const fixed = 2*i/divisions-1;
+    for (const axis of [0,1]) {
+      for (let j = 0; j <= samples; j++) {
+        const t = 2*j/samples-1;
+        const [x,y] = pointAt(axis===0 ? [fixed,t] : [t,fixed]);
+        path.push((j?'L':'M')+(cx+scale*x).toFixed(2)+' '+(cy-scale*y).toFixed(2));
+      }
+    }
+  }
+  return path.join('');
+}
+function meshLayer(svg, pointAt, cx, cy, scale, color, width, opacity, divisions = 8, dashed = false) {
+  svg.append(element('path', {
+    d:meshPath(pointAt,cx,cy,scale,divisions), fill:'none', stroke:color,
+    'stroke-width':width, opacity,
+    'stroke-linecap':'round','stroke-linejoin':'round',
+    'stroke-dasharray':dashed?'3 3':'none'
+  }));
+}
+function svgText(svg,x,y,content,size=11,fill='#dbe6f2') {
+  const el=element('text',{x,y,fill,'font-size':size,'font-weight':500,'text-anchor':'middle'});
+  el.textContent=content; svg.append(el);
+}
+function meshPanel(svg, observation, reconstruction, observed, recovered) {
+  svg.replaceChildren();
+  const identity = point => point;
+  const scale = Math.min(87,136/Math.max(1,observed.maxX,recovered.maxX),100/Math.max(1,observed.maxY,recovered.maxY));
+  meshLayer(svg,identity,160,119,scale,'#cbd9e9',1.05,.55,8,true);
+  meshLayer(svg,observation,160,119,scale,'#efa55b',2,.9);
+  meshLayer(svg,reconstruction,160,119,scale,'#62e4cf',1.15,.98);
+  svgText(svg,160,12,'Malla de referencia y reconstrucción',11);
+  svg.append(element('path',{d:'M16 228H304',stroke:'#c0d0e0',opacity:.25}));
+  const refs=[
+    {cx:56, sign:'K > 0', color:'#a7c7ef', f:y=>Math.cos(.9*y)},
+    {cx:160, sign:'K = 0', color:'#7addd0', f:()=>1},
+    {cx:264, sign:'K < 0', color:'#dab6eb', f:y=>Math.cosh(.9*y)}
+  ];
+  for (const ref of refs) {
+    // Mismo intervalo de comparación. Se representa únicamente el
+    // espaciamiento transversal de geodésicas con separación inicial paralela.
+    meshLayer(svg,([x,y])=>[x*ref.f(y),y],ref.cx,259,20,ref.color,1.05,.9,4);
+    svgText(svg,ref.cx,296,ref.sign,15,ref.color);
+  }
+}
 function render() {
   const level = Number($('level').value), count = 2 ** level;
   const errors = Object.fromEntries(keys.map(key => [key, Number(errorControls[key].value)]));
   const correction = Object.fromEntries(keys.map(key => [key, Number(controls[key].value)]));
   const guess = estimatedErrors(errors, correction);
   const p = parameters(errors), g = parameters(guess);
-  const observation = t => observedPoint(t, errors);
-  const reconstruction = t => reconstructPoint(observation(t), guess);
+  const observation = point => observedMeshPoint(point, errors);
+  const reconstruction = point => reconstructMeshPoint(observation(point), guess);
 
   $('level-value').textContent = level + ' · ' + count + ' arcos por lado';
   for (const key of keys) {
@@ -74,24 +123,21 @@ function render() {
   $('source-params').textContent = 'π usado = '+fmt(p.angle,5)+' · seno × '+fmt(p.sin,2)+' · coseno × '+fmt(p.cos,2);
   $('estimated-params').textContent = 'π estimado = '+fmt(g.angle,5)+' · seno × '+fmt(g.sin,2)+' · coseno × '+fmt(g.cos,2);
 
-  const observed = arcMetrics(observation), recovered = arcMetrics(reconstruction);
-  $('observed-length').textContent = fmt(observed.length,5);
-  $('recovered-length').textContent = fmt(recovered.length,5);
+  const observed = meshMetrics(observation), recovered = meshMetrics(reconstruction);
+  $('observed-ratio').textContent = fmt(observed.ratio,2);
+  $('recovered-ratio').textContent = fmt(recovered.ratio,2);
+  $('appearance').textContent = appearance(observed.ratio)+' → '+appearance(recovered.ratio);
   $('residual').textContent = fmt(100*recovered.maxError,2)+'%';
   $('last-height').textContent = fmt(1/count,5)+' R';
   $('status').textContent = recovered.maxError < 1e-10
-    ? '¡Reconstruido! Las curvas coinciden con la geometría de referencia.'
+    ? '¡Reconstruido! La malla vuelve a ser regular y paralela.'
     : 'Deshaz los errores y compara la reconstrucción con el patrón euclídeo.';
 
   const ideal = $('ideal'), inverse = $('overlay');
   plotBase(ideal);
   draw(ideal, level, t => observedPoint(t));
   guide(ideal);
-  plotBase(inverse);
-  draw(inverse, level, t => observedPoint(t), '#e6edf7', { dashed:true, opacity:.42 });
-  draw(inverse, level, observation, '#efa55b', { opacity:.87, width:2.4 });
-  draw(inverse, level, reconstruction, '#62e4cf');
-  guide(inverse);
+  meshPanel(inverse, observation, reconstruction, observed, recovered);
 }
 let pending = false;
 function schedule() {
@@ -109,5 +155,16 @@ $('reset').addEventListener('click', () => {
   $('level').value = 3;
   schedule();
 });
+const presets = {
+  convergent: {pi:12,sin:-18,cos:15},
+  flat: {pi:0,sin:0,cos:0},
+  divergent: DEFAULT_ERRORS
+};
+for (const [id, values] of Object.entries(presets)) {
+  $('preset-'+id).addEventListener('click', () => {
+    keys.forEach(key => { errorControls[key].value = values[key]; controls[key].value = 0; });
+    schedule();
+  });
+}
 Object.entries(DEFAULT_ERRORS).forEach(([key, value]) => { errorControls[key].value = value; });
 render();

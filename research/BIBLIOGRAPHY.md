@@ -86,6 +86,13 @@ Nicholas J. Higham (2020). [Fuente](https://nhigham.com/2020/03/25/what-is-backw
 - Ámbito: euclid/; lib/inverse-geometry.js
 - Nota: Análisis del error hacia atrás; la demo no implementa un análisis general.
 
+## BIB-013 — Geometry of geodesics, §5.4 Spaces of constant curvature
+Notas docentes alojadas en University of Jyväskylä. [Fuente](https://users.jyu.fi/~jojapeil/opetus/mats4120k20/MATS4120-v5.pdf). Consulta: 2026-12-21.
+
+- Relación: fundamento
+- Ámbito: euclid/; lib/inverse-geometry.js
+- Nota: ecuación de Jacobi para campos normales y curvatura constante; las miniaturas son esquemas de separación, no superficies completas.
+
 ## Propagación y representación
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.

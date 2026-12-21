@@ -130,5 +130,16 @@
     "note": "Análisis del error hacia atrás; la demo no implementa un análisis general.",
     "accessed": "2026-12-21",
     "reuseLicense": null
+  },
+  {
+    "id": "BIB-013",
+    "author": "University of Jyväskylä (notas docentes)",
+    "title": "Geometry of geodesics, §5.4 Spaces of constant curvature",
+    "url": "https://users.jyu.fi/~jojapeil/opetus/mats4120k20/MATS4120-v5.pdf",
+    "relation": "fundamento",
+    "scope": "euclid/; lib/inverse-geometry.js",
+    "note": "Ecuación de Jacobi para campos normales y curvatura constante; las miniaturas son esquemas de separación, no superficies completas.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
   }
 ]
