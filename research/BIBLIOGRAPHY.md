@@ -93,6 +93,66 @@ Notas docentes alojadas en University of Jyväskylä. [Fuente](https://users.jyu
 - Ámbito: euclid/; lib/inverse-geometry.js
 - Nota: ecuación de Jacobi para campos normales y curvatura constante; las miniaturas son esquemas de separación, no superficies completas.
 
+## Trazabilidad vectorial del error en X, Y, Z y t
+
+La aplicación astronómica es propia del laboratorio, una demostración sintética inspirada en análisis de errores numéricos. Las referencias no prueban la interpretación alternativa. No se afirma haber utilizado los analizadores citados ni leído todos los artículos completos.
+
+### BIB-014 — Semantics of Roundoff Error Propagation in Finite Precision Calculations
+Matthieu Martel. [Fuente](https://perso.univ-perp.fr/mmartel/hosc06.pdf). Consulta: 2026-12-21.
+
+- Relación: consulta metodológica
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Seguimiento del origen y propagación de errores elementales.
+
+### BIB-015 — A dynamic program analysis to find floating-point accuracy problems (FpDebug)
+Florian Benz, Andreas Hildebrandt y Sebastian Hack (2012). [Fuente](https://doi.org/10.1145/2345156.2254118). Consulta: 2026-12-21.
+
+- Relación: consulta metodológica
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Localización de problemas de precisión mediante comparación con mayor precisión.
+
+### BIB-016 — Finding Root Causes of Floating Point Error (Herbgrind)
+Alex Sanchez-Stern, Pavel Panchekha, Sorin Lerner y Zachary Tatlock (2018). [Fuente](https://herbgrind.ucsd.edu/). Consulta: 2026-12-21.
+
+- Relación: consulta metodológica
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Trazabilidad y dependencias de errores de punto flotante.
+
+### BIB-017 — Fast And Automatic Floating Point Error Analysis With CHEF-FP
+Garima Singh, Baidyanath Kundu, Harshitha Menon, Alexander Penev, David J. Lange y Vassil Vassilev (2023). [Fuente](https://arxiv.org/abs/2304.06441). Consulta: 2026-12-21.
+
+- Relación: consulta metodológica
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Análisis de aproximaciones mediante diferenciación automática.
+
+### BIB-018 — Distance Measures in Cosmology
+David W. Hogg (1999). [Fuente](https://arxiv.org/abs/astro-ph/9905116). Consulta: 2026-12-21.
+
+- Relación: fundamento
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Distancia comóvil y tiempo de mirada retrospectiva en modelos cosmológicos.
+
+### BIB-019 — Deriving accurate peculiar velocities (even at high redshift)
+Tamara M. Davis y Morag I. Scrimgeour (2014). [Fuente](https://doi.org/10.1093/mnras/stu920). Consulta: 2026-12-21.
+
+- Relación: fundamento
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Ejemplo astronómico real de sesgo por aproximación de los cálculos de velocidad peculiar; no implica una refutación cosmológica.
+
+### BIB-020 — The Dark Energy Survey Supernova Program: Slow supernovae show cosmological time dilation out to z ≈ 1
+Dark Energy Survey (2024). [Fuente](https://arxiv.org/abs/2406.05050). Consulta: 2026-12-21.
+
+- Relación: contraste observacional
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Contraste de hipótesis sin dilatación temporal usando curvas de luz de supernovas.
+
+### BIB-021 — Big Bang and the Evolution of the Universe
+NASA Science. [Fuente](https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/). Consulta: 2026-12-21.
+
+- Relación: contraste observacional
+- Ámbito: pi/vector-trace.html; lib/vector-error.js
+- Nota: Contexto de las observaciones de radiación cósmica de fondo y evolución cosmológica.
+
 ## Propagación y representación
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.

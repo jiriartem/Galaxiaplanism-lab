@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un objeto, tres posiciones · Galaxiaplanismo Lab</title>
+<link rel="stylesheet" href="../style/lab.css"><link rel="stylesheet" href="../style/navigation.css"><link rel="stylesheet" href="./vector-trace.css?v=1"></head>
+<body><main>
+<div class="crumb"><a href="../">Inicio</a> · <a href="./">π y discretización</a> · <a href="../euclid/#inverse-geometry">Ingeniería geométrica inversa</a></div>
+<header><h1>Un objeto, tres posiciones</h1><p>Auditoría del error en X, Y, Z y tiempo. ¿Vemos otro universo o hemos cambiado el cálculo con el que lo reconstruimos?</p></header>
+<div class="observation"><b>Señal sintética fija durante cada comparación</b><span>Ascensión recta 35° · declinación 25° · recepción t = 0 · <strong id="obs"></strong></span></div>
+<section class="results" aria-label="Comparación espacial y temporal">
+<div class="plot">
+<svg id="space" viewBox="0 0 390 260" role="img" aria-label="Proyección tridimensional comparativa de los tres puntos"></svg>
+<svg id="timeline" viewBox="0 0 390 110" role="img" aria-label="Tiempo de emisión inferido, desde el pasado hasta hoy"></svg>
+<div class="legend"><span class="a">A · Referencia ΛCDM</span><span class="b">B · Interpretación</span><span class="c">C · Cálculo aproximado</span></div>
+</div>
+<div class="coordinates">
+<h2>¿Dónde y cuándo?</h2>
+<table><thead><tr><th>Estimación</th><th>X</th><th>Y</th><th>Z</th><th>t</th></tr></thead><tbody id="positions"></tbody></table>
+<small>X, Y, Z en Gpc; t en miles de millones de años (Gyr), antes de hoy. Distancias comóviles en expansión; distancia estática en el modelo de juguete.</small>
+<div class="distances"><div><small>Cambio por modelo · A → B</small><strong id="modelGap"></strong><small id="modelTime"></small></div><div><small>Error numérico · B → C</small><strong id="numericGap"></strong><small id="numericTime"></small></div></div>
+<p class="answer" id="answer" aria-live="polite"></p>
+</div>
+</section>
+<section class="workbench" aria-label="Controles del experimento">
+<div class="controls"><h2>1. Cambiar la interpretación</h2>
+<label for="model">Relación entre redshift y distancia</label><select id="model"><option value="standard">ΛCDM · expansión de referencia</option><option value="coasting" selected>Expansión lineal · H(z) = H₀(1+z)</option><option value="static">Espacio estático · ley de juguete</option></select>
+<label for="redshift">Redshift observado, z <output id="redshiftVal"></output></label><div class="range"><span>0,1</span><input id="redshift" type="range" min=".1" max="3" step=".1" value="1"><span>3</span></div>
+<label for="extra">Fracción hipotética del log(1+z) no atribuida al modelo <output id="extraVal"></output></label><div class="range"><span>0%</span><input id="extra" type="range" min="0" max="50" step="1" value="15"><span>50%</span></div>
+<small id="decomposition"></small>
+<p class="model-note" id="modelNote"></p>
+<button type="button" id="restoreModel">Restaurar interpretación de referencia</button>
+</div>
+<div class="controls"><h2>2. Rastrear los cálculos</h2>
+<label for="digits">Decimales de π <output id="digitsVal"></output></label><div class="range"><span>0</span><input id="digits" type="range" min="0" max="9" value="2"><span>doble</span></div>
+<label for="resolution">Intervalos de integración <output id="resolutionVal"></output></label><div class="range"><span>1</span><input id="resolution" type="range" min="0" max="12" value="2"><span>4096</span></div>
+<div class="axes">
+<div><label for="xTurns">Vueltas X <output id="xTurnsVal"></output></label><div class="range"><span>0</span><input id="xTurns" type="range" min="0" max="40" value="9"><span>40</span></div></div>
+<div><label for="yTurns">Vueltas Y <output id="yTurnsVal"></output></label><div class="range"><span>0</span><input id="yTurns" type="range" min="0" max="40" value="15"><span>40</span></div></div>
+<div><label for="zTurns">Vueltas Z <output id="zTurnsVal"></output></label><div class="range"><span>0</span><input id="zTurns" type="range" min="0" max="40" value="24"><span>40</span></div></div>
+</div>
+<small id="operations"></small>
+<button type="button" id="correct">Corregir solo el cálculo numérico</button>
+</div>
+</section>
+<div class="actions"><button type="button" id="reset">Repetir ejemplo inicial</button><a href="#audit">Ver trazabilidad y bibliografía ↓</a></div>
+<details id="audit"><summary>Ingeniería inversa · contribución firmada por etapa</summary>
+<p>Los residuos son diferencias de coordenadas, no vectores físicos de curvatura. La suma por etapas reconstruye el residuo total. El orden de rotaciones está fijado X → Y → Z; cambiarlo puede cambiar las contribuciones. Una vuelta exacta (cuatro giros de 90°) debe recuperar el vector original. El recuento de operaciones, por sí solo, no mide su error.</p>
+<table><thead><tr><th>Etapa</th><th>ΔX</th><th>ΔY</th><th>ΔZ</th><th>Δt</th></tr></thead><tbody id="steps"></tbody></table>
+<p>Primero se corrige B → C manteniendo el modelo. Si aún queda A → B, se estudian los supuestos físicos y el marco de referencia con observaciones adicionales. No se presupone que A sea la verdad ni que toda desviación sea un fallo: no es posible identificar su causa única usando solo un redshift y una dirección.</p>
+</details>
+<details><summary>Fórmulas, supuestos y contraste astronómico</summary>
+<p>En A usamos una ΛCDM plana de referencia: H₀ = 70 km/s/Mpc, Ωₘ = 0,3, ΩΛ = 0,7; omitimos radiación en este rango. Con E(z) = H(z)/H₀:</p>
+<p class="formula">D = (c/H₀) ∫₀ᶻ du/E(u)<br>t = −(1/H₀) ∫₀ᶻ du/[(1+u)E(u)]<br>(X, Y, Z) = D (cos δ cos α, cos δ sin α, sin δ)</p>
+<p>En ΛCDM, E(u) = √[0,3(1+u)³ + 0,7]. En la expansión lineal ilustrativa E(u) = 1+u. No se está modificando la constante matemática π ni la velocidad de la luz local. En A y B las integrales se aproximan con 4096 intervalos de punto medio, no son valores exactos. En C se reduce esa resolución deliberadamente y se redondea π para probar el algoritmo; se usan las funciones trigonométricas del lenguaje.</p>
+<p>Se descompone el redshift observado en factores: (1+z<sub>obs</sub>) = (1+z<sub>modelo</sub>)(1+z<sub>extra</sub>). El porcentaje de la barra se refiere al logaritmo del factor observado, no al porcentaje de distancia. La contribución adicional es un parámetro de sensibilidad, no un mecanismo identificado.</p>
+<p>El juguete estático usa D = (c/H₀) ln(1+z<sub>modelo</sub>), t = −D/c. No ofrece mecanismo para el redshift, ni una teoría cosmológica alternativa validada. En particular no demuestra que el Big Bang sea erróneo. La coordenada radial comóvil de FLRW y la distancia euclídea estática corresponden a convenciones de modelos distintas; restarlas permite comparar mapas inferidos, no definir una separación física invariante entre eventos. Tampoco se suman Gpc y Gyr como si fueran una misma unidad.</p>
+<p>Para revisar la expansión o la historia térmica temprana habría que ajustar datos independientes: distancias de fuentes calibradas, dilatación temporal en supernovas, oscilaciones acústicas bariónicas, radiación cósmica de fondo y abundancias primordiales. Una diferencia de cálculo no invalida por sí sola el modelo del Big Bang caliente.</p>
+</details>
+<details><summary>Bibliografía · del error computacional a la astronomía</summary>
+<ul>
+<li><a href="https://perso.univ-perp.fr/mmartel/hosc06.pdf">Matthieu Martel · Semantics of Roundoff Error Propagation in Finite Precision Calculations</a> — seguimiento de los errores elementales y su propagación.</li>
+<li><a href="https://doi.org/10.1145/2345156.2254118">Benz, Hildebrandt y Hack (2012) · FpDebug</a> — comparación de ejecuciones con mayor precisión y localización de errores.</li>
+<li><a href="https://herbgrind.ucsd.edu/">Sanchez-Stern, Panchekha, Lerner y Tatlock (2018) · Herbgrind</a> — causas de errores de punto flotante y dependencias de operaciones.</li>
+<li><a href="https://arxiv.org/abs/2304.06441">Garima Singh, Baidyanath Kundu, Harshitha Menon y colaboradores (2023) · CHEF-FP</a> — estimación de errores mediante diferenciación automática.</li>
+<li><a href="https://nhigham.com/2020/03/25/what-is-backward-error/">Nicholas J. Higham · What Is Backward Error?</a> — análisis inverso de perturbaciones en los datos.</li>
+<li><a href="https://arxiv.org/abs/astro-ph/9905116">David W. Hogg · Distance Measures in Cosmology</a> — distancias y tiempos cosmológicos, fórmulas de referencia.</li>
+<li><a href="https://doi.org/10.1093/mnras/stu920">Tamara M. Davis y Morag I. Scrimgeour (2014) · Deriving accurate peculiar velocities (even at high redshift)</a> — caso real de una aproximación que introduce un sesgo sistemático; no es una refutación cosmológica.</li>
+<li><a href="https://arxiv.org/abs/2406.05050">Dark Energy Survey (2024) · Slow supernovae show cosmological time dilation out to z ≈ 1</a> — 1504 supernovas de tipo Ia: contraste observacional que desfavorece los modelos sin dilatación temporal.</li>
+<li><a href="https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/">NASA · Big Bang and the Evolution of the Universe</a> — contexto observacional del modelo.</li>
+</ul>
+<p>Esta propuesta de trazabilidad vectorial es una aplicación didáctica propia del laboratorio, inspirada en esos métodos. No reproduce sus analizadores generales ni pretende atribuirles esta aplicación cosmológica. <a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md">Bibliografía general</a>.</p>
+</details>
+</main><script src="../lib/model-loader.js" data-entry="pi/vector-trace.js"></script><script defer src="../lib/navigation.js"></script></body></html>

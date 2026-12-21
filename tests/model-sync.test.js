@@ -8,6 +8,7 @@ import {runModel} from '../lib/runtime.js';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const catalog=JSON.parse(read('catalog/models.json'));
 const pages={
+  "pi/vector-trace.html": "pi/vector-trace.js",
   "euclid/index.html": "euclid/inverse.js",
   "experiments/moving-sphere.html": "main.js",
   "experiments/medium-memory.html": "experiments/medium-memory.js",

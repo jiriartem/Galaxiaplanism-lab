@@ -141,5 +141,93 @@
     "note": "Ecuación de Jacobi para campos normales y curvatura constante; las miniaturas son esquemas de separación, no superficies completas.",
     "accessed": "2026-12-21",
     "reuseLicense": null
+  },
+  {
+    "id": "BIB-014",
+    "author": "Matthieu Martel",
+    "title": "Semantics of Roundoff Error Propagation in Finite Precision Calculations",
+    "url": "https://perso.univ-perp.fr/mmartel/hosc06.pdf",
+    "relation": "consulta metodológica",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Seguimiento del origen y propagación de errores elementales.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-015",
+    "author": "Florian Benz, Andreas Hildebrandt y Sebastian Hack (2012)",
+    "title": "A dynamic program analysis to find floating-point accuracy problems (FpDebug)",
+    "url": "https://doi.org/10.1145/2345156.2254118",
+    "relation": "consulta metodológica",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Localización de problemas de precisión mediante comparación con mayor precisión.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-016",
+    "author": "Alex Sanchez-Stern, Pavel Panchekha, Sorin Lerner y Zachary Tatlock (2018)",
+    "title": "Finding Root Causes of Floating Point Error (Herbgrind)",
+    "url": "https://herbgrind.ucsd.edu/",
+    "relation": "consulta metodológica",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Trazabilidad y dependencias de errores de punto flotante.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-017",
+    "author": "Garima Singh, Baidyanath Kundu, Harshitha Menon, Alexander Penev, David J. Lange y Vassil Vassilev (2023)",
+    "title": "Fast And Automatic Floating Point Error Analysis With CHEF-FP",
+    "url": "https://arxiv.org/abs/2304.06441",
+    "relation": "consulta metodológica",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Análisis de aproximaciones mediante diferenciación automática.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-018",
+    "author": "David W. Hogg (1999)",
+    "title": "Distance Measures in Cosmology",
+    "url": "https://arxiv.org/abs/astro-ph/9905116",
+    "relation": "fundamento",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Distancia comóvil y tiempo de mirada retrospectiva en modelos cosmológicos.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-019",
+    "author": "Tamara M. Davis y Morag I. Scrimgeour (2014)",
+    "title": "Deriving accurate peculiar velocities (even at high redshift)",
+    "url": "https://doi.org/10.1093/mnras/stu920",
+    "relation": "fundamento",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Ejemplo astronómico real de sesgo por aproximación de los cálculos de velocidad peculiar; no implica una refutación cosmológica.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-020",
+    "author": "Dark Energy Survey (2024)",
+    "title": "The Dark Energy Survey Supernova Program: Slow supernovae show cosmological time dilation out to z ≈ 1",
+    "url": "https://arxiv.org/abs/2406.05050",
+    "relation": "contraste observacional",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Contraste de hipótesis sin dilatación temporal usando curvas de luz de supernovas.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-021",
+    "author": "NASA Science",
+    "title": "Big Bang and the Evolution of the Universe",
+    "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/",
+    "relation": "contraste observacional",
+    "scope": "pi/vector-trace.html; lib/vector-error.js",
+    "note": "Contexto de las observaciones de radiación cósmica de fondo y evolución cosmológica.",
+    "accessed": "2026-12-21",
+    "reuseLicense": null
   }
 ]
