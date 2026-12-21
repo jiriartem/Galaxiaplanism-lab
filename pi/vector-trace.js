@@ -12,9 +12,9 @@ function sEl(name,attrs={},text){
 }
 function drawSpace(vectors){
   const svg=$('space');svg.replaceChildren();
-  const max=Math.max(...vectors.map(norm),.001),scale=98/max;
+  const max=Math.max(...vectors.map(norm),.001),scale=108/max;
   // Isometric-style orthographic display, not a metric-preserving projection.
-  const project=([x,y,z])=>[195+scale*(.86*x-.86*y),145+scale*(.40*x+.40*y-.92*z)];
+  const project=([x,y,z])=>[195+scale*(.8*x+.6*y),145+scale*(-.3*x+.4*y-.866*z)];
   const line=(a,b,color,width=1,dash='')=>svg.append(sEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':width,'stroke-dasharray':dash}));
   const text=(x,y,t,fill='#bdcbdc',size=11,anchor='start')=>svg.append(sEl('text',{x,y,fill,'font-size':size,'text-anchor':anchor},t));
   text(8,15,'ESPACIO · proyección 3D','#dce8f8',12);
@@ -28,7 +28,7 @@ function drawSpace(vectors){
     const v=[0,0,0];v[j]=amax;
     const end=project(v);
     line(o,end,'#9bacc2',1.2);
-    text(end[0]+(j===1?-8:7),end[1]+(j===2?-3:10),['X','Y','Z'][j],'#e1e9f4',12,j===1?'end':'start');
+    text(end[0]+7,end[1]+(j===2?-3:10),['X','Y','Z'][j],'#e1e9f4',12);
   }
   svg.append(sEl('circle',{cx:o[0],cy:o[1],r:3,fill:'#fff'}));
   text(o[0]+5,o[1]+15,'Observador','#dce8f8',10);
@@ -49,10 +49,21 @@ function drawSpace(vectors){
   points.forEach((p,i)=>{
     // Ring sizes differ so coincident markers remain visible.
     svg.append(sEl('circle',{cx:p[0],cy:p[1],r:7+i*2.7,fill:'none',stroke:colors[i],'stroke-width':2.1}));
-    const near=groups.find(g=>Math.hypot(g.p[0]-p[0],g.p[1]-p[1])<20);
+    const near=groups.find(g=>Math.hypot(g.p[0]-p[0],g.p[1]-p[1])<18);
     if(near)near.names.push(labels[i]);else groups.push({p,names:[labels[i]],i});
   });
   groups.forEach(g=>text(Math.min(378,Math.max(12,g.p[0]+13)),Math.max(27,g.p[1]-13),g.names.join(' · '),colors[g.i],13));
+  // Local magnification preserves the projected direction, with an explicit scale.
+  const dx=points[2][0]-points[1][0],dy=points[2][1]-points[1][1],gap=Math.hypot(dx,dy);
+  const factor=gap>1e-8?Math.min(1e6,31/gap):1;
+  svg.append(sEl('rect',{x:7,y:25,width:130,height:98,rx:7,fill:'#142237',stroke:'#45566f','stroke-width':.8}));
+  text(14,39,'DETALLE B → C','#dce8f8',10);
+  const mb=[72,79],mc=[72+dx*factor,79+dy*factor];
+  line([32,79],[112,79],'#44556c',.7,'2 3');line([72,48],[72,110],'#44556c',.7,'2 3');
+  arrow(mb,mc,colors[2]);
+  svg.append(sEl('circle',{cx:mb[0],cy:mb[1],r:5,fill:'none',stroke:colors[1],'stroke-width':2}));
+  svg.append(sEl('circle',{cx:mc[0],cy:mc[1],r:3,fill:colors[2]}));
+  text(14,117,gap<=1e-8?'Coinciden en proyección':'Escala local ×'+fmt(factor,1),'#a6b8cf',10);
   text(8,252,'Escala de los ejes: '+fmt(amax,2)+' Gpc · proyección no métrica','#9aafc9',10);
 }
 function drawTime(vectors){
