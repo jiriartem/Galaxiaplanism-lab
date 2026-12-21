@@ -112,12 +112,19 @@ let grid=rows.map(row=>row.map(project)),color=['#69dbff','#a594ff','#589aff'][c
 for(let i=0;i<20;i+=mobile?2:1){let pts=grid.map(row=>row[i]);line(pts,color,.032,5);line(pts,color,i%5?.107:.32,1);
 let j=(t*4+i*7)%46|0;line(pts.slice(j,j+3),color,.36,1.2)}
 for(let j=0;j<49;j+=4)line([...grid[j],grid[j][0]],color,j===48?.43:.1,1)}
-let travel=smooth((t-16)/15);
+// Local orbital excursions near each terminal galaxy, not transit along the entire filament.
+let travel=smooth((t-16)/18);
 for(let [idx,[rows,col]] of tubes.entries()){
-let v=Math.max(0,Math.min(1,1-travel)),j=Math.min(47,Math.floor(v*48)),k=v*48-j;
-let a=(t*2+idx)%20,i=Math.floor(a),i2=(i+1)%20;
+let center=row=>row.reduce((a,p)=>add(a,p,1/row.length),[0,0,0]);
+let length=0;for(let j=1;j<rows.length;j++)length+=Math.hypot(...add(center(rows[j]),center(rows[j-1]),-1));
+let terminal=center(rows[48]),distance=Math.hypot(...add(terminal,[0,0,43],-1));
+let span=Math.min(.29,(3.4+distance*.15)/Math.max(1,length));
+let phase=t*.48+idx*.73;
+let v=1-span*(.12+.78*travel+.10*sin(phase));
+let j=Math.min(47,Math.floor(v*48)),k=v*48-j;
+let a=((t*(1.1+idx%4*.19)+idx*2.7)%20+20)%20,i=Math.floor(a),i2=(i+1)%20;
 let p=mix(mix(rows[j][i],rows[j][i2],a-i),mix(rows[j+1][i],rows[j+1][i2],a-i),k);
-let q=project(p);if(q&&t>15){let r=Math.max(3,Math.min(16,q[2]*.13));glow([q[0],q[1],1],r*3,idx%2?1:0,.9*smooth((t-15)/2));glow([q[0],q[1],1],r,3,.95*smooth((t-15)/2))}
+let q=project(p);if(q&&t>15){let r=Math.max(2,Math.min(14,q[2]*.13));glow([q[0],q[1],1],r*3,idx%2?1:0,.9*smooth((t-15)/2));glow([q[0],q[1],1],r,3,.95*smooth((t-15)/2))}
 }
 let reveal=smooth((t-26)/5);
 for(let [index,{p,u,v,r,dust,speed}] of discs.entries()){
@@ -131,7 +138,7 @@ if(s)glow(s,Math.max(size,1.35/s[2]),i,alpha)}
 glow(q,r*.28,3,1);glow(q,r*.13,3,1);
 // Each moving light follows a distinct spiral in its galaxy's own plane.
 const id=index,period=6.4+((id*17)%23)*.145;
-const phase=t/period+id*.381966,head=.5-.5*cos(tau*phase);
+const phase=t/period+id*.381966,head=(.5-.5*cos(tau*phase))*(1-smooth((t-16)/12))+.96*smooth((t-16)/12);
 const turns=1.28+((id*7+6)%13)*.075,sign=id%3===1?-1:1;
 const extent=r*(1.16+.065*((id*3)%5)),power=.84+.075*((id*5)%7);
 const tint=['#ffab47','#63ffdd','#ff83c6','#ffe479','#aa92ff'][id%5];
