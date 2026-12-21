@@ -3,6 +3,7 @@
 <canvas id="sky"></canvas><a class="back-home" href="../index.html" aria-label="Volver al inicio">← Inicio</a><footer class="on"><button id="play">Pausa</button><button id="reset">↺</button><input id="seek" aria-label="Tiempo" type="range" min="0" max="36" step=".01" value="0"><span id="time"></span><button id="full">⛶</button></footer>
 <div id="render-status" role="status" style="position:fixed;top:48px;left:12px;right:12px;color:#fff;font:14px system-ui;pointer-events:none">Cargando animación de Laniakea…</div><script>window.addEventListener("error",e=>{document.getElementById("render-status").textContent="Error de animación: "+e.message+" (línea "+e.lineno+")";document.getElementById("render-status").hidden=false});</script><script>
 const sky=document.getElementById('sky'),play=document.getElementById('play'),reset=document.getElementById('reset'),seek=document.getElementById('seek'),time=document.getElementById('time'),full=document.getElementById('full');
+const christmas=new URLSearchParams(location.search).has('navidad'),duration=christmas?48:36;seek.max=duration;
 const mobile=matchMedia('(pointer:coarse), (max-width:600px)').matches;
 const c=sky.getContext('2d'),tau=2*Math.PI,{sin,cos,sqrt}=Math;
 let seed=71,R=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -48,7 +49,7 @@ for(let p of points){if(p){if(prev)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])}
 c.strokeStyle=color;c.globalAlpha=alpha;c.lineWidth=width;c.stroke()}
 const belt=Array.from({length:1400},()=>[R()*tau,.87+.13*R(),(R()+R()-1)*.067,R()]);
 function solar(t,k){
-let size=Math.min(w,h)*(.11+.215*k),tilt=.59+.09*sin(t*.71),roll=-.22+.1*sin(.55*t);
+let size=Math.min(w,h)*(.075+.105*k),tilt=.59+.09*sin(t*.71),roll=-.22+.1*sin(.55*t);
 function pos(a,r,z=0,e=.04){
 let X=r*(cos(a)-e),Y=r*sin(a)*sqrt(1-e*e),d=1/(1+.18*Y);
 let y=Y*tilt+z;
@@ -64,10 +65,10 @@ let r=[.115,.186,.258,.33,.464,.594,.716,.815][i];
 line(orbit(r,i),'#a2d8ff',.26*k,1);
 let a=[.6,2.4,4.2,5.6,3.3,.3,1.8,4.8][i]+(t-34)*.105/r**1.5;
 return {p:pos(a,r,.023*sin(a+i),i===0?.14:.035),color,i,radius:[.009,.014,.015,.011,.044,.035,.025,.024][i]*size}});
-bodies.push({p:[w/2,h/2,1],color:'#ffc456',i:-1,radius:size*.057});
+bodies.push({p:[w/2,h/2,1],color:'#ffc456',i:-1,radius:size*.035});
 for(let {p:[x,y,d],color,i,radius} of bodies.sort((a,b)=>a.p[2]-b.p[2])){
 let r=Math.max(1.3,radius*d);
-if(i<0){glow([x,y,1],size*.34,1,k);glow([x,y,1],size*.17,5,k)}
+if(i<0){glow([x,y,1],size*.18,1,k);glow([x,y,1],size*.09,5,k)}
 c.save();c.globalCompositeOperation='source-over';c.globalAlpha=k;
 let a=Math.atan2(h/2-y,w/2-x),g=c.createRadialGradient(x+r*.42*cos(a),y+r*.42*sin(a),0,x,y,r);
 g.addColorStop(0,'#fffbea');g.addColorStop(.46,color);g.addColorStop(1,i<0?'#ff8b23':'#152035');
@@ -77,6 +78,29 @@ c.restore()}
 for(let [start,x,y] of [[31.4,.2,.29],[34.65,.78,.62]]){
 let b=t-start,light=Math.exp(-90*b*b)+.52*Math.exp(-52*(b-.31)**2);
 glow([w*x,h*y,1],w*.68,2,.34*light);glow([w*x,h*y,1],w*.31,0,.19*light)}
+}
+function observer(t,k){
+let m=Math.min(w,h),x=w/2+m*.27,y=h/2+m*.10,r=m*.065,b=1-.96*Math.exp(-Math.pow((t-33.5)/.19,2));
+c.save();c.globalCompositeOperation='source-over';c.globalAlpha=k;c.translate(x,y);
+c.strokeStyle='#a5dfff';c.lineWidth=1.5;c.beginPath();c.moveTo(-r,0);c.quadraticCurveTo(0,-r*b,r,0);c.quadraticCurveTo(0,r*b,-r,0);c.stroke();
+if(b>.15){c.fillStyle='#78b9df';c.beginPath();c.ellipse(0,0,r*.30,r*.40*b,0,0,tau);c.fill();c.fillStyle='#071222';c.beginPath();c.arc(0,0,r*.14*b,0,tau);c.fill()}
+c.fillStyle='#d5eaff';c.font=Math.max(10,m*.023)+'px system-ui';c.textAlign='center';c.fillText('Desde aquí miramos',0,r+16);c.restore();
+}
+function festive(t){
+let m=Math.min(w,h),a=smooth((t-36)/2),p=smooth((t-40)/5),cx=w/2,top=h*.13,base=h*.78;
+c.save();c.globalCompositeOperation='source-over';c.globalAlpha=a*.91;c.fillStyle='#020410';c.fillRect(0,0,w,h);c.globalAlpha=a;
+function poly(points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+c.fillStyle='#795039';c.fillRect(cx-m*.035,base,m*.07,m*.09);
+for(let j=3;j>=0;j--){let y=top+m*(.07+j*.12),r=m*(.11+j*.065);poly([[cx,y],[cx-r,y+m*.27],[cx+r,y+m*.27]],j%2?'#164d43':'#205e50')}
+for(let j=0;j<40;j++){let v=(j+1)/41,x=cx+sin(j*2.4)*m*.24*v,y=top+m*.10+v*m*.48;glow([x,y,1],m*.025,j%3,.9)}
+function person(x,red,label){let y=base-m*.06;c.fillStyle=red?'#a94150':'#303b4e';c.beginPath();c.ellipse(x,y,m*.065,m*.11,0,0,tau);c.fill();c.fillStyle='#edbd94';c.beginPath();c.arc(x,y-m*.13,m*.042,0,tau);c.fill();c.fillStyle='#fff';c.font=Math.max(10,m*.025)+'px system-ui';c.textAlign='center';c.fillText(label,x,base+m*.09);return [x,y-m*.18]}
+let left=person(cx-m*.35,false,'Olentzero'),right=person(cx+m*.35,true,'Maridomingi');
+c.fillStyle='#171d29';c.beginPath();c.ellipse(left[0],left[1],m*.065,m*.019,0,0,tau);c.fill();
+for(let j=0;j<3;j++){let x=left[0]+m*(.06+j*.04),y=base-m*.05+sin(t*3+j)*m*.014;c.strokeStyle='#f8c79a';c.lineWidth=2;for(let i=0;i<7;i++){c.beginPath();c.moveTo(x,y+m*.018);c.lineTo(x+sin((i-3)*.35)*m*.025,y-cos((i-3)*.35)*m*.025);c.stroke()}}
+let hx=right[0]+(cx-right[0])*p,hy=right[1]+(top-right[1])*p-sin(Math.PI*p)*m*.12;
+c.globalAlpha=a*(1-p);poly([[hx-m*.06,hy+m*.015],[hx,hy-m*.10],[hx+m*.06,hy+m*.015]],'#fff0df');
+c.globalAlpha=a*p;c.globalCompositeOperation='lighter';for(let j=0;j<300;j++){let r=m*.13*j/300,ang=j%3*tau/3+9*j/300+t*.3;glow([hx+r*cos(ang),hy+r*.38*sin(ang),1],m*.009,j%3,.7)}glow([hx,hy,1],m*.06,1,1);
+c.globalCompositeOperation='source-over';c.globalAlpha=a*p;c.fillStyle='#fff0c8';c.font=Math.max(14,m*.045)+'px system-ui';c.textAlign='center';c.fillText('Eguberri on!',cx,h*.93);c.restore();
 }
 function frame(t){
 let rect=sky.getBoundingClientRect(),vw=Math.max(1,rect.width),vh=Math.max(1,rect.height);
@@ -137,12 +161,13 @@ c.globalCompositeOperation='lighter';glow(xy,size*(3+2*pulse),id%2?0:1,.45+.54*p
 glow(xy,size*1.8,3,.75)}
 c.restore();
 }
-opacity=1;if(reveal)solar(t,reveal);
-seek.value=t;time.textContent=Math.floor(t)+' / 36 s';document.getElementById('render-status').hidden=false;document.getElementById('render-status').textContent='Laniakea · '+Math.floor(t)+' / 36 s';}
+opacity=1;if(reveal){solar(t,reveal);observer(t,reveal)}if(christmas&&t>36)festive(t);
+seek.value=t;time.textContent=Math.floor(t)+' / '+duration+' s';document.getElementById('render-status').hidden=false;document.getElementById('render-status').textContent='Laniakea · '+Math.floor(t)+' / '+duration+' s';}
+const mode=document.createElement('a');mode.className='back-home';mode.style.left='auto';mode.style.right='10px';mode.href=christmas?'./':'?navidad';mode.textContent=christmas?'Versión original':'Eguberri';document.body.append(mode);
 let t=0,last=performance.now(),run=true,timer,bar=document.querySelector('footer');
 function show(){bar.className='on';clearTimeout(timer);if(run)timer=setTimeout(()=>bar.className='',2100)}
 function toggle(){run=!run;play.textContent=run?'Pausa':'Reproducir';show()}
 play.onclick=toggle;reset.onclick=()=>{t=0;frame(t);if(!run)toggle()};seek.oninput=()=>{t=+seek.value;frame(t)};full.hidden=!document.documentElement.requestFullscreen;full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){show()}};
 window.onpointermove=show;window.onpointerdown=show;window.onresize=()=>{if(!run)frame(t)};window.visualViewport?.addEventListener("resize",()=>{if(!run)frame(t)});window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}};
-let rendered=0;function tick(now){if(mobile&&now-rendered<32){requestAnimationFrame(tick);return}rendered=now;if(run){t+=Math.min(.25,(now-last)/1000);if(t>=36){t=36;toggle();play.textContent='Repetir';play.onclick=()=>{if(t>=36)t=0;toggle()}}frame(t)}last=now;requestAnimationFrame(tick)}show();frame(0);requestAnimationFrame(tick)
+let rendered=0;function tick(now){if(mobile&&now-rendered<32){requestAnimationFrame(tick);return}rendered=now;if(run){t+=Math.min(.25,(now-last)/1000);if(t>=duration){t=duration;toggle();play.textContent='Repetir';play.onclick=()=>{if(t>=duration)t=0;toggle()}}frame(t)}last=now;requestAnimationFrame(tick)}show();frame(0);requestAnimationFrame(tick)
 </script></html>
