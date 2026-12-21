@@ -49,23 +49,23 @@ for(let p of points){if(p){if(prev)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])}
 c.strokeStyle=color;c.globalAlpha=alpha;c.lineWidth=width;c.stroke()}
 const belt=Array.from({length:1400},()=>[R()*tau,.87+.13*R(),(R()+R()-1)*.067,R()]);
 function solar(t,k){
-let size=Math.min(w,h)*(.075+.19*k)*(1-.83*smooth((t-31)/4)),tilt=.59+.09*sin(t*.71),roll=-.22+.1*sin(.55*t);
+let size=Math.min(w,h)*(.035+.29*smooth((t-27)/8)),tilt=.59+.09*sin(t*.71),roll=-.22+.1*sin(.55*t);
 function pos(a,r,z=0,e=.04){
 let X=r*(cos(a)-e),Y=r*sin(a)*sqrt(1-e*e),d=1/(1+.18*Y);
 let y=Y*tilt+z;
 return [w/2+size*d*(X*cos(roll)-y*sin(roll)),h/2+size*d*(X*sin(roll)+y*cos(roll)),d]}
 function orbit(r,i){return Array.from({length:121},(_,j)=>pos(tau*j/120,r,.023*sin(tau*j/120+i),i===0?.14:.035))}
-glow([w/2,h/2,1],size*1.35,4,.21*k);
+glow([w/2,h/2,1],size*1.35,4,.13*k);
 for(let [a,r,z,l] of belt){
 let [x,y]=pos(a+t*.095/r**1.5,r,z);
 c.fillStyle=l>.8?'#fff1c8':'#96ccff';c.globalAlpha=k*(.15+.65*l);let b=.55+l*size*.004;c.fillRect(x,y,b,b)}
 let colors=['#d0bfae','#ffca82','#50aeff','#eb7652','#edbd94','#f4d794','#85e3ef','#638cff'];
 let bodies=colors.map((color,i)=>{
 let r=[.115,.186,.258,.33,.464,.594,.716,.815][i];
-line(orbit(r,i),'#a2d8ff',.26*k,1);
+line(orbit(r,i),'#a2d8ff',.43*k,1);
 let a=[.6,2.4,4.2,5.6,3.3,.3,1.8,4.8][i]+(t-34)*.105/r**1.5;
 return {p:pos(a,r,.023*sin(a+i),i===0?.14:.035),color,i,radius:[.009,.014,.015,.011,.044,.035,.025,.024][i]*size}});
-bodies.push({p:[w/2,h/2,1],color:'#ffc456',i:-1,radius:size*.035});
+bodies.push({p:[w/2,h/2,1],color:'#ffc456',i:-1,radius:size*.045});
 for(let {p:[x,y,d],color,i,radius} of bodies.sort((a,b)=>a.p[2]-b.p[2])){
 let r=Math.max(1.3,radius*d);
 if(i<0){glow([x,y,1],size*.18,1,k);glow([x,y,1],size*.09,5,k)}
@@ -80,7 +80,7 @@ let b=t-start,light=Math.exp(-90*b*b)+.52*Math.exp(-52*(b-.31)**2);
 glow([w*x,h*y,1],w*.68,2,.34*light);glow([w*x,h*y,1],w*.31,0,.19*light)}
 }
 function observer(t,k){
-let m=Math.min(w,h),x=w/2,y=h/2,r=m*.27,a=smooth((t-31)/3),blink=1-.95*Math.exp(-((t-35.3)**2)/.045);
+let m=Math.min(w,h),x=w/2,y=h/2,r=m*.27,a=.36*Math.exp(-((t-32.5)**2)/.085),blink=1-.95*Math.exp(-((t-35.3)**2)/.045);
 c.save();c.globalCompositeOperation='lighter';
 for(let j=0;j<1100;j++){let q=j*2.399963,rr=.24+.76*((j*71%1103)/1103),xx=r*rr*cos(q),yy=r*rr*sin(q)*.65*blink;
 let edge=Math.pow(Math.abs(sin(q)),.7);glow([x+xx,y+yy,1],m*(.007+.018*edge),j%5===0?1:j%3===0?2:0,a*.48)}
@@ -128,7 +128,7 @@ let q=project(p);if(q&&t>15){let trail=[];for(let n=0;n<12;n++){let vv=Math.min(
 }
 let reveal=smooth((t-26)/5);
 for(let [index,{p,u,v,r,dust,speed}] of discs.entries()){
-opacity=index?1:1-reveal;
+opacity=index?1-.86*smooth((t-29)/7):1-reveal;
 if(!opacity)continue;
 let q=project(p);if(!q)continue;
 glow(q,r*1.7,4,.44);glow(q,r*.65,1,.76);
@@ -168,7 +168,7 @@ c.globalCompositeOperation='lighter';glow(xy,size*(3+2*pulse),id%2?0:1,.45+.54*p
 glow(xy,size*1.8,3,.75)}
 c.restore();
 }
-opacity=1;if(reveal){observer(t,reveal);solar(t,reveal*(1-smooth((t-34)/1.2)))}if(christmas&&t>36)festive(t);
+opacity=1;if(reveal){solar(t,reveal);observer(t,reveal)}if(christmas&&t>36)festive(t);
 seek.value=t;time.textContent=Math.floor(t)+' / '+duration+' s';document.getElementById('render-status').hidden=false;document.getElementById('render-status').textContent='Laniakea · '+Math.floor(t)+' / '+duration+' s';}
 const mode=document.createElement('a');mode.className='back-home';mode.style.left='auto';mode.style.right='10px';mode.href=christmas?'./':'?navidad';mode.textContent=christmas?'Versión original':'Eguberri';document.body.append(mode);
 let t=0,last=performance.now(),run=true,timer,bar=document.querySelector('footer');
