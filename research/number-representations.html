@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fracciones frente a decimales · Galaxiaplanismo Lab</title>
+<link rel="stylesheet" href="../style/lab.css"><link rel="stylesheet" href="../style/navigation.css"><link rel="stylesheet" href="../style/wizard.css?v=1">
+<link rel="stylesheet" href="solar-outward.css?v=1">
+<style>*{box-sizing:border-box}.measurement{padding:7px 0;border-bottom:1px solid var(--line)}.lab-result{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.lab-result b,.lab-result span{font-size:.92rem}.bar{height:9px;border-radius:4px;background:var(--panel);overflow:hidden;margin:5px 0}.bar div{height:100%;border-radius:4px;min-width:1px}.chart-label{color:var(--muted);font-size:.76rem}.result-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.result-pair>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.big-result{font-size:clamp(1.05rem,4vw,1.8rem);font-weight:700;font-variant-numeric:tabular-nums}code{overflow-wrap:anywhere}@media(max-width:650px){.measurement{padding:5px 0}.lab-result b,.lab-result span{font-size:.83rem}.lab-result small{font-size:.72rem}.result-pair>div{padding:9px}}</style></head>
+<body><main><h1>Fracciones frente a decimales</h1><p class="intro">¿Cuánto cuesta calcular sin perder exactitud? Distintas representaciones y algoritmos reorganizados desde sus propias propiedades.</p>
+<div data-lab-wizard><section data-step="El resultado"><h2>¿Y si cambiamos el algoritmo?</h2>
+<div class="example"><div class="diagram"><svg viewBox="0 0 300 180" role="img" aria-label="Circunferencia unidad y triángulo racional con catetos tres quintos y cuatro quintos">
+<circle cx="130" cy="90" r="73" fill="none" stroke="#859bb9" stroke-width="1.5"/><path d="M37 90H223M130 9V171" stroke="#536581" stroke-dasharray="4 4"/><path d="M130 90H173.8V31.6Z" fill="#63afab" fill-opacity=".12" stroke="#80c9b9" stroke-width="2"/>
+<path d="M164 90V81H173.8" fill="none" stroke="#80c9b9"/><circle cx="173.8" cy="31.6" r="4" fill="#efd38d"/><g fill="#e1e9fa" font-size="12"><text x="144" y="106">3/5</text><text x="184" y="63">4/5</text><text x="109" y="56">1</text><text x="182" y="27">(3/5, 4/5)</text></g></svg></div>
+<div><p>Un giro construido desde las proporciones, sin calcular π, senos ni cosenos:</p><p><code>x′ = (3x − 4y)/5<br>y′ = (4x + 3y)/5</code></p><p>Podemos mantener enteros, dividir al final y calcular el punto de llegada por potencias.</p></div></div>
+<div class="result-pair"><div><small>Fracción genérica · 1.000 giros</small><div class="big-result">21.293 ms</div><small>Error: 0</small></div><div><small>Enteros y potencias</small><div class="big-result">0.048 ms</div><small>Error: 0</small></div></div>
+<p>En esta medición, el algoritmo de enteros por potencias es unas 440 veces más rápido que la iteración con fracciones genéricas. La trigonometría directa es aún más rápida, pero no conserva las coordenadas exactas. Solo se compara el punto final.</p>
+<div class="line-grid"><button data-next-step="1"><b>Giro racional</b><span>Geometría e implementación</span></button><button data-next-step="2"><b>Sumar 1/10</b><span>Decimal finito</span></button><button data-next-step="3"><b>Sumar 1/3</b><span>Denominador común</span></button><button data-next-step="4"><b>Multiplicar 1,001</b><span>Crecimiento del denominador</span></button><button data-next-step="5"><b>Método y procedencia</b><span>Reproducir la medición</span></button></div><p><a href="../pi/">← π y sensibilidad numérica</a></p></section>
+<section data-step="Geometría racional"><h2>1.000 giros, seis algoritmos</h2><p>La transformación (3+4i)/5 tiene módulo exactamente uno. Hacemos la composición como producto de pares: (a,b)·(c,d) = (ac−bd,ad+bc). Calculamos (3+4i)<sup>n</sup>/5<sup>n</sup> con enteros; por cuadrados sucesivos hacen falta O(log n) productos de pares, aunque el tamaño de los enteros crece. Para obtener todos los puntos haría falta otro algoritmo.</p>
+<p><b>Referencia final:</b> (-0.865130813880141447, -0.501546283881242668) mostrada con 18 cifras. El denominador 5<sup>1000</sup> tiene 2322 bits.</p>
+<p class="chart-label">Mediana de ejecución · verde: exacto · naranja: aproximado</p>
+<div class="measurement"><div class="lab-result"><b>Binario · iteración</b><span>0.1215 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:0.571%;background:#d49548"></div></div>
+<small>Error máximo en X o Y: 5.218406624E-14 · error de x²+y²: 4.852277531E-14</small></div><div class="measurement"><div class="lab-result"><b>Binario · potencias</b><span>0.0042 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:0.020%;background:#d49548"></div></div>
+<small>Error máximo en X o Y: 7.838532962E-14 · error de x²+y²: 4.771930207E-14</small></div><div class="measurement"><div class="lab-result"><b>Trigonometría directa</b><span>0.0033 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:0.015%;background:#d49548"></div></div>
+<small>Error máximo en X o Y: 5.384223261E-14 · error de x²+y²: -1.003049588E-17</small></div><div class="measurement"><div class="lab-result"><b>Fracciones · iteración</b><span>21.2933 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:100.000%;background:#519d8c"></div></div>
+<small>Error máximo en X o Y: 0 · error de x²+y²: 0</small></div><div class="measurement"><div class="lab-result"><b>Enteros · dividir al final</b><span>0.5542 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:2.602%;background:#519d8c"></div></div>
+<small>Error máximo en X o Y: 0 · error de x²+y²: 0</small></div><div class="measurement"><div class="lab-result"><b>Enteros · potencias</b><span>0.0483 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:0.227%;background:#519d8c"></div></div>
+<small>Error máximo en X o Y: 0 · error de x²+y²: 0</small></div>
+<small>Para un único punto final, la trigonometría directa y las potencias binarias son controles más justos que un bucle. Sus tiempos tan cortos son orientativos. No representa una órbita física. El giro no es un múltiplo racional conocido de π; deriva de un punto racional de la circunferencia. No todos los giros tienen coordenadas racionales exactas.</small></section>
+<section data-step="Sumar una décima">
+<h2>Sumar una décima · 100,000 operaciones</h2><p>Una décima es representable exactamente en decimal, pero no en binario finito.</p>
+<p><b>Referencia racional</b>: 10000 (mostrada con hasta 18 cifras significativas).</p>
+<p class="chart-label">Mediana de tiempo de ejecución · escala lineal dentro de este caso</p>
+<div class="measurement"><div class="lab-result"><b>Binario 64 bits</b><span>1.9540 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:4.292%;background:#4b8cb4"></div></div>
+<div class="lab-result"><small>Error con signo: 1.884836820e-8</small><small>Rango: 1.9142–2.4199 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Decimal · 16 cifras</b><span>5.3133 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:11.672%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 5.0883–5.7634 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Decimal · 34 cifras</b><span>5.1306 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:11.271%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 4.9889–6.7805 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Fracción reducida</b><span>45.5213 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:100.000%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 44.8010–47.5174 ms</small></div><small>Denominador: 1 bits.</small></div><div class="measurement"><div class="lab-result"><b>Denominador común</b><span>2.3290 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:5.116%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 2.2892–3.5818 ms</small></div><small>Denominador: 1 bits.</small></div>
+<small>El error se obtiene restando al resultado realmente almacenado la referencia racional exacta, antes de redondear para mostrarlo. El color verde indica exactitud del cálculo.</small></section><section data-step="Sumar un tercio">
+<h2>Sumar un tercio · 100,000 operaciones</h2><p>Un tercio no tiene una representación decimal ni binaria finita. El denominador común permite mantener exactitud sin reducir cada suma.</p>
+<p><b>Referencia racional</b>: 33333.3333333333333 (mostrada con hasta 18 cifras significativas).</p>
+<p class="chart-label">Mediana de tiempo de ejecución · escala lineal dentro de este caso</p>
+<div class="measurement"><div class="lab-result"><b>Binario 64 bits</b><span>1.9259 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:4.341%;background:#4b8cb4"></div></div>
+<div class="lab-result"><small>Error con signo: -4.357328483e-8</small><small>Rango: 1.8751–2.1635 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Decimal · 16 cifras</b><span>8.2582 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:18.615%;background:#d49548"></div></div>
+<div class="lab-result"><small>Error con signo: -2.424233333e-7</small><small>Rango: 7.9585–10.4808 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Decimal · 34 cifras</b><span>9.0960 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:20.503%;background:#d49548"></div></div>
+<div class="lab-result"><small>Error con signo: -2.424233333e-25</small><small>Rango: 8.7529–10.5694 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Fracción reducida</b><span>44.3641 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:100.000%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 42.1146–61.2623 ms</small></div><small>Denominador: 2 bits.</small></div><div class="measurement"><div class="lab-result"><b>Denominador común</b><span>2.3446 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:5.285%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 2.2998–2.4848 ms</small></div><small>Denominador: 2 bits.</small></div>
+<small>El error se obtiene restando al resultado realmente almacenado la referencia racional exacta, antes de redondear para mostrarlo. El color verde indica exactitud del cálculo.</small></section><section data-step="Multiplicar por 1,001">
+<h2>Multiplicar por 1,001 · 1,000 operaciones</h2><p>Al repetir un producto con factores coprimos, el numerador y el denominador crecen. El coste de mantener una fracción exacta también crece.</p>
+<p><b>Referencia racional</b>: 2.71692393223589246 (mostrada con hasta 18 cifras significativas).</p>
+<p class="chart-label">Mediana de tiempo de ejecución · escala lineal dentro de este caso</p>
+<div class="measurement"><div class="lab-result"><b>Binario 64 bits</b><span>0.0224 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:1.026%;background:#4b8cb4"></div></div>
+<div class="lab-result"><small>Error con signo: -2.939862310e-13</small><small>Rango: 0.0184–0.0235 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Decimal · 16 cifras</b><span>0.0753 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:3.443%;background:#d49548"></div></div>
+<div class="lab-result"><small>Error con signo: 3.542616912e-15</small><small>Rango: 0.0728–0.0910 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Decimal · 34 cifras</b><span>0.0837 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:3.831%;background:#d49548"></div></div>
+<div class="lab-result"><small>Error con signo: -3.318896432e-32</small><small>Rango: 0.0787–0.1753 ms</small></div></div><div class="measurement"><div class="lab-result"><b>Fracción reducida</b><span>2.1860 ms</span></div>
+<div class="bar" aria-hidden="true"><div style="width:100.000%;background:#519d8c"></div></div>
+<div class="lab-result"><small>Error con signo: 0 (exacto)</small><small>Rango: 2.1500–2.3262 ms</small></div><small>Denominador: 9,966 bits.</small></div>
+<small>El error se obtiene restando al resultado realmente almacenado la referencia racional exacta, antes de redondear para mostrarlo. El color verde indica exactitud del cálculo.</small></section>
+<section data-step="Método y procedencia"><h2>Reproducir antes de generalizar</h2>
+<p>Medición local: CPython 3.12.16, x86_64; 9 repeticiones por método, calentamiento previo y rotación del orden. Se excluyen conversión inicial de operandos y formateo. Decimal usa 16 o 34 cifras significativas y redondeo al par; no decimales fijos tras la coma. Los resultados exactos se comparan como racionales.</p>
+<p>Se miden implementaciones, no solo el coste matemático abstracto. El bucle Python, el hardware y la carga del equipo influyen. Las sumas aprovechan denominador común; por otro lado, la geometría explota un patrón racional y aplaza las divisiones, con control del crecimiento de enteros. Las mediciones por potencias no generan la secuencia completa de puntos.</p>
+<p><a href="number-representations.py">Código Python</a> · <a href="data/number-representations.json">Resultados JSON</a>. Ejecutar: <code>python research/number-representations.py</code>. Para regenerar la vista: <code>python research/number-representations.py --html research/data/number-representations.json</code>.</p>
+<h3>Historia sin una única escala de progreso</h3><p>El Papiro Rhind muestra fracciones unitarias egipcias. Al-Uqlidisi trató las fracciones decimales en el siglo X, antes de al-Kashi y Stevin. Barbara J. Williams y María del Carmen Jorge y Jorge (2008) reconstruyeron algoritmos de medición acolhuas con unidades relacionadas; sus métodos no deben valorarse solo desde nuestra notación.</p>
+<p><a href="https://mathworld.wolfram.com/RhindPapyrus.html">Papiro Rhind</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Uqlidisi/">Al-Uqlidisi</a> · <a href="https://doi.org/10.1126/science.1153976">Aritmética acolhua</a> · <a href="https://docs.python.org/3/library/fractions.html">Fraction</a> · <a href="https://docs.python.org/3/library/decimal.html">Decimal</a>.</p>
+<p><b>Aplicación:</b> en una trayectoria conservar fracciones para subdivisiones, proporciones y ángulos racionales en vueltas antes de evaluar senos y cosenos. π es irracional: expresarlo como 22/7 no lo convierte en valor exacto. Comparar después la precisión y el coste de la fase trigonométrica, sin atribuir errores numéricos a cambios físicos.</p><p><a href="../euclid/#inverse-geometry">Ingeniería geométrica inversa</a> · <a href="../pi/vector-trace.html">Trazabilidad vectorial</a> · <a href="../bias/#procedencia">Auditoría de procedencia</a>.</p>
+</section></div></main><script src="../lib/page-wizard.js?v=2"></script><script defer src="../lib/navigation.js"></script></body></html>
