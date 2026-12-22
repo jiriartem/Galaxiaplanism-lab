@@ -1,0 +1,7 @@
+# Borrador retirado por solicitud del autor. Mantener el código y las pruebas
+# en el repositorio, pero no incluirlo en GitHub Pages sin autorización.
+exclude:
+  - research/directional-balance.html
+  - research/directional-balance.js
+  - research/directional-balance.css
+  - research/_drafts
