@@ -58,6 +58,46 @@ class BrowserSmoke(unittest.TestCase):
         self.assertTrue(response.ok)
         return page
 
+    def test_navigation_categories(self):
+        names = ['Inicio', 'Observación', 'Fundamentos', 'Experimentación',
+                 'Investigación', 'Documentación']
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('index.html', mobile)
+                nav = page.get_by_role('navigation', name='Navegación del laboratorio')
+                self.assertEqual(nav.locator('.lab-category').all_text_contents(), names)
+                groups = page.locator('.home-menu .menu-group')
+                self.assertEqual(groups.locator('h2.h5').all_text_contents(), names[1:])
+                for i, name in enumerate(names[1:]):
+                    summary = nav.locator('summary').nth(i)
+                    summary.click()
+                    details = nav.locator('details').nth(i)
+                    expect(details).to_have_attribute('open', '')
+                    self.assertEqual(
+                        details.locator('.lab-submenu a').evaluate_all('(links)=>links.map(a=>a.href)'),
+                        groups.nth(i).locator('a.card').evaluate_all('(links)=>links.map(a=>a.href)'))
+                    self.assertEqual(nav.locator('details[open]').count(), 1)
+                    self.assertTrue(details.locator('.lab-submenu').evaluate(
+                        '(el)=>{const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth}'))
+                last = nav.locator('summary').last
+                last.focus()
+                page.keyboard.press('Escape')
+                expect(nav.locator('details[open]')).to_have_count(0)
+                expect(last).to_be_focused()
+                exp = nav.locator('summary').nth(2)
+                exp.focus()
+                page.keyboard.press('Enter')
+                expect(nav.locator('details[open]')).to_have_count(1)
+                nav.get_by_role('link', name='Modelos comparativos').click()
+                expect(page).to_have_url(self.base + 'experiments/compare.html#comparar')
+                expect(nav.locator('a[href$="#comparar"]')).to_have_attribute('aria-current', 'page')
+                nav.locator('summary').nth(2).click()
+                nav.get_by_role('link', name='Catálogo de modelos').click()
+                expect(page).to_have_url(self.base + 'experiments/compare.html#catalogo')
+                expect(nav.locator('a[href$="#catalogo"]')).to_have_attribute('aria-current', 'page')
+                nav.get_by_role('link', name='Inicio', exact=True).click()
+                expect(page).to_have_url(self.base + 'index.html')
+
     def test_catalog_compare_reload_and_export(self):
         for mobile in (False, True):
             with self.subTest(mobile=mobile):
@@ -131,6 +171,12 @@ class BrowserSmoke(unittest.TestCase):
             with self.subTest(mobile=mobile):
                 page = self.open('laniakea/', mobile)
                 expect(page.locator('#render-status')).to_contain_text('Laniakea ·')
+                nav = page.get_by_role('navigation', name='Navegación del laboratorio')
+                expect(nav.locator('details[data-active] summary')).to_have_text('Investigación')
+                nav.locator('details[data-active] summary').click()
+                expect(nav.locator('details[open] .lab-submenu')).to_be_visible()
+                page.keyboard.press('Escape')
+                expect(nav.locator('details[open]')).to_have_count(0)
                 page.locator('#play').evaluate('(button) => {if(button.textContent==="Pausa")button.click()}')
                 expect(page.locator('#play')).to_have_text('Reproducir')
                 page.locator('#seek').evaluate('(input)=>{input.value=30;input.dispatchEvent(new Event("input",{bubbles:true}))}')
