@@ -363,3 +363,10 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 - [Python: fractions](https://docs.python.org/3/library/fractions.html) y [decimal](https://docs.python.org/3/library/decimal.html): aritméticas racional y decimal.
 - [MDN: Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number): representación binaria de precisión doble, distinta de decimal exacto.
 - [Experimento reproducible](number-representations.py) · [Mediciones](data/number-representations.json) · [Vista](number-representations.html). Medición local CPython, resultados dependientes de implementación y operaciones; no inferir coste universal ni equivalencias físicas.
+
+
+### Selección de representación y revisión adaptativa
+
+- [Jonathan Richard Shewchuk, Adaptive Precision Floating-Point Arithmetic and Fast Robust Predicates for Computational Geometry](https://www.cs.cmu.edu/~quake/robust.html): precisión adaptativa y decisiones geométricas robustas; antecedente metodológico, no el mismo algoritmo.
+- [CGAL, Filtered_predicate](https://doc.cgal.org/4.12.2/Kernel_23/classCGAL_1_1Filtered__predicate.html): filtro aproximado y cálculo exacto de respaldo.
+- [Programa y ensayos mixtos](number-representations.py) · [Datos completos](data/number-representations.json). Los 80.000 sumandos se ensayan alternados y por bloques; la rama decimal utiliza punto fijo entero y la racional agrupa por denominador. Control adicional: agrupar todas las fracciones. Revisión por intervalos demostrada en un umbral, sin medir su velocidad.
