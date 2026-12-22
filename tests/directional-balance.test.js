@@ -30,3 +30,16 @@ test('Variación de Venus: escala inversa con intervalo y cota fotónica insufic
  const a=venusChange(100),b=venusChange(5114);assert.ok(a.ratio>9800&&a.ratio<9900);assert.ok(b.ratio>190&&b.ratio<200);assert.ok(approx(a.deltaL,b.deltaL));assert.ok(approx(a.torque*100,b.torque*5114));assert.ok(a.minimumDays>980000);
  for(const planet of Object.values(planets))assert.ok(balance(planet).maxAcceleration/balance(planet).orbitalAcceleration<1e-11);
 });
+
+test('Umbrales de inversión e intervalo de pares opuestos',async()=>{
+ const {signWindow}=await import('../lib/directional-balance.js');
+ const w=signWindow();assert.ok(w.matchingWindow);assert.ok(w.thresholds.venus<defaults.outside&&defaults.outside<w.thresholds.mercury);
+ for(const [k,p] of Object.entries(planets))assert.equal(balance(p,{...defaults,outside:w.thresholds[k]}).spinEffect,0);
+ assert.equal(signWindow({...defaults,solarTop:50,outsideTop:50}).simultaneousZero,true);
+ assert.equal(signWindow({...defaults,solarTop:51,outsideTop:75}).matchingWindow,false);
+ assert.equal(signWindow({...defaults,outsideTop:75}).opposing,false);
+});
+test('Cota inversa de irradiancia exterior requerida',async()=>{
+ const {minimumOutsideForVenus}=await import('../lib/directional-balance.js');
+ assert.ok(minimumOutsideForVenus(100)>2.5e7);assert.ok(minimumOutsideForVenus(5114)>4.9e5);assert.ok(minimumOutsideForVenus(100)>minimumOutsideForVenus(5114));
+});
