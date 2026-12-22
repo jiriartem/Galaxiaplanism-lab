@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style/lab.css"><link rel="stylesheet" href="../style/navigation.css"><link rel="stylesheet" href="../style/wizard.css?v=1"><link rel="stylesheet" href="solar-outward.css?v=1"></head>
 <body><main>
 <h1>Del sistema solar hacia fuera</h1>
-<p class="intro">Calibrar antes de extrapolar. ¿En qué momento una señal bien medida empieza a depender de nuestra interpretación?</p>
+<p class="intro">Calibrar antes de extrapolar: mirar hacia fuera, distinguir lo que llega y lo que sale, y conservar la procedencia de las mediciones.</p>
 <div data-lab-wizard>
 <section data-step="Mapa de investigación" id="programa">
 <h2>Empezar por casa</h2>
@@ -18,15 +18,47 @@
 <g fill="#8396b8" font-size="10" text-anchor="middle"><text x="72" y="148">rango / luz</text><text x="213" y="148">radio / tiempo</text><text x="355" y="148">paralaje / órbitas</text><text x="507" y="148">distancias / redshift</text></g>
 </svg>
 <div class="line-grid">
-<button data-next-step="1"><b>Redshift local</b><span>Luz del Sol reflejada en la Luna</span></button>
-<button data-next-step="2"><b>Fondo de microondas</b><span>Movimiento del observador y polvo interplanetario</span></button>
-<button data-next-step="3"><b>Posición y tiempo</b><span>Ingeniería geométrica inversa con señales de radio</span></button>
-<button data-next-step="4"><b>Residuos y energía oscura</b><span>Comparar escalas antes de proponer física nueva</span></button>
-<button data-next-step="5"><b>De estrellas a galaxias</b><span>Banik, Gaia y calibración de distancias</span></button>
-<button data-next-step="6"><b>Ondas y líneas abiertas</b><span>Duda, propagación y falsabilidad</span></button>
+<button data-next-step="1"><b>Eclipses: mirar hacia fuera</b><span>Entradas, emisión solar y posibles señales dispersadas</span></button>
+<button data-next-step="2"><b>Gravedad, materia y procedencia</b><span>Observaciones, modelos y saberes anteriores</span></button>
+<button data-next-step="3"><b>Redshift local</b><span>Luz del Sol reflejada en la Luna</span></button>
+<button data-next-step="4"><b>Fondo de microondas</b><span>Movimiento del observador y polvo interplanetario</span></button>
+<button data-next-step="5"><b>Posición y tiempo</b><span>Ingeniería geométrica inversa con señales de radio</span></button>
+<button data-next-step="6"><b>Residuos y energía oscura</b><span>Comparar escalas antes de proponer física nueva</span></button>
+<button data-next-step="7"><b>De estrellas a galaxias</b><span>Banik, Gaia y calibración de distancias</span></button>
+<button data-next-step="8"><b>Ondas y líneas abiertas</b><span>Duda, propagación y falsabilidad</span></button>
 </div>
 <p><a href="observed-data.html"><b>Explorar los datos observacionales descargados →</b></a></p>
 <small>Separar dato observado, reducción/calibración, predicción, incertidumbre y residuo. Un resultado negativo también cuenta. Las calculadoras de esta sección son sensibilidades locales, no nuevas mediciones.</small>
+</section>
+<section data-step="Eclipses y direcciones" id="eclipses">
+<h2>¿Qué entra en el sistema solar y qué sale de él?</h2>
+<p>Las órbitas son observaciones contrastadas; su explicación mediante la gravitación tiene un amplio respaldo experimental. También se han detectado ondas gravitacionales. Incorporarlas al inventario de relaciones físicas es legítimo: no demuestra que expliquen las órbitas ni que exista una sombra gravitacional.</p>
+<svg class="map" viewBox="0 0 640 215" role="img" aria-label="Esquema de direcciones: ondas entrantes desde el exterior, emisión solar saliente y posibles señales modificadas por otros cuerpos">
+<defs><marker id="incoming-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#80baff"/></marker><marker id="solar-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#edc16f"/></marker><marker id="scatter-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#c6a9ff"/></marker></defs>
+<rect width="640" height="215" rx="12" fill="#111c30"/>
+<g fill="none" stroke="#64758f" opacity=".8"><ellipse cx="319" cy="104" rx="104" ry="38" transform="rotate(-12 319 104)"/><ellipse cx="319" cy="104" rx="190" ry="65" transform="rotate(-12 319 104)"/></g>
+<g fill="none" stroke="#80baff" stroke-width="2.3" marker-end="url(#incoming-arrow)"><path d="M29 36 L182 74"/><path d="M32 105 L195 105"/><path d="M614 25 L485 56"/><path d="M604 155 L501 130"/><path d="M317 12 L317 68"/></g>
+<circle cx="319" cy="104" r="20" fill="#edb85d"/><circle cx="420" cy="82" r="9" fill="#86b9ed"/><circle cx="496" cy="111" r="14" fill="#bb9d87"/><circle cx="231" cy="138" r="5" fill="#b7c1d3"/>
+<g fill="none" stroke="#edc16f" stroke-width="2" marker-end="url(#solar-arrow)"><path d="M342 101 L403 85"/><path d="M298 114 L245 135"/><path d="M319 127 L319 170"/><path d="M342 110 L476 111"/></g>
+<g fill="none" stroke="#c6a9ff" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#scatter-arrow)"><path d="M508 103 Q536 73 565 65"/><path d="M505 122 Q530 150 561 167"/><path d="M428 78 Q453 58 465 31"/></g>
+<g fill="#e1e9fa" font-size="12" text-anchor="middle"><text x="319" y="106" fill="#30220e">Sol</text><text x="420" y="67">Tierra</text><text x="496" y="94">Júpiter</text><text x="231" y="157">Luna</text></g>
+<g font-size="12" text-anchor="middle"><text x="106" y="198" fill="#80baff">Entradas: buscar en el cielo</text><text x="320" y="198" fill="#edc16f">Salida solar: medir</text><text x="529" y="198" fill="#c6a9ff">Dispersión: contrastar</text></g>
+</svg>
+<small>Esquema de direcciones, no mapa de fuentes reales ni escala de intensidad. La luz solar saliente es observable; las emisiones gravitacionales solares y los posibles ecos exigen pruebas separadas.</small>
+<div class="line-grid">
+<div class="case"><h3>1 · Entradas</h3><p>Comparar direcciones fijas en el cielo con distintas fases orbitales: plano de la eclíptica, polos y direcciones de fuentes conocidas. Registrar frecuencia, polarización, fase y amplitud, y respuesta de cada detector.</p><small><a href="https://dcc.ligo.org/LIGO-P2500380/public">LVK: búsqueda direccional de ondas persistentes</a>. Los mapas establecen límites, no detecciones de un flujo permanente.</small></div>
+<div class="case"><h3>2 · Salida solar</h3><p>Separar radiación electromagnética, viento solar y perturbaciones gravitacionales. Buscar coherencia con dirección solar, frecuencia y distancia.</p><small><a href="https://doi.org/10.1103/PhysRevD.54.1287">Cutler y Lindblom (1996): heliosismología gravitacional propuesta</a>. No implica una emisión gravitacional solar ya detectada.</small></div>
+<div class="case"><h3>3 · Eclipses</h3><p>Comparar una misma fuente antes, durante y después de una alineación. Predecir la modulación por lente y difracción; buscar residuos sin identificar una caída de amplitud automáticamente con absorción.</p><small><a href="https://arxiv.org/abs/2304.08220">Takahashi, Morisaki y Suyama (2023)</a>: cálculo de lente solar para señales de púlsares hipotéticamente detectables.</small></div>
+<div class="case"><h3>4 · Otros cuerpos</h3><p>Usar Luna, Júpiter y Saturno para controles de geometría, respuesta de materia y propagación. Un reflejo de luz no constituye un reflejo gravitacional observado.</p><small><a href="https://doi.org/10.1103/PhysRevD.90.102001">Apollo: límites sísmicos</a> · <a href="https://arxiv.org/abs/2206.09886">Gaia: luz junto a Júpiter</a> · <a href="https://pds-rings.seti.org/cassini/rss/">Cassini: ocultaciones de anillos</a>.</small></div>
+</div>
+<p class="protocol"><b>Orden de trabajo:</b> primero contrastar la propagación y direcciones con <a href="https://ssd.jpl.nasa.gov/horizons/">efemérides</a>, <a href="https://gwosc.org/">datos de detectores</a> y ocultaciones electromagnéticas controladas; después evaluar si alguna relación adicional mejora la predicción orbital. No ajustar una contribución libre por cada astro. <a href="../experiments/shadow.html">Sombra que tanto me asombra</a>.</p>
+</section>
+<section data-step="Gravedad, materia y procedencia" id="gravedad-relaciones">
+<h2>La observación no es su interpretación</h2>
+<p>El laboratorio propone estudiar la gravedad como un conjunto de efectos y relaciones, no dar por cerrada su naturaleza última. Las órbitas y aceleraciones están medidas; los modelos de Newton y Einstein tienen evidencia independiente y la falta de detección de gravitones no invalida la relatividad general. La existencia de ondas gravitacionales es otro dato contrastado, pero su contribución orbital adicional es una pregunta, no un resultado.</p>
+<div class="research-card"><h3>Masa, atmósfera y aceleración</h3><p>Los parámetros gravitacionales GM se ajustan a observaciones dinámicas; muchas masas planetarias publicadas se deducen como GM/G. No usar esas mismas masas para validar de manera circular la ley que las produjo. Conservar estimaciones independientes de geometría, composición, estructura y masa inercial cuando existan.</p><p><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">JPL: parámetros físicos</a> · <a href="https://pgda.gsfc.nasa.gov/products/50">GRAIL: Luna sin atmósfera sustancial</a> · <a href="https://doi.org/10.1103/PhysRevLett.129.121102">MICROSCOPE: prueba de equivalencia</a> · <a href="https://doi.org/10.1038/s41586-021-03250-7">Westphal et al.: atracción entre pequeñas masas</a>.</p><small>La Luna y Mercurio tienen gravedad sin una atmósfera densa; no basta con la presión atmosférica para explicar las aceleraciones. Una hipótesis ondulatoria debe predecir datos independientes y no introducir arrastre orbital o calentamiento incompatibles con las observaciones.</small></div>
+<div class="research-card"><span class="tag measured">Historia de la medición</span><h3>Medir antes de que alguien se atribuya el conocimiento</h3><p>El observatorio de Chankillo (Perú, 250–200 a. C.) combinaba conocimiento del ciclo solar, marcadores de horizonte y prácticas ceremoniales. El calendario solar permitía determinar fechas con una precisión de uno o dos días. No reducir los saberes previos a superstición ni presentar prácticas de culto como prueba de una teoría física moderna.</p><p>Los códices Vergara y Santa María Asunción registran dimensiones y superficies agrícolas mediante aritmética acolhua. Barbara J. Williams y María del Carmen Jorge y Jorge (2008) reconstruyeron sus procedimientos, incluidas relaciones entre unidades. Esos registros preservan conocimiento indígena en un contexto colonial de tributación y disputas por el control de tierras.</p><p><a href="https://whc.unesco.org/es/list/1624/">Chankillo · UNESCO</a> · <a href="https://doi.org/10.1126/science.1153976">Williams y Jorge y Jorge · Science</a> · <a href="https://www.dgcs.unam.mx/boletin/bdboletin/2008_222.html">UNAM</a> · <a href="https://www.loc.gov/resource/gdcwdl.wdl_15278/">Códice Vergara</a>.</p><small>Revisar la procedencia de las medidas, quién las registró, quién las reinterpretó y quién se benefició. La imposición fiscal y jurídica colonial está documentada; una afirmación específica de doble contabilidad deliberada requiere identificar los registros y compararlos. No atribuir automáticamente a la ciencia moderna una ocultación organizada de la física solar. Aplicar siempre esta auditoría a la historia de las observadoras y también a datos egipcios, mesopotámicos, de tradición científica árabe, chinos, rusos y otras comunidades: <a href="../bias/#procedencia">registros y criterios de procedencia, género y poder</a>.</small></div>
+<p class="protocol"><b>Principio:</b> ni las observaciones antiguas ni las contemporáneas pierden valor por la autoridad que las interprete. La luz observada, la materia y las ondas son pistas complementarias; ninguna etiqueta sustituye al contraste con datos. <a href="../bias/">Depurar la mirada</a> · <a href="../euclid/#inverse-geometry">Ingeniería geométrica inversa</a>.</p>
 </section>
 <section data-step="Redshift local" id="redshift">
 <h2>Un desplazamiento al rojo sin expansión cosmológica</h2>
