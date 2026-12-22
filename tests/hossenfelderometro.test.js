@@ -28,3 +28,18 @@ test('Navegación interna y referencias de las secciones revisadas',()=>{
   assert.match(readFileSync(new URL('../index.html',import.meta.url),'utf8'),/href="bias\/hossenfelderometro.html"/);
   assert.match(readFileSync(new URL('../bias/index.html',import.meta.url),'utf8'),/href="hossenfelderometro.html"/);
 });
+
+test('La revisión sobre luz y materia tiene destino correcto y conserva las fuentes',()=>{
+  const solar=readFileSync(new URL('../research/solar-outward.html',import.meta.url),'utf8');
+  const sections=[...solar.matchAll(/<section data-step="[^"]+" id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(sections).size,sections.length);
+  assert.equal(sections[3],'luz-materia');
+  for(const [,idx] of solar.matchAll(/data-next-step="(\d+)"/g))assert.ok(Number(idx)<sections.length);
+  assert.match(solar,/data-next-step="3"><b>Luz ↔ materia/);
+  assert.match(solar,/10\.1086\/320963/);
+  assert.match(solar,/10\.1029\/2011JA016542/);
+  assert.match(html,/data-topic="luz-materia" data-status="amber"/);
+  assert.match(html,/data-next-step="4">Luz ↔ materia/);
+  assert.match(html,/Una fórmula no es una observación/);
+  assert.match(html,/Revisión 2/);
+});

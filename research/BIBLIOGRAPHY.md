@@ -382,3 +382,17 @@ Referencias para el [Sabine Hossenfelderómetro](../bias/hossenfelderometro.html
 - Hossenfelder, S. y Mistele, T. (2018). [The Redshift-Dependence of Radial Acceleration: Modified Gravity versus Particle Dark Matter](https://arxiv.org/abs/1803.08683). Contraste por predicciones diferenciables; no reinterpretación del redshift como error numérico.
 - Hossenfelder, S. y Mistele, T. (2019). [Strong lensing with superfluid dark matter](https://doi.org/10.1088/1475-7516/2019/02/001). *JCAP*, 02, 001.
 - Mistele, T., McGaugh, S. y Hossenfelder, S. (2023). [Superfluid dark matter in tension with weak gravitational lensing data](https://doi.org/10.1088/1475-7516/2023/09/004). *JCAP*, 09, 004. Contraste desfavorable con datos de lente débil; ejemplo de revisar una propuesta propia.
+
+
+## Luz ↔ materia: fotoemisión, captura y retroceso
+
+Consulta: 2026-12-22. Ámbito: [Del sistema solar hacia fuera](solar-outward.html#luz-materia) y [autocrítica](../bias/hossenfelderometro.html#luz-materia). Antecedentes experimentales y modelos de intercambio de energía e impulso; no avalan la sustitución de la gravitación por luz.
+
+- Bartynski Group, Rutgers University. [Direct and Inverse Photoemission](https://www.physics.rutgers.edu/Bartgroup/UPS_IPE.htm). Descripción de técnicas complementarias: electrones emitidos por iluminación y fotones emitidos al incidir electrones.
+- UC Berkeley, [Milne Relation](https://casper.astro.berkeley.edu/astrobaki/index.php/Milne_Relation). Relación entre secciones eficaces de fotoionización y recombinación radiativa; explicación didáctica de las condiciones de balance detallado.
+- Weingartner, J. C. y Draine, B. T. (2001). [Forces on Dust Grains Exposed to Anisotropic Interstellar Radiation Fields](https://doi.org/10.1086/320963). *The Astrophysical Journal*, 553, 581–594. Modela fuerzas de retroceso fotoeléctrico y desorción además de presión de radiación; no medición orbital planetaria.
+- Weingartner, J. C. y Draine, B. T. (2001). [Photoelectric Emission from Interstellar Dust: Grain Charging and Gas Heating](https://doi.org/10.1086/320852). *The Astrophysical Journal Supplement Series*, 134, 263–281. Modelos de emisión, captura y calentamiento.
+- Halekas, J. S., et al. (2011). [First remote measurements of lunar surface charging from ARTEMIS: Evidence for nonmonotonic sheath potentials above the dayside surface](https://doi.org/10.1029/2011JA016542). *Journal of Geophysical Research: Space Physics*. Medidas remotas de carga lunar y plasma incidente; oportunidad de contraste próximo.
+- Farrell, W. M., et al. (2013). [The lunar photoelectron sheath: A change in trapping efficiency during a solar storm](https://doi.org/10.1002/jgre.20086). *Journal of Geophysical Research: Planets*, 118. Balance de electrones emitidos, recogidos y atrapados en el entorno lunar.
+- Ahrens, C. (2022). [Ultraviolet Radiation](https://ntrs.nasa.gov/citations/20220005646). *Encyclopedia of Lunar Science*. Revisión de radiación UV, fotoemisión y observaciones de la superficie y exosfera lunares; reconocer autoría y procedencia de datos.
+- NASA, [Earth Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html) y [In-Space Propulsion, solar sails](https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/). Control cuantitativo de presión directa de radiación, con parámetros convencionales de masa y radio.

@@ -49,3 +49,9 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 
 - Al publicar un resultado, una objeción científica o una nueva línea relacionada, revisar `bias/hossenfelderometro.html`: mantener las objeciones y los aspectos favorables, actualizar el estado solo si la evidencia lo justifica y añadir un acta fechada con el enlace al resultado, cambio de estado, razón y prueba pendiente. Si se añaden o retiran líneas, sincronizar los recuentos del boletín.
 - Rojo: falta validación de la afirmación física. Ámbar: investigación parcial. Verde: resultado comprobable en el alcance declarado; no equivale a aprobación de una hipótesis física ni de Sabine Hossenfelder. No presentar notas inferidas como opiniones suyas ni sustituir evidencia por autoridad. Conservar los retrocesos y los resultados negativos.
+
+
+## Observación antes de formulación e intercambios bidireccionales
+
+- Conservar la medida observada y su trazabilidad antes de interpretar el dato. Distinguir con claridad reconstrucción de datos ya medidos, explicación física, predicción sobre datos no usados, y medición independiente; una fórmula o salida de simulación no puede sustituir la observación. Tanto los modelos establecidos como las nuevas hipótesis deben evaluarse en su dominio de aplicación.
+- No penalizar una pregunta por plantear una interacción alternativa. Separar hechos medidos de su interpretación y estudiar vías de intercambio radiación–materia en ambos sentidos (fotoemisión, captura radiativa, transferencia de impulso, recaptura y campos), sin presuponer que se cancelan ni que explican una órbita. Conservar evidencia favorable y desfavorable, direcciones XYZt, balances de energía e impulso y magnitudes. No equiparar ondas electromagnéticas y gravitacionales ni usar la ausencia de detección de gravitones para descartar observaciones gravitatorias.
