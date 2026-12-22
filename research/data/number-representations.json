@@ -1,0 +1,257 @@
+{
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "architecture": "x86_64",
+  "repeats": 9,
+  "rounding": "ROUND_HALF_EVEN",
+  "notes": "Mediana de tiempo de ejecución local, no comparación universal. Se excluye la conversión inicial de operandos y el cálculo de errores. Decimal16/34 usan cifras significativas, no cifras fijas tras la coma.",
+  "cases": [
+    {
+      "name": "Sumar una décima",
+      "operator": "sum",
+      "operand": "1/10",
+      "iterations": 100000,
+      "reference_display": "10000",
+      "results": [
+        {
+          "method": "float64",
+          "median_ms": 1.95399,
+          "min_ms": 1.91421,
+          "max_ms": 2.419938,
+          "value": "10000.0000000188484",
+          "signed_error": "1.884836820E-8",
+          "absolute_error": "1.884836820E-8",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "decimal16",
+          "median_ms": 5.313336,
+          "min_ms": 5.088264,
+          "max_ms": 5.76343,
+          "value": "10000",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": null
+        },
+        {
+          "method": "decimal34",
+          "median_ms": 5.130608,
+          "min_ms": 4.988853,
+          "max_ms": 6.780495,
+          "value": "10000",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": null
+        },
+        {
+          "method": "fraction",
+          "median_ms": 45.521336,
+          "min_ms": 44.801032,
+          "max_ms": 47.517405,
+          "value": "10000",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": 1
+        },
+        {
+          "method": "shared_denominator",
+          "median_ms": 2.328959,
+          "min_ms": 2.289159,
+          "max_ms": 3.581774,
+          "value": "10000",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": 1
+        }
+      ]
+    },
+    {
+      "name": "Sumar un tercio",
+      "operator": "sum",
+      "operand": "1/3",
+      "iterations": 100000,
+      "reference_display": "33333.3333333333333",
+      "results": [
+        {
+          "method": "float64",
+          "median_ms": 1.925937,
+          "min_ms": 1.87506,
+          "max_ms": 2.163529,
+          "value": "33333.3333332897600",
+          "signed_error": "-4.357328483E-8",
+          "absolute_error": "4.357328483E-8",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "decimal16",
+          "median_ms": 8.258231,
+          "min_ms": 7.958505,
+          "max_ms": 10.480849,
+          "value": "33333.33333309091",
+          "signed_error": "-2.424233333E-7",
+          "absolute_error": "2.424233333E-7",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "decimal34",
+          "median_ms": 9.096005,
+          "min_ms": 8.752894,
+          "max_ms": 10.569354,
+          "value": "33333.3333333333333",
+          "signed_error": "-2.424233333E-25",
+          "absolute_error": "2.424233333E-25",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "fraction",
+          "median_ms": 44.364107,
+          "min_ms": 42.114568,
+          "max_ms": 61.262266,
+          "value": "33333.3333333333333",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": 2
+        },
+        {
+          "method": "shared_denominator",
+          "median_ms": 2.344564,
+          "min_ms": 2.299776,
+          "max_ms": 2.484806,
+          "value": "33333.3333333333333",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": 2
+        }
+      ]
+    },
+    {
+      "name": "Multiplicar por 1,001",
+      "operator": "mul",
+      "operand": "1001/1000",
+      "iterations": 1000,
+      "reference_display": "2.71692393223589246",
+      "results": [
+        {
+          "method": "float64",
+          "median_ms": 0.022424,
+          "min_ms": 0.018428,
+          "max_ms": 0.023486,
+          "value": "2.71692393223559847",
+          "signed_error": "-2.939862310E-13",
+          "absolute_error": "2.939862310E-13",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "decimal16",
+          "median_ms": 0.075265,
+          "min_ms": 0.072821,
+          "max_ms": 0.091038,
+          "value": "2.716923932235896",
+          "signed_error": "3.542616912E-15",
+          "absolute_error": "3.542616912E-15",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "decimal34",
+          "median_ms": 0.083737,
+          "min_ms": 0.07873,
+          "max_ms": 0.175267,
+          "value": "2.71692393223589246",
+          "signed_error": "-3.318896432E-32",
+          "absolute_error": "3.318896432E-32",
+          "exact": false,
+          "denominator_bits": null
+        },
+        {
+          "method": "fraction",
+          "median_ms": 2.185982,
+          "min_ms": 2.149958,
+          "max_ms": 2.326215,
+          "value": "2.71692393223589246",
+          "signed_error": "0",
+          "absolute_error": "0",
+          "exact": true,
+          "denominator_bits": 9966
+        }
+      ]
+    }
+  ],
+  "geometry": {
+    "iterations": 1000,
+    "base": "(3+4i)/5",
+    "reference": [
+      "-0.865130813880141447",
+      "-0.501546283881242668"
+    ],
+    "denominator_bits": 2322,
+    "results": [
+      {
+        "method": "float_iterate",
+        "median_ms": 0.121513,
+        "min_ms": 0.115244,
+        "max_ms": 0.37833,
+        "max_coordinate_error": "5.218406624E-14",
+        "signed_norm_squared_error": "4.852277531E-14",
+        "exact": false
+      },
+      {
+        "method": "float_power",
+        "median_ms": 0.004196,
+        "min_ms": 0.002884,
+        "max_ms": 0.005148,
+        "max_coordinate_error": "7.838532962E-14",
+        "signed_norm_squared_error": "4.771930207E-14",
+        "exact": false
+      },
+      {
+        "method": "trig_direct",
+        "median_ms": 0.003285,
+        "min_ms": 0.000711,
+        "max_ms": 0.004748,
+        "max_coordinate_error": "5.384223261E-14",
+        "signed_norm_squared_error": "-1.003049588E-17",
+        "exact": false
+      },
+      {
+        "method": "fraction_iterate",
+        "median_ms": 21.293264,
+        "min_ms": 19.772862,
+        "max_ms": 25.707339,
+        "max_coordinate_error": "0",
+        "signed_norm_squared_error": "0",
+        "exact": true
+      },
+      {
+        "method": "integer_iterate",
+        "median_ms": 0.554155,
+        "min_ms": 0.480384,
+        "max_ms": 0.682669,
+        "max_coordinate_error": "0",
+        "signed_norm_squared_error": "0",
+        "exact": true
+      },
+      {
+        "method": "integer_power",
+        "median_ms": 0.048342,
+        "min_ms": 0.04643,
+        "max_ms": 0.098168,
+        "max_coordinate_error": "0",
+        "signed_norm_squared_error": "0",
+        "exact": true
+      }
+    ],
+    "note": "Mismo punto final de N giros, no la trayectoria intermedia. Las versiones por potencias y trigonometría directa no producen los N puntos. Conservar exactitud no elimina el crecimiento de enteros."
+  }
+}
