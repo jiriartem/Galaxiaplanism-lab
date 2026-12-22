@@ -203,7 +203,7 @@ function setPlaying(next){
   show();
 }
 function toggle(){
-  if(!run&&t>=duration)t=0;
+  if(!run&&t>=duration){t=0;frame(t)}
   setPlaying(!run);
 }
 function tick(now){
