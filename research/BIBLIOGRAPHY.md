@@ -353,3 +353,13 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 - [Max Planck Institute, comunicado eROSITA/Spektr-RG, marzo de 2022](https://www.mpe.mpg.de/7856215/news20220303): efecto documentado de la política internacional sobre operaciones científicas, no inferir censura de resultados.
 
 Ámbito: AGENTS.md, bias/index.html, research/solar-outward.html. Consulta de fuentes y resúmenes; no reanálisis de archivos históricos ni de ondas gravitacionales.
+
+
+## Representaciones numéricas: fracciones y decimales (22-12-2026)
+
+- [MacTutor: Al-Uqlidisi](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Uqlidisi/): tratamiento temprano de fracciones decimales; no atribuir invención única a Stevin.
+- [Rhind Papyrus](https://mathworld.wolfram.com/RhindPapyrus.html): fracciones unitarias egipcias y problemas aritméticos.
+- [Williams y Jorge y Jorge (2008)](https://doi.org/10.1126/science.1153976): reconstrucción de aritmética acolhua de superficies agrícolas, sin identificar su notación con un algoritmo moderno.
+- [Python: fractions](https://docs.python.org/3/library/fractions.html) y [decimal](https://docs.python.org/3/library/decimal.html): aritméticas racional y decimal.
+- [MDN: Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number): representación binaria de precisión doble, distinta de decimal exacto.
+- [Experimento reproducible](number-representations.py) · [Mediciones](data/number-representations.json) · [Vista](number-representations.html). Medición local CPython, resultados dependientes de implementación y operaciones; no inferir coste universal ni equivalencias físicas.
