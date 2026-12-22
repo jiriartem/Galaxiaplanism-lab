@@ -327,3 +327,29 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 - [NASA LAMBDA, FIRAS CMB Monopole Spectrum](https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html): 43 canales reducidos.
 - [NASA PDS, Cassini SCE1](https://doi.org/10.17189/ske1-av41): datos brutos localizados, importación pendiente.
 - [Procedencia, unidades, huellas y reproducción](data/README.md).
+
+
+## Eclipses, cartografía direccional y materia (22-12-2026)
+
+- [Takahashi, Morisaki y Suyama (2023), Probing the Solar Interior with Lensed Gravitational Waves from Known Pulsars](https://arxiv.org/abs/2304.08220): propuesta teórica; no detección.
+- [LVK, Directional Search for Persistent Gravitational Waves](https://dcc.ligo.org/LIGO-P2500380/public): búsquedas y límites direccionales.
+- [Cutler y Lindblom (1996), Gravitational Helioseismology?](https://doi.org/10.1103/PhysRevD.54.1287): perturbaciones de modos solares y detectabilidad teórica.
+- [Coughlin y Harms (2014), Apollo Seismic Array](https://doi.org/10.1103/PhysRevD.90.102001): límites observacionales, no apantallamiento.
+- [Han Yan y Jan Harms (2026), Gravitational-Wave Tomography of the Moon](https://doi.org/10.1103/3tcp-hqf9): propuesta de tomografía mediante respuesta elástica.
+- [Abbas et al. (2022), Differential Astrometry with Gaia](https://arxiv.org/abs/2206.09886): deflexión de luz, no de ondas gravitacionales.
+- [NASA PDS: Cassini RSS ocultaciones de anillos](https://pds-rings.seti.org/cassini/rss/) y [código abierto de reconstrucción](https://github.com/NASA-Planetary-Science/rss_ringoccs): protocolos de radio, datos aún no reanalizados.
+- [JPL, parámetros físicos planetarios](https://ssd.jpl.nasa.gov/planets/phys_par.html): distinguir GM de M inferida.
+- [GRAIL, modelo lunar GRGM1200A](https://pgda.gsfc.nasa.gov/products/50), [MICROSCOPE](https://doi.org/10.1103/PhysRevLett.129.121102) y [Westphal et al. (2021)](https://doi.org/10.1038/s41586-021-03250-7): controles y evidencia independiente que cualquier hipótesis alternativa debe respetar.
+
+## Auditoría permanente de procedencia (22-12-2026)
+
+- [UNESCO: Chankillo](https://whc.unesco.org/es/list/1624/): observación solar, calendario y contexto ceremonial.
+- [Barbara J. Williams y María del Carmen Jorge y Jorge (2008), Aztec arithmetic revisited](https://doi.org/10.1126/science.1153976) · [UNAM](https://www.dgcs.unam.mx/boletin/bdboletin/2008_222.html) · [Códice Vergara, Library of Congress](https://www.loc.gov/resource/gdcwdl.wdl_15278/): medidas indígenas y contexto colonial; no prueba de una doble contabilidad específica.
+- [Ancient Egyptian Astronomy Database](https://aea.mcmaster.ca/index.php/en/): relojes y tablas astronómicas.
+- [Kathryn Stevens (2024), Astronomical Diaries](https://doi.org/10.1093/acrefore/9780199381135.013.8852) · [Francesca Rochberg, The Scribes and Scholars of Mesopotamian Celestial Science](https://doi.org/10.1017/CBO9780511617409.010): fuentes babilónicas y contexto de instituciones que conservaron registros.
+- [Al-Sufi, Libro de las estrellas fijas (964), manuscrito](https://www.loc.gov/item/2021667391/): tradición astronómica en lengua árabe.
+- [Breen y McCarthy (1995), relectura de registros de la supernova de 1054](https://doi.org/10.1016/0083-6656(95)96619-S): fuentes chinas y japonesas, comparación y límites.
+- [Harvard College Observatory, archivo de calculistas astronómicas](https://hollisarchives.lib.harvard.edu/catalog/wol00001_wol00001c12875): aportaciones y autorías. [Smithsonian: Pickering’s Women?](https://siarchives.si.edu/blog/pickering-women): condiciones laborales y desigualdad de acceso.
+- [Max Planck Institute, comunicado eROSITA/Spektr-RG, marzo de 2022](https://www.mpe.mpg.de/7856215/news20220303): efecto documentado de la política internacional sobre operaciones científicas, no inferir censura de resultados.
+
+Ámbito: AGENTS.md, bias/index.html, research/solar-outward.html. Consulta de fuentes y resúmenes; no reanálisis de archivos históricos ni de ondas gravitacionales.
