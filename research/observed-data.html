@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datos observacionales · Galaxiaplanismo Lab</title>
+<link rel="stylesheet" href="../style/lab.css"><link rel="stylesheet" href="../style/navigation.css"><link rel="stylesheet" href="../style/wizard.css?v=1"><link rel="stylesheet" href="solar-outward.css?v=1"></head>
+<body><main><h1>De la derivada a la deriva: datos reales</h1>
+<p class="intro"><a href="solar-outward.html">← Del sistema solar hacia fuera</a> · Reproducir primero; corregir después; comprobar lo que no usamos para ajustar.</p>
+<div id="dataStatus" role="status">Cargando los archivos observacionales…</div>
+<div data-lab-wizard>
+<section data-step="Redshift del Sol" id="solar">
+<h2>¿El rojo cambia al recalibrar el espectro?</h2>
+<p><span class="tag measured">HARPS-LFC · 2020 · 188 líneas de hierro</span></p>
+<div class="metrics"><div><small>15 líneas fuertes · original</small><output id="strongRaw">—</output></div><div><small>Tras recalibrar λ</small><output id="strongCorrected">—</output></div><div><small>Predicción gravitatoria</small><output>633,1 m/s</output></div></div>
+<svg id="strongPlot" class="chart" style="max-height:230px" viewBox="0 0 360 204" role="img" aria-label="Desplazamientos originales y recalibrados de las 15 líneas fuertes de hierro"></svg>
+<p>Azul: con longitudes de laboratorio originales. Dorado: con las longitudes NIST recalibradas. La diferencia procede de la referencia espectral, no de cambiar π ni c. Se seleccionan Fe I con 150 &lt; EW &lt; 550 mÅ, como en el artículo.</p>
+<small>Datos reducidos de cinco espectros solares reflejados en la Luna, no exposiciones brutas. Δv ≈ c(λ<sub>lab</sub>−λ<sub>NIST</sub>)/λ<sub>NIST</sub>; la precisión de las cifras tabuladas es limitada. Error de la media estimado con la dispersión de la muestra; no incluye toda sistemática de laboratorio.</small>
+<p><a href="data/solar-iron-a1.tsv" download>Descargar tabla A.1 (188 filas)</a> · <a href="https://doi.org/10.26093/cds/vizier.36430146">Catálogo CDS/VizieR</a> · <a href="https://arxiv.org/abs/2009.10558">Artículo original</a> de González Hernández, Caffau, Rebolo, Toledo-Padrón y colaboradores.</p>
+</section>
+<section data-step="Depurar el redshift" id="solar-audit">
+<h2>¿Una corrección más siempre mejora?</h2>
+<p><span class="tag measured">97 líneas seleccionadas · ajuste hidrodinámico 3D publicado</span></p>
+<div class="metrics"><div><small>Centro de línea observado</small><output id="weakCore">—</output></div><div><small>Ajuste global 3D</small><output id="weakFit">—</output></div><div><small>Referencia</small><output>633,1 m/s</output></div></div>
+<svg id="weakPlot" class="chart" style="max-height:238px" viewBox="0 0 360 212" role="img" aria-label="Desplazamiento del centro de línea y resultado del ajuste global en las 97 líneas"></svg>
+<div class="lab-panel">
+<label for="solarBias">Sesgo residual hipotético que se resta (m/s)</label><input id="solarBias" type="range" min="-60" max="60" step=".001" value="0">
+<div class="metrics"><div><small>RMS reservado, sin corrección</small><output id="weakBase">—</output></div><div><small>RMS reservado, corregido</small><output id="weakAfter">—</output></div></div>
+<button id="fitSolar">Ajustar solo filas impares</button> <button id="resetSolar">Sin corrección</button>
+<small id="solarFitInfo"></small></div>
+<p>RMS = raíz de la media de (v−633,1−sesgo)². Se ajusta el sesgo en 49 líneas impares ordenadas por λ y se comprueba en 48 pares. En el gráfico, azul = centro observado, dorado = ajuste 3D publicado; rosa = ajuste reservado tras restar el sesgo. El reparto no es una validación independiente de instrumento: las líneas comparten exposiciones y selección.</p>
+<p><a href="data/solar-iron-a2.tsv" download>Descargar tabla A.2 (97 filas)</a>. La convección y el perfil 3D son física/modelado; no se han vuelto a ajustar los espectros brutos. A.2 es un subconjunto seleccionado de líneas, no otras 97 observaciones independientes.</p>
+</section>
+<section data-step="Fondo de microondas" id="firas">
+<h2>¿Dónde se aparta el espectro de un cuerpo negro?</h2>
+<p><span class="tag measured">COBE/FIRAS · NASA LAMBDA · 43 canales</span></p>
+<svg id="firasSpectrum" class="chart" style="max-height:180px" viewBox="0 0 360 162" role="img" aria-label="Espectro publicado del monopolo FIRAS"></svg>
+<p>Espectro de monopolo reducido: intensidad reconstruida por el archivo como cuerpo negro de 2,725 K más los residuos publicados, no espectro bruto ni prueba independiente del mismo ajuste.</p>
+<svg id="firasResidual" class="chart" style="max-height:240px" viewBox="0 0 360 205" role="img" aria-label="Residuos normalizados por la incertidumbre de cada canal FIRAS"></svg>
+<div class="lab-panel">
+<label for="galacticFraction">Fracción hipotética de plantilla galáctica que se resta (%)</label><input type="range" id="galacticFraction" min="-10" max="10" step=".0001" value="0">
+<div class="metrics"><div><small>RMS reservado sin ajuste (σ)</small><output id="firasBase">—</output></div><div><small>RMS reservado corregido (σ)</small><output id="firasAfter">—</output></div></div>
+<button id="fitFiras">Ajustar solo canales impares</button> <button id="resetFiras">Sin corrección</button><small id="firasFitInfo"></small></div>
+<p>Se ensaya un resto proporcional a la plantilla galáctica publicada, no a una emisión solar ni zodiacal. Azul/dorado: canales de ajuste/reserva antes de corregir. Rosa: canales reservados corregidos. Se usa r/σ por canal; no se dispone aquí de la covarianza entre canales, así que no es un χ² de significación ni evidencia de una nueva fuente. El monopolo no tiene dirección o fecha por canal.</p>
+<p><a href="data/firas_monopole_spec_v1.txt" download>Descargar archivo FIRAS (43 canales)</a> · <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">NASA: descripción del producto</a> · <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html">archivo original</a>.</p>
+</section>
+<section data-step="Siguiente escala" id="next">
+<h2>Lo que todavía necesitamos medir</h2>
+<div class="research-card"><h3>Dirección y tiempo: Planck</h3><p>El monopolo de FIRAS no aporta X, Y, Z ni fecha. Para contrastar la hipótesis local necesitamos mapas temporales y por frecuencia de Planck, con posición/orientación de la nave, máscaras, calibración y emisión zodiacal. Comparar misma región en encuestas distintas; reservar otra época.</p><a href="https://pla.esac.esa.int/pla/">Archivo de Planck</a> · <a href="https://arxiv.org/abs/1303.5074">Emisión zodiacal</a></div>
+<div class="research-card"><h3>Radio y posición: Cassini</h3><p>Localizado el archivo SCE1 (2002), ocho volúmenes CORS_0021–0028. Falta importar y decodificar Doppler bruto y archivos de navegación, relojes y calibración de plasma. La radiofrecuencia por sí sola no determina una posición XYZt; hay que resolver geometría y telemetría y contrastar con observaciones reservadas.</p><a href="https://doi.org/10.17189/ske1-av41">Identificador PDS</a> · <a href="https://atmos.nmsu.edu/pdsd/archive/data/co-ss-rss-1-sce1-v10/">Directorio de datos SCE1</a> · <a href="solar-outward.html#posicion">Ejemplo sintético XYZt</a></div>
+<p>Estas pruebas no demuestran una variante del Big Bang ni una explicación de la energía oscura: son controles del método en datos observados. No hemos obtenido mapas fuera del sistema solar, ni medidas de rango de Cassini reanalizadas.</p>
+<p><a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md">Procedencia, unidades, huellas y protocolo reproducible</a> · <a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/lib/observed-audit.js">Cálculos</a></p>
+</section>
+</div></main><script src="../lib/page-wizard.js?v=2"></script><script src="../lib/model-loader.js" data-entry="research/observed-data.js"></script><script defer src="../lib/navigation.js"></script></body></html>

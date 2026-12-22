@@ -320,3 +320,10 @@ Jarek Duda (2025). [Fuente](https://arxiv.org/abs/2512.20692). Consulta: 2026-12
 - [APS: Chien-Shiung Wu y la violación de paridad](https://www.aps.org/apsnews/2022/09/lee-yang-parity).
 
 Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber leído todos los textos completos. Revisión inicial, no exhaustiva.
+
+## Datos observacionales importados (22-12-2026)
+
+- [CDS/VizieR, González Hernández et al. (2020), J/A+A/643/A146](https://doi.org/10.26093/cds/vizier.36430146): tablas A.1 (188 filas) y A.2 (97 filas seleccionadas).
+- [NASA LAMBDA, FIRAS CMB Monopole Spectrum](https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html): 43 canales reducidos.
+- [NASA PDS, Cassini SCE1](https://doi.org/10.17189/ske1-av41): datos brutos localizados, importación pendiente.
+- [Procedencia, unidades, huellas y reproducción](data/README.md).

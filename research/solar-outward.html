@@ -25,6 +25,7 @@
 <button data-next-step="5"><b>De estrellas a galaxias</b><span>Banik, Gaia y calibración de distancias</span></button>
 <button data-next-step="6"><b>Ondas y líneas abiertas</b><span>Duda, propagación y falsabilidad</span></button>
 </div>
+<p><a href="observed-data.html"><b>Explorar los datos observacionales descargados →</b></a></p>
 <small>Separar dato observado, reducción/calibración, predicción, incertidumbre y residuo. Un resultado negativo también cuenta. Las calculadoras de esta sección son sensibilidades locales, no nuevas mediciones.</small>
 </section>
 <section data-step="Redshift local" id="redshift">
@@ -44,6 +45,7 @@
 <svg id="solarPlot" class="chart" viewBox="0 0 340 92" role="img" aria-label="Comparación de la medida publicada y un desplazamiento de calibración hipotético"></svg>
 <small>No se afirma que exista esa corrección. Se mantiene la incertidumbre publicada solo para ilustrar sensibilidad. El redshift equivalente z ≈ v/c es <output id="solarZ"></output>; v no representa una velocidad física de alejamiento.</small>
 </div>
+<p><a href="observed-data.html#solar">Ver las líneas reales de hierro y reproducir la medición →</a></p>
 <p class="protocol"><b>Prueba:</b> comparar líneas de hierro débiles/fuertes y espectros solares de diferentes épocas, controlar movimiento, convección y calibración. No inferir expansión a partir de z por sí solo. Buscar residuos que persistan en líneas y observatorios independientes.</p>
 </section>
 <section data-step="Fondo y observador" id="fondo">
@@ -55,6 +57,7 @@
 </div>
 <div class="lab-panel"><label for="phase">Fase orbital (° respecto a una dirección fija en la eclíptica)</label><input id="phase" type="range" min="0" max="360" step="5" value="0"><div class="metrics"><div><small>Proyección de velocidad</small><output id="cmbVelocity"></output></div><div><small>ΔT por movimiento orbital</small><output id="cmbTemperature"></output></div></div><small>ΔT/T ≈ v·n/c. Órbita circular idealizada, no muestra un mapa real ni incorpora el dipolo solar. Planck utilizó el dipolo orbital para calibrar (<a href="https://doi.org/10.1051/0004-6361/201833880">resultados de 2018, I</a>); no validar con los mismos datos usados en el ajuste.</small></div>
 <p class="protocol"><b>Prueba:</b> contrastar mapas de una misma dirección tomados en diferentes fechas y frecuencias; examinar diferencias antes/después de corregir emisión zodiacal, separando instrumentación. <a href="https://arxiv.org/abs/1303.5074">Planck: Zodiacal emission (2013)</a>. Predecir qué cambiaría desde otra posición; por ahora, no contamos con un mapa CMB de precisión equivalente medido fuera del sistema solar.</p>
+<p><a href="observed-data.html#firas">Explorar los 43 canales de COBE/FIRAS y sus residuos →</a></p>
 <p><b>Límite:</b> una contribución local no sustituye al CMB: cualquier alternativa debe explicar su espectro térmico, anisotropías, picos acústicos y polarización. <a href="https://www.esa.int/media/about-us/directorates/science/planck/the-cosmic-microwave-background-temperature-and-polarisation">Planck, temperatura y polarización</a>.</p>
 </section>
 <section data-step="Distancia, dirección y tiempo" id="posicion">
@@ -101,6 +104,6 @@
 <h3>Protocolo de trabajo reproducible</h3>
 <ol class="protocol-list"><li>Seleccionar datos y una predicción de referencia; registrar unidades, frecuencia, marcos, fecha, incertidumbre y procedencia.</li><li>Medir el residuo y desglosarlo por etapa, conservando correlaciones y exigiendo controles.</li><li>Comparar hipótesis con las mismas observaciones y penalizar parámetros libres; separar entrenamiento de datos reservados.</li><li>Publicar código, resultados negativos y límites de extrapolación; revisar sesgos de selección, autoridad y confirmación.</li></ol>
 <p><a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md">Bibliografía general y fuentes</a> · <a href="../bias/">Depurar la mirada</a> · <a href="../euclid/#inverse-geometry">Ingeniería geométrica inversa</a>.</p>
-<small>Estado: agenda de investigación, calculadoras didácticas y valores publicados; todavía no se han importado ni reanalizado los archivos observacionales completos.</small>
+<small>Estado: primeras tablas observacionales reducidas importadas y reanalizadas en <a href="observed-data.html">Datos reales</a>. Aún no se han procesado espectros brutos, mapas temporales de Planck ni telemetría de Cassini.</small>
 </section>
 </div></main><script src="../lib/page-wizard.js?v=2"></script><script src="../lib/model-loader.js" data-entry="research/solar-outward.js"></script><script defer src="../lib/navigation.js"></script></body></html>

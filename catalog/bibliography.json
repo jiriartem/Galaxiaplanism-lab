@@ -438,5 +438,38 @@
     "note": "Preprint exploratorio: estimación propuesta de asimetría emisor–receptor para ondas gravitacionales. No prueba ondas avanzadas ni avala el laboratorio.",
     "accessed": "2026-12-22",
     "reuseLicense": null
+  },
+  {
+    "id": "BIB-041",
+    "author": "González Hernández, Caffau, Rebolo, Toledo-Padrón y colaboradores; CDS/VizieR",
+    "title": "The solar gravitational redshift — tablas A.1 y A.2",
+    "url": "https://doi.org/10.26093/cds/vizier.36430146",
+    "relation": "datos observacionales reducidos",
+    "scope": "research/observed-data.html; research/data/solar-iron-a1.tsv; research/data/solar-iron-a2.tsv",
+    "note": "188 líneas y 97 perfiles seleccionados; archivos descargados; unidades y huellas en research/data/README.md.",
+    "accessed": "2026-12-22",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-042",
+    "author": "NASA LAMBDA / equipo COBE FIRAS (Fixsen et al.)",
+    "title": "FIRAS CMB Monopole Spectrum",
+    "url": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html",
+    "relation": "datos observacionales reducidos",
+    "scope": "research/observed-data.html; research/data/firas_monopole_spec_v1.txt",
+    "note": "43 canales con residuo del monopolo, incertidumbre y plantilla galáctica; intensidad reconstruida.",
+    "accessed": "2026-12-22",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-043",
+    "author": "NASA Planetary Data System / equipo Cassini RSS",
+    "title": "CASSINI RSS RAW DATA SET - SCE1 V1.0",
+    "url": "https://doi.org/10.17189/ske1-av41",
+    "relation": "datos brutos localizados, pendientes de importación",
+    "scope": "research/observed-data.html",
+    "note": "Ocho volúmenes de datos de conjunción solar; requiere decodificación y datos auxiliares",
+    "accessed": "2026-12-22",
+    "reuseLicense": null
   }
 ]
