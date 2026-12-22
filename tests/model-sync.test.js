@@ -29,6 +29,8 @@ test('Todos los modelos registrados tienen versión y dos campos finitos',()=>{
   for(const m of catalog){
     assert.match(m.version,/^\d+\.\d+\.\d+$/);
     assert.ok(registry.includes('../'+m.module),m.id);
+    assert.equal(m.name,models[m.id].name,m.id+' nombre');
+    assert.equal(m.reference,models[m.id].ref,m.id+' referencia');
     runModel(models[m.id],64,64,models[m.id].params);
   }
 });

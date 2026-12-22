@@ -5,3 +5,6 @@ exclude:
   - research/directional-balance.js
   - research/directional-balance.css
   - research/_drafts
+  - tests
+  - package.json
+  - AGENTS.md

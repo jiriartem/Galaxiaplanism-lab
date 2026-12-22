@@ -8,6 +8,66 @@ Transporte semi-lagrangiano, difusión explícita (coeficiente 0–0.24), decaim
 M008 integra emisividad anisótropa y absorción a lo largo de la línea visual; M009 compara una máscara de ausencia de emisores con absorción exponencial en dos coeficientes; M010 integra una fuente bilateral con transporte radial y rotación diferencial prescritos. Son modelos idealizados, no ajustes a datos ni validaciones físicas. La interfaz compartida exporta parámetros y PNG; catalogación de ensayos manual.
 
 
+## Arquitectura actual
+
+Aplicación estática (HTML/CSS y módulos ES de JavaScript, sin dependencias de ejecución de npm). El código de cálculo y la interfaz permanecen separados:
+
+- `models/`: simulaciones reproducibles y sus funciones de cálculo; 16 modelos registrados.
+- `demo/models.js`: registro ejecutable, parámetros y controles de los modelos.
+- `catalog/models.json`: módulos, versiones, nombres, referencias y estado de validación. Una prueba verifica su concordancia con el registro.
+- `lib/`: contrato de ejecución, geometría, ondas, métricas, renderizado, navegación y otras utilidades compartidas.
+- `demo/`, `experiments/`, `analysis/`: guía, simuladores, comparador y búsqueda inversa de imágenes.
+- `pi/`, `euclid/`, `dimensions/`, `time/`, `players/`, `laniakea/`, `cases/`: experimentos conceptuales y divulgativos.
+- `research/`: auditorías de datos, aritmética exacta/adaptativa, documentación, datos de terceros y sus condiciones de uso.
+- `bias/`: revisión de metodología, sesgos y autocrítica.
+
+| Modelos | Familia de experimentos |
+| --- | --- |
+| M001, M007–M011 | Ocultación, memoria, integración, absorción, rotación y observador dinámico |
+| M017–M020 | Pantalla óptica, interferencia, instrumento y armónicos |
+| M021–M024 | Ruido, discretización, emisores y composición |
+| M025–M026 | Perspectiva móvil y exposición acumulada |
+
+La lista autoritativa de versiones y archivos está en el catálogo. Todos los modelos están implementados como demostraciones, con validación física pendiente.
+
+## Desarrollo y pruebas
+
+Requisitos: Node.js 22 y Python 3.12. Para abrir las vistas localmente, desde la raíz:
+
+```sh
+npm run serve
+# http://localhost:8000/
+```
+
+Pruebas sin dependencias adicionales:
+
+```sh
+npm test
+npm run test:python
+npm run test:coverage
+```
+
+Las pruebas JavaScript comprueban el motor, sincronización del catálogo, valores límite, reproducibilidad y métricas. Las de Python comprueban la aritmética, reproducibilidad del HTML generado, enlaces y recursos internos, y exclusión de borradores. La cobertura se refiere a los módulos ejercitados, no al total de la aplicación.
+
+Pruebas de navegador (solo dependencia de desarrollo):
+
+```sh
+python -m pip install -r tests/browser-requirements.txt
+python -m playwright install chromium
+npm run test:browser
+```
+
+En Linux puede ser necesario instalar dependencias del navegador con `python -m playwright install --with-deps chromium`. GitHub Actions ejecuta ambos grupos, cobertura y comprobaciones de interacción en Chromium. Las pruebas de navegador sirven el laboratorio bajo el prefijo del repositorio y comprueban vistas de escritorio y móvil; no sustituyen una comprobación visual en un dispositivo real ni del despliegue.
+
+## Convenciones de cálculo y presentación
+
+- `runModel` exige dos canales finitos de ancho × alto; sus intensidades pueden superar uno.
+- El comparador conserva y exporta el pico de escala utilizado en cada simulación. El analizador compara rasgos de imágenes normalizadas; por tanto, el parecido no equivale a igualdad de intensidad absoluta ni a una identificación física.
+- Las métricas rechazan vectores vacíos, incompatibles o no finitos. Calcular con valores originales y aplicar el falso color posteriormente.
+- Mantener `catalog/models.json`, `demo/models.js`, las vistas y sus pruebas sincronizados. Versionar los cambios de algoritmo, no solamente los de presentación.
+- El cargador conserva la revisión compartida por navegación para evitar mezclar módulos antiguos y nuevos. No eliminar esa protección sin pruebas de recarga y caché del navegador.
+- Consultar [procedencia de datos y reproducción](research/data/README.md) y [criterios de revisión](AGENTS.md). Conservar las medidas originales, residuos, resultados negativos y borradores excluidos del sitio.
+
 ## Referencias y atribución
 
 - [Bibliografía científica y técnica](research/BIBLIOGRAPHY.md)
