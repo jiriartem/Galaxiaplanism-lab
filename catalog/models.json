@@ -4,14 +4,18 @@
     "version": "0.2.0",
     "module": "models/moving-sphere.js",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "name": "Esfera móvil",
+    "reference": "REF-0001"
   },
   {
     "id": "M007",
     "version": "0.1.0",
     "module": "models/medium-memory.js",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "name": "Memoria del medio",
+    "reference": "REF-0002"
   },
   {
     "id": "M008",
@@ -20,7 +24,8 @@
     "status": "implemented",
     "validation": "pending",
     "version": "0.1.0",
-    "module": "models/depth-projection.js"
+    "module": "models/depth-projection.js",
+    "name": "Proyección y profundidad"
   },
   {
     "id": "M009",
@@ -29,7 +34,8 @@
     "status": "implemented",
     "validation": "pending",
     "version": "0.1.0",
-    "module": "models/selective-absorption.js"
+    "module": "models/selective-absorption.js",
+    "name": "Absorción selectiva"
   },
   {
     "id": "M010",
@@ -38,21 +44,26 @@
     "status": "implemented",
     "validation": "pending",
     "version": "0.1.0",
-    "module": "models/differential-rotation.js"
+    "module": "models/differential-rotation.js",
+    "name": "Rotación diferencial"
   },
   {
     "id": "M011",
     "module": "models/observer-motion.js",
     "status": "implemented",
     "validation": "pending",
-    "version": "0.1.0"
+    "version": "0.1.0",
+    "name": "Observador dinámico",
+    "reference": null
   },
   {
     "id": "M017",
     "module": "models/optical-screen.js",
     "status": "implemented",
     "validation": "pending",
-    "version": "0.1.0"
+    "version": "0.1.0",
+    "name": "Pantalla óptica",
+    "reference": null
   },
   {
     "id": "M018",
@@ -61,7 +72,8 @@
     "module": "models/wave-superposition.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M019",
@@ -70,7 +82,8 @@
     "module": "models/instrument-response.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M020",
@@ -79,7 +92,8 @@
     "module": "models/fourier-reconstruction.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M021",
@@ -88,7 +102,8 @@
     "module": "models/noise-resolution.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M022",
@@ -97,7 +112,8 @@
     "module": "models/grid-geometry.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M023",
@@ -106,7 +122,8 @@
     "module": "models/multiple-sources.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M024",
@@ -115,7 +132,8 @@
     "module": "models/composite-mechanisms.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M025",
@@ -124,7 +142,8 @@
     "module": "models/moving-observer.js",
     "version": "0.2.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   },
   {
     "id": "M026",
@@ -133,6 +152,7 @@
     "module": "models/observer-halo.js",
     "version": "0.1.0",
     "status": "implemented",
-    "validation": "pending"
+    "validation": "pending",
+    "reference": null
   }
 ]

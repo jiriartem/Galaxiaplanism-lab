@@ -1,7 +1,8 @@
 import {paintGalaxy} from '../models/moving-observer.js';
 import {models} from '../demo/models.js';
 import {runModel,downloadJSON} from '../lib/runtime.js';
-import {render} from '../lib/filters.js';
+import {render,paintChannels} from '../lib/filters.js';
+import {displayPeak} from '../lib/image-metrics.js';
 import {simulate as depth} from '../models/depth-projection.js';
 import {simulate as absorption} from '../models/selective-absorption.js';
 import {simulate as rotation} from '../models/differential-rotation.js';
@@ -86,13 +87,10 @@ function panel(side,initial){
     try{
       const data=legacy[id]?.(160,160,params);
       const [a,b]=runModel(data?{run:()=>data.slice(1)}:m,160,160,params);
-      const peak=Math.max(1,Math.max(...a),Math.max(...b));
+      const peak=displayPeak(a,b);
       const ctx=result.getContext('2d'),image=ctx.createImageData(160,160);
       if(id==='M025')paintGalaxy(image,a,b,gain/peak);
-      else for(let i=0;i<a.length;i++){
-        const x=Math.min(1,a[i]*gain/peak),y=Math.min(1,b[i]*gain/peak);
-        image.data.set([255*x,180*y,255*y,255],4*i);
-      }
+      else paintChannels(image,a,b,gain,false,peak);
       ctx.putImageData(image,0,0);
       const channels=el('.channels');channels.replaceChildren();
       const fields=[['Campo A',a],['Campo B',b]];
