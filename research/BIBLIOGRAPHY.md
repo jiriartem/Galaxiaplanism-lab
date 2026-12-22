@@ -370,3 +370,15 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 - Shewchuk, J. R. (1997). [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](https://doi.org/10.1007/PL00009321). *Discrete & Computational Geometry*, 18(3), 305–363. DOI: 10.1007/PL00009321. [Página del autor y código](https://www.cs.cmu.edu/~quake/robust.html). Antecedente metodológico: precisión adaptativa y decisiones geométricas robustas. No es el mismo algoritmo de selección de representación racional/decimal.
 - [CGAL, Filtered_predicate](https://doc.cgal.org/4.12.2/Kernel_23/classCGAL_1_1Filtered__predicate.html): filtro aproximado y cálculo exacto de respaldo.
 - [Programa y ensayos mixtos](number-representations.py) · [Datos completos](data/number-representations.json). Los 80.000 sumandos se ensayan alternados y por bloques; la rama decimal utiliza punto fijo entero y la racional agrupa por denominador. Control adicional: agrupar todas las fracciones. Revisión por intervalos demostrada en un umbral, sin medir su velocidad.
+
+
+## Contraste metodológico: Sabine Hossenfelder
+
+Referencias para el [Sabine Hossenfelderómetro](../bias/hossenfelderometro.html), una autoevaluación editorial del laboratorio, no una calificación de la autora. Consulta: 2026-12-22.
+
+- Hossenfelder, S. (2018). [*Lost in Math: How Beauty Leads Physics Astray*](https://sabinehossenfelder.com/books/). Basic Books. Crítica a la preferencia por la elegancia matemática sobre la contrastación.
+- Hossenfelder, S. (2020). [Why the foundations of physics have not progressed for 40 years](https://iai.tv/articles/why-physics-has-made-no-progress-in-50-years-auid-1292). Institute of Art and Ideas. Revisión metodológica.
+- Hossenfelder, S. (2017). [Covariant version of Verlinde’s emergent gravity](https://doi.org/10.1103/PhysRevD.95.124018). *Phys. Rev. D*, 95, 124018. Modelo concreto de gravedad emergente, no prueba de eclipses gravitacionales.
+- Hossenfelder, S. y Mistele, T. (2018). [The Redshift-Dependence of Radial Acceleration: Modified Gravity versus Particle Dark Matter](https://arxiv.org/abs/1803.08683). Contraste por predicciones diferenciables; no reinterpretación del redshift como error numérico.
+- Hossenfelder, S. y Mistele, T. (2019). [Strong lensing with superfluid dark matter](https://doi.org/10.1088/1475-7516/2019/02/001). *JCAP*, 02, 001.
+- Mistele, T., McGaugh, S. y Hossenfelder, S. (2023). [Superfluid dark matter in tension with weak gravitational lensing data](https://doi.org/10.1088/1475-7516/2023/09/004). *JCAP*, 09, 004. Contraste desfavorable con datos de lente débil; ejemplo de revisar una propuesta propia.
