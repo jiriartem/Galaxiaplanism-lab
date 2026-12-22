@@ -153,6 +153,143 @@ NASA Science. [Fuente](https://science.nasa.gov/astrophysics/programs/physics-of
 - Ámbito: pi/vector-trace.html; lib/vector-error.js
 - Nota: Contexto de las observaciones de radiación cósmica de fondo y evolución cosmológica.
 
+## Del sistema solar hacia fuera: calibrar antes de extrapolar
+
+Fuentes para una agenda de investigación, no un análisis observacional ya realizado. Consultamos publicaciones, resúmenes y documentación técnica; la sección usa valores publicados y calculadoras de sensibilidad propias. Las fuentes que sostienen y las que contradicen las hipótesis se mantienen juntas.
+
+### BIB-022 — The solar gravitational redshift from HARPS-LFC Moon spectra
+Jonay I. González Hernández y colaboradores (2020). [Fuente](https://doi.org/10.1051/0004-6361/202038937). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Redshift solar: 639 ± 14 m/s en el subconjunto indicado frente a 633,1 m/s esperado. Velocidad equivalente, no recesión cosmológica.
+
+### BIB-023 — Horizons System
+JPL Solar System Dynamics / NASA. [Fuente](https://ssd.jpl.nasa.gov/horizons/). Consulta: 2026-12-22.
+
+- Relación: fuente de datos
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Efemérides ajustadas, no datos de observación directos.
+
+### BIB-024 — Cassini RSS Raw Data Set – Solar Conjunction Experiment 1
+NASA Planetary Data System. [Fuente](https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=CO-SS-RSS-1-SCE1-V1.0). Consulta: 2026-12-22.
+
+- Relación: fuente de datos
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Archivo bruto de radio ciencia; reanálisis pendiente.
+
+### BIB-025 — A test of general relativity using radio links with the Cassini spacecraft
+Bruno Bertotti, Luciano Iess y Paolo Tortora (2003). [Fuente](https://doi.org/10.1038/nature01997). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Retardo gravitatorio y propagación en la conjunción solar.
+
+### BIB-026 — Planck Legacy Archive
+ESA. [Fuente](https://pla.esac.esa.int/pla/). Consulta: 2026-12-22.
+
+- Relación: fuente de datos
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Productos oficiales, mapas multifrecuencia; comparación de campañas pendiente.
+
+### BIB-027 — Planck 2013 results. XIV. Zodiacal emission
+Planck Collaboration (2013). [Fuente](https://arxiv.org/abs/1303.5074). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Dependencia de la emisión de polvo interplanetario con la posición de observación; no origen local del CMB.
+
+### BIB-028 — Planck 2018 results. I. Overview and the cosmological legacy of Planck
+Planck Collaboration (resultados de 2018). [Fuente](https://doi.org/10.1051/0004-6361/201833880). Consulta: 2026-12-22.
+
+- Relación: fundamento
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Dipolo orbital utilizado para calibración; separar pruebas de calibración y validación.
+
+### BIB-029 — Can Solar System observations tell us something about the cosmological constant?
+Lorenzo Iorio (2005, revisión posterior). [Fuente](https://arxiv.org/abs/gr-qc/0511137). Consulta: 2026-12-22.
+
+- Relación: contraste metodológico
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Límites locales amplios; no detección ni refutación de Λ.
+
+### BIB-030 — Support for the thermal origin of the Pioneer anomaly
+Slava G. Turyshev, Viktor T. Toth y colaboradores (2012). [Fuente](https://doi.org/10.1103/PhysRevLett.108.241101). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Retroceso térmico anisótropo como explicación de la anomalía de navegación.
+
+### BIB-031 — Strong constraints on the gravitational law from Gaia DR3 wide binaries
+Indranil Banik, Charalambos Pittordis y colaboradores (2024). [Fuente](https://doi.org/10.1093/mnras/stad3393). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Comparación de predicciones Newton/MOND en binarias anchas; consultar fe de erratas de 2026.
+
+### BIB-032 — Correction to: Strong constraints on the gravitational law from Gaia DR3 wide binaries
+Indranil Banik y colaboradores (2026). [Fuente](https://doi.org/10.1093/mnras/stag1883). Consulta: 2026-12-22.
+
+- Relación: contraste metodológico
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Fe de erratas del trabajo de binarias, incorporada para conservar la versión corregida.
+
+### BIB-033 — Breakdown of the Newton–Einstein Standard Gravity at Low Acceleration in Internal Dynamics of Wide Binary Stars
+Kyu-Hyun Chae (2023). [Fuente](https://doi.org/10.3847/1538-4357/ace101). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Otro análisis de Gaia DR3 con conclusiones diferentes; cotejar selección, contaminación y tratamiento de errores.
+
+### BIB-034 — Gaia Archive
+ESA / Gaia Collaboration. [Fuente](https://gea.esac.esa.int/archive/). Consulta: 2026-12-22.
+
+- Relación: fuente de datos
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Astrometría y fuentes DR3; reanálisis pendiente.
+
+### BIB-035 — The KBC void and Hubble tension contradict ΛCDM on a Gpc scale – Milgromian dynamics as a possible solution
+Moritz Haslbauer, Indranil Banik y Pavel Kroupa (2020). [Fuente](https://arxiv.org/abs/2009.11292). Consulta: 2026-12-22.
+
+- Relación: hipótesis a contrastar
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Subdensidad local, flujos peculiares y tensión de Hubble; interpretación discutida, no confirmación de las hipótesis del laboratorio.
+
+### BIB-036 — The Local Perspective on the Hubble Tension: Local Structure Does Not Impact Measurement of the Hubble Constant
+D’Arcy Kenworthy, Dan Scolnic y Adam Riess (2019). [Fuente](https://doi.org/10.3847/1538-4357/ab0ebf). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Restricciones de supernovas a los perfiles de subdensidad estudiados, evidencia contraria relevante.
+
+### BIB-037 — Testing the local void solution to the Hubble tension using baryon acoustic oscillation measurements over the last twenty years
+Indranil Banik y Vasileios Kalaitzidis (2025). [Fuente](https://arxiv.org/abs/2501.17934). Consulta: 2026-12-22.
+
+- Relación: hipótesis a contrastar
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Contraste BAO de la hipótesis del entorno local.
+
+### BIB-038 — Constraints on the Gravitational Potential from DESI DR2 BAO and Its Implications for the Local Void Scenario
+Indranil Banik (2026). [Fuente](https://doi.org/10.3390/universe12080235). Consulta: 2026-12-22.
+
+- Relación: hipótesis a contrastar
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Restricciones de BAO sobre el escenario del vacío local.
+
+### BIB-039 — Status Report on the Chicago-Carnegie Hubble Program: Three Independent Astrophysical Determinations of the Hubble Constant Using JWST
+Wendy L. Freedman y colaboradores (2024). [Fuente](https://arxiv.org/abs/2408.06153). Consulta: 2026-12-22.
+
+- Relación: contraste observacional
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Comparación entre indicadores de distancias TRGB, JAGB y cefeidas; no todos coinciden exactamente.
+
+### BIB-040 — Experimental estimation of Asymmetry of Radiation for Wheeler-Feynman theory for gravitational waves
+Jarek Duda (2025). [Fuente](https://arxiv.org/abs/2512.20692). Consulta: 2026-12-22.
+
+- Relación: hipótesis a contrastar
+- Ámbito: research/solar-outward.html; lib/solar-audit.js
+- Nota: Preprint exploratorio: estimación propuesta de asimetría emisor–receptor para ondas gravitacionales. No prueba ondas avanzadas ni avala el laboratorio.
+
 ## Propagación y representación
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
