@@ -9,6 +9,13 @@ Aplicar en toda modificación, investigación, referencia, ilustración y modelo
 - Integrar las aportaciones pertinentes en cada sección, no relegarlas a un apartado testimonial. Conservar procedencia, contexto y límites de cada referencia.
 - Antes de cerrar cada cambio, revisar estos criterios y declarar qué se ha comprobado y qué queda pendiente.
 
+## Invariante de auditoría de datos: procedencia, género y poder
+
+- En toda duda sobre un dato, registrar quién observó o midió, quién calculó, quién archivó, quién tradujo, quién publicó y quién recibió crédito. Examinar también qué observaciones, personas (especialmente mujeres y observadoras sin reconocimiento) y comunidades quedaron fuera por barreras patriarcales, coloniales, lingüísticas, económicas o geopolíticas. La falta de nombre en un archivo no equivale a falta de participación.
+- Buscar activamente registros y saberes previos o contemporáneos de las culturas indígenas de América, Egipto, Mesopotamia, tradiciones científicas en lengua árabe, China y otras tradiciones asiáticas, además de trabajos rusos, soviéticos y de cualquier región excluida por conflictos ideológicos. Consultar fuentes en su idioma o traducciones con procedencia cuando sea viable; no descartar investigaciones por nacionalidad o idioma.
+- Contrastar registros originales y reinterpretaciones administrativas, incluidas unidades, conversiones, catastros, tributos y posibles registros paralelos. Cuando haya alegaciones de ocultación o doble contabilidad, documentar el caso y comparar ambos registros antes de afirmar intención. Distinguir exclusión, pérdida de acceso, apropiación, error de transmisión y fraude. La existencia documentada de sesgos estructurales no demuestra que todo resultado concreto esté manipulado.
+- La auditoría es un criterio constante de cada dato y modelo, no una sección ornamental ni un coeficiente numérico arbitrario. Mantener el valor de las observaciones históricas, anotar sus límites y no reemplazar su comprobación empírica por una valoración política.
+
 Principio: no confundir la historia del reconocimiento del conocimiento con la historia del conocimiento.
 
 Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
