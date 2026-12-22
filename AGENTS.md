@@ -44,3 +44,8 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 ## Controles numéricos
 
 - Preferir barras deslizantes con mínimo, máximo y valor actual visible para parámetros acotados. Conservar límites, paso, unidades y precisión del modelo. Mantener entrada numérica exacta para semillas, rangos muy amplios y magnitudes sin límites justificados. Aplicar también a controles dinámicos y animados; revisar en móvil.
+
+## Sabine Hossenfelderómetro: autocrítica periódica
+
+- Al publicar un resultado, una objeción científica o una nueva línea relacionada, revisar `bias/hossenfelderometro.html`: mantener las objeciones y los aspectos favorables, actualizar el estado solo si la evidencia lo justifica y añadir un acta fechada con el enlace al resultado, cambio de estado, razón y prueba pendiente. Si se añaden o retiran líneas, sincronizar los recuentos del boletín.
+- Rojo: falta validación de la afirmación física. Ámbar: investigación parcial. Verde: resultado comprobable en el alcance declarado; no equivale a aprobación de una hipótesis física ni de Sabine Hossenfelder. No presentar notas inferidas como opiniones suyas ni sustituir evidencia por autoridad. Conservar los retrocesos y los resultados negativos.
