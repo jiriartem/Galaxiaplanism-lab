@@ -367,6 +367,6 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 
 ### Selección de representación y revisión adaptativa
 
-- [Jonathan Richard Shewchuk, Adaptive Precision Floating-Point Arithmetic and Fast Robust Predicates for Computational Geometry](https://www.cs.cmu.edu/~quake/robust.html): precisión adaptativa y decisiones geométricas robustas; antecedente metodológico, no el mismo algoritmo.
+- Shewchuk, J. R. (1997). [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](https://doi.org/10.1007/PL00009321). *Discrete & Computational Geometry*, 18(3), 305–363. DOI: 10.1007/PL00009321. [Página del autor y código](https://www.cs.cmu.edu/~quake/robust.html). Antecedente metodológico: precisión adaptativa y decisiones geométricas robustas. No es el mismo algoritmo de selección de representación racional/decimal.
 - [CGAL, Filtered_predicate](https://doc.cgal.org/4.12.2/Kernel_23/classCGAL_1_1Filtered__predicate.html): filtro aproximado y cálculo exacto de respaldo.
 - [Programa y ensayos mixtos](number-representations.py) · [Datos completos](data/number-representations.json). Los 80.000 sumandos se ensayan alternados y por bloques; la rama decimal utiliza punto fijo entero y la racional agrupa por denominador. Control adicional: agrupar todas las fracciones. Revisión por intervalos demostrada en un umbral, sin medir su velocidad.
