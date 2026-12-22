@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Para reutilizar este trabajo, cita el proyecto y, cuando corresponda, la sección, el modelo, su versión y las fuentes originales."
+type: software
+title: "Galaxiaplanismo Lab"
+authors:
+  - family-names: "Iriarte Madurga"
+    given-names: "José Luis"
+url: "https://jiriartem.github.io/Galaxiaplanism-lab/"
+repository-code: "https://github.com/jiriartem/Galaxiaplanism-lab"
+abstract: "Laboratorio de exploración conceptual con demostraciones matemáticas, modelos computacionales, investigación abierta y autocrítica. La implementación de un modelo no demuestra su validez física."
+keywords:
+  - astronomía
+  - simulación
+  - divulgación
+  - reproducibilidad
+  - conocimiento abierto

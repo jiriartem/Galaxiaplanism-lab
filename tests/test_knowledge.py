@@ -1,0 +1,78 @@
+"""Public knowledge index, attribution, and link consistency."""
+import json
+import re
+import subprocess
+import sys
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://jiriartem.github.io/Galaxiaplanism-lab/"
+
+class Tags(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.feed(path.read_text(encoding="utf-8"))
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+class KnowledgeTests(unittest.TestCase):
+    def test_generated_files_current(self):
+        subprocess.run([sys.executable, str(ROOT / "tools/build_knowledge.py"), "--check"],
+                       cwd=ROOT, check=True)
+
+    def test_index_and_citations(self):
+        data = json.loads((ROOT / "knowledge/index.json").read_text(encoding="utf-8"))
+        catalog = json.loads((ROOT / "catalog/models.json").read_text(encoding="utf-8"))
+        self.assertEqual([(x["id"], x["version"], x["validation"]) for x in data["models"]],
+                         [(x["id"], x["version"], x["validation"]) for x in catalog])
+        ids = [a["id"] for _, a in Tags(ROOT / "knowledge/index.html").tags if "id" in a]
+        self.assertEqual(len(ids), len(set(ids)))
+        for model in data["models"]:
+            self.assertIn(model["id"], ids)
+            self.assertEqual(model["citation_url"], BASE + "knowledge/#" + model["id"])
+            self.assertTrue((ROOT / model["module"]).is_file())
+        for section in data["sections"]:
+            self.assertIn(section["id"], ids)
+            self.assertTrue(section["reference"])
+            self.assertTrue(section["summary"])
+
+    def test_public_urls_and_metadata(self):
+        data = json.loads((ROOT / "knowledge/index.json").read_text(encoding="utf-8"))
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        urls = [e.text for e in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        self.assertEqual(len(urls), len(set(urls)))
+        for url in urls + [s["url"] for s in data["sections"] if s["url"].startswith(BASE)]:
+            with self.subTest(url=url):
+                self.assertTrue(url.startswith(BASE))
+                self.assertNotIn("directional-balance", url)
+                self.assertNotIn("_drafts", url)
+                rel = urlsplit(url[len(BASE):])
+                path = ROOT / (rel.path + "index.html" if not rel.path or rel.path.endswith("/") else rel.path)
+                self.assertTrue(path.is_file())
+                tags = Tags(path).tags
+                self.assertEqual([a["href"] for t,a in tags if t == "link" and a.get("rel") == "canonical"],
+                                 [url.split("#")[0]])
+                self.assertTrue(any(t == "meta" and a.get("name") == "description" and a.get("content") for t,a in tags))
+                if rel.fragment:
+                    self.assertTrue(any(a.get("id") == rel.fragment for _,a in tags))
+        for path in ("llms.txt", "sitemap.xml", "knowledge/index.json", "knowledge/index.txt", "knowledge/index.html"):
+            content = (ROOT / path).read_text(encoding="utf-8")
+            self.assertNotIn("directional-balance", content)
+            self.assertNotIn("_drafts", content)
+
+    def test_home_and_navigation_reference_portal(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        js = (ROOT / "lib/navigation.js").read_text(encoding="utf-8")
+        groups = json.loads(js.split("const groups = ", 1)[1].split(";\n  const menu", 1)[0])
+        hrefs = re.findall(r'<a href="([^"]+)" class="card', home)
+        self.assertEqual(hrefs, [i["url"] for group in groups for i in group["items"]])
+        self.assertIn("knowledge/", hrefs)
+        self.assertIn("knowledge/", [i["url"] for i in groups[-1]["items"]])
+
+if __name__ == "__main__":
+    unittest.main()

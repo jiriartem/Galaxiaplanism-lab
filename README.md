@@ -78,3 +78,18 @@ Las referencias distinguen fundamento, consulta técnica y futuras comparaciones
 ## Criterio editorial permanente
 
 Cada demostración comienza por el resultado visual o la pregunta sorprendente, sin presentar una hipótesis como un descubrimiento. Después: explicación intuitiva, experimentación y finalmente fórmulas, algoritmos, referencias y límites. Mantener accesibles las fuentes y distinguir observación, simulación, metáfora e hipótesis. El humor cuestiona nuestras interpretaciones, no inferioriza especies ni colectivos. Aplicar los mismos controles a modelos propios y establecidos. Conservar resultados negativos y documentar incertidumbres.
+
+
+## Conocimiento abierto, reutilización y citación
+
+- [Portal de conocimiento y citación](https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/): referencias por sección y modelo, estado de validación y enlaces al código.
+- [Índice JSON](knowledge/index.json), [texto legible sin JavaScript](knowledge/index.txt), [índice para asistentes IA](llms.txt) y [sitemap](sitemap.xml).
+- [CITATION.cff](CITATION.cff): referencia del proyecto. Para reproducir ensayos, registra también la versión del modelo, el commit o etiqueta, los parámetros y las fuentes originales.
+- [Licencia de contenidos originales](CONTENT-LICENSE.txt): CC BY 4.0; no cubre el código ni materiales de terceros.
+
+Regenerar y comprobar los índices al modificar las secciones públicas o el catálogo:
+```sh
+python tools/build_knowledge.py
+python tools/build_knowledge.py --check
+```
+El generador utiliza una lista explícita de publicaciones; no añadir borradores, datos sin permisos ni materiales de derechos pendientes. Los resúmenes deben distinguir resultados, hipótesis y autocrítica y conservar las referencias originales. La licencia no implica validación científica ni respaldo externo.

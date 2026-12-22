@@ -57,3 +57,11 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 - No penalizar una pregunta por plantear una interacción alternativa. Separar hechos medidos de su interpretación y estudiar vías de intercambio radiación–materia en ambos sentidos (fotoemisión, captura radiativa, transferencia de impulso, recaptura y campos), sin presuponer que se cancelan ni que explican una órbita. Conservar evidencia favorable y desfavorable, direcciones XYZt, balances de energía e impulso y magnitudes. No equiparar ondas electromagnéticas y gravitacionales ni usar la ausencia de detección de gravitones para descartar observaciones gravitatorias.
 
 - Priorizar la dinámica actual frente a una reconstrucción de origen no identificable; cuando se estudie historia, distinguir huellas independientes de ajustes retrospectivos. En emulaciones direccionales, mostrar entrada/salida por franja, sentido y par, conservación, mínimos requeridos y controles de magnitud; no confundir par nulo con estabilidad ni giro con traslación orbital.
+
+
+## Conocimiento abierto, reutilización y citación
+
+- Facilitar la consulta por personas, herramientas e IA sin exigir acceder a la web visual. Mantener el índice público en knowledge/ (HTML, JSON y texto), llms.txt, sitemap.xml y CITATION.cff.
+- Tras cambios en las secciones públicas o catálogo, actualizar las descripciones y la lista explícita de publicaciones en tools/build_knowledge.py; ejecutar el generador y test_knowledge.py. No indexar borradores, datos sin permisos ni materiales de derechos pendientes. Los metadatos de cada página deben conservar su URL canónica y descripción.
+- Los textos e ilustraciones originales de José Luis Iriarte Madurga se ofrecen bajo CC BY 4.0 según CONTENT-LICENSE.txt. No extender esta licencia al código ni a materiales ajenos. Citar las fuentes originales, reconocer las contribuciones y no confundir atribución con respaldo científico.
+- Al referenciar un modelo, conservar identificador, versión, parámetros, procedencia, commit o etiqueta y límites de validación. No inventar autores, DOI, resultados ni fechas de publicación.

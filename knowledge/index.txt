@@ -1,0 +1,248 @@
+# Galaxiaplanismo Lab — conocimiento abierto
+
+Laboratorio de exploración conceptual: distingue conocimiento contrastado, demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. Una simulación no demuestra por sí sola una explicación física.
+
+Autor: José Luis Iriarte Madurga
+Los textos e ilustraciones originales de José Luis Iriarte Madurga se ofrecen bajo CC BY 4.0. Conserva la atribución, el enlace a la licencia y una indicación de las modificaciones. La licencia no se extiende al código ni a fotografías, datos, citas, materiales o elementos de terceros; consulta sus condiciones específicas.
+Licencia: https://creativecommons.org/licenses/by/4.0/
+Cita: Iriarte Madurga, J. L. (s. f.). Galaxiaplanismo Lab. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/
+
+El código y datos de terceros conservan sus condiciones. Consulta el trabajo original para citar resultados ajenos.
+Los modelos son experimentales; consulta su estado y versión. Para reproducir, registra también la revisión (commit/tag) y la configuración.
+
+## Secciones
+### Galaxiaplanismo Lab (Presentación)
+Laboratorio de exploración conceptual: distingue conocimiento contrastado, demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. Una simulación no demuestra por sí sola una explicación física.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/
+Cita: Iriarte Madurga, J. L. (s. f.). Galaxiaplanismo Lab. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/
+
+### Analizador de imágenes (Herramienta experimental)
+Compara rasgos de imágenes normalizadas con modelos sintéticos. Una semejanza no identifica un mecanismo físico ni implica igualdad de intensidad absoluta.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/analysis/
+Cita: Iriarte Madurga, J. L. (s. f.). Analizador de imágenes. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/analysis/
+
+### Demostración guiada (Demostración conceptual)
+Recorrido interactivo por mecanismos de formación de imágenes. Permite experimentar con parámetros; no es una validación astronómica.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/demo/
+Cita: Iriarte Madurga, J. L. (s. f.). Demostración guiada. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/demo/
+
+### De la derivada a la deriva (Demostración numérica e hipótesis)
+Explora discretización, aproximaciones de π, rasterización de Bresenham y sensibilidad del recorrido a errores angulares y de propagación. π no cambia de valor; los errores ilustrativos no son medidas cosmológicas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/pi/
+Cita: Iriarte Madurga, J. L. (s. f.). De la derivada a la deriva. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/
+
+### Sombra que tanto me asombra (Demostración e hipótesis abierta)
+Compara dispersión óptica y lente gravitacional idealizada. La transformación de franjas en anillos es una hipótesis geométrica; no demuestra eclipses gravitacionales ni estabilidad orbital.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/shadow.html
+Cita: Iriarte Madurga, J. L. (s. f.). Sombra que tanto me asombra. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/experiments/shadow.html
+
+### Más allá del espacio-tiempo (Demostración matemática)
+Series de Fourier, representación de magnitudes, coordenadas y espacio-tiempo. Distingue la representación matemática del mecanismo físico.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/dimensions/
+Cita: Iriarte Madurga, J. L. (s. f.). Más allá del espacio-tiempo. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/dimensions/
+
+### De Euclides al espacio matemático (Demostración matemática)
+Geometrías euclídeas y no euclídeas, discretización e ingeniería inversa. La geometría ideal, el cálculo y la visualización no son idénticos.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/euclid/
+Cita: Iriarte Madurga, J. L. (s. f.). De Euclides al espacio matemático. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/euclid/
+
+### Del cielo al reloj atómico (Divulgación y sensibilidades)
+Historia de medición del tiempo, ciclos naturales, frecuencias, efecto Doppler y retraso de señales. Distingue precisión instrumental de inferencia del emisor.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/time/
+Cita: Iriarte Madurga, J. L. (s. f.). Del cielo al reloj atómico. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/time/
+
+### Catálogo de modelos (Catálogo experimental)
+Registro de modelos computacionales, sus parámetros y mecanismos; los estados y las versiones se recogen en el catálogo JSON.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Cita: Iriarte Madurga, J. L. (s. f.). Catálogo de modelos. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+
+### Modelos comparativos (Herramienta experimental)
+Compara dos simulaciones o parámetros de un mismo modelo, conserva la escala y exporta los ensayos.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#comparar
+Cita: Iriarte Madurga, J. L. (s. f.). Modelos comparativos. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#comparar
+
+### Interacciones interiores y exteriores (Juego matemático e hipótesis)
+Explora las relaciones interiores y exteriores mediante un juego abstracto y ejemplos coorbitales. Un equilibrio de Nash no demuestra estabilidad orbital.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/players/
+Cita: Iriarte Madurga, J. L. (s. f.). Interacciones interiores y exteriores. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/players/
+
+### Del sistema solar hacia fuera (Líneas abiertas)
+Propone calibrar con observaciones cercanas antes de extrapolar. Separa observación, reducción, interpretación, predicción, incertidumbre y residuos.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/solar-outward.html
+Cita: Iriarte Madurga, J. L. (s. f.). Del sistema solar hacia fuera. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/solar-outward.html
+
+### Galaxias y Laniakea (Animación conceptual)
+Viaje visual por una estructura ramificada y cambios de perspectiva. Es una representación conceptual, no una reconstrucción observacional de Laniakea.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/laniakea/
+Cita: Iriarte Madurga, J. L. (s. f.). Galaxias y Laniakea. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/laniakea/
+
+### 3I/ATLAS: ¿cola, rastro o apariencia óptica? (Caso de estudio abierto)
+Distingue trayectoria, polvo, gas ionizado, iluminación y perspectiva; confronta explicaciones con observaciones y referencias, sin afirmar una explicación alternativa demostrada.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/cases/
+Cita: Iriarte Madurga, J. L. (s. f.). 3I/ATLAS: ¿cola, rastro o apariencia óptica?. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/cases/
+
+### Depurar la mirada (Metodología y autocrítica)
+Revisa sesgos de selección, autoridad, género, cultura y especie y la procedencia del dato. Aplica la misma exigencia a las ideas propias y a modelos establecidos.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/bias/
+Cita: Iriarte Madurga, J. L. (s. f.). Depurar la mirada. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/
+
+### Sabine Hossenfelderómetro (Autoevaluación editorial)
+Boletín de evidencias, objeciones y pruebas pendientes. No representa opiniones ni aprobación científica de Sabine Hossenfelder.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/bias/hossenfelderometro.html
+Cita: Iriarte Madurga, J. L. (s. f.). Sabine Hossenfelderómetro. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/hossenfelderometro.html
+
+### Datos observacionales (Reproducción y sensibilidades)
+Reproduce cálculos sobre tablas reducidas de espectros solares y del fondo de microondas, conserva las referencias originales y distingue recalibración de nuevas mediciones.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/observed-data.html
+Cita: Iriarte Madurga, J. L. (s. f.). Datos observacionales. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/observed-data.html
+
+### Fracciones frente a decimales (Ensayo computacional)
+Compara costes y exactitud de representaciones racionales, enteras y binarias en cálculos definidos. Los tiempos dependen del equipo y no miden exactitud física.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/number-representations.html
+Cita: Iriarte Madurga, J. L. (s. f.). Fracciones frente a decimales. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/number-representations.html
+
+### Un objeto, tres posiciones (Auditoría numérica)
+Compara interpretación cosmológica y cálculo aproximado con una señal sintética fija; los residuos son diferencias de coordenadas, no curvaturas físicas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/pi/vector-trace.html
+Cita: Iriarte Madurga, J. L. (s. f.). Un objeto, tres posiciones. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/vector-trace.html
+
+### Bibliografía científica y técnica (Referencias)
+Registro de fundamentos, consultas y contrastes pendientes. Las referencias no implican respaldo a las hipótesis del laboratorio.
+Fuente: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
+Cita: Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
+
+## Modelos
+### M001 — Esfera móvil · 0.2.0
+Demostración computacional; consultar el simulador y su módulo.
+Estado: implemented; validación física: pending.
+Referencia de catálogo: REF-0001
+Cita: Iriarte Madurga, J. L. (s. f.). M001: Esfera móvil (versión 0.2.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M001
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/moving-sphere.html
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/moving-sphere.js
+
+### M007 — Memoria del medio · 0.1.0
+Demostración computacional; consultar el simulador y su módulo.
+Estado: implemented; validación física: pending.
+Referencia de catálogo: REF-0002
+Cita: Iriarte Madurga, J. L. (s. f.). M007: Memoria del medio (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M007
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/medium-memory.html
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/medium-memory.js
+
+### M008 — Proyección y profundidad · 0.1.0
+Superposición de profundidades y proyecciones
+Estado: implemented; validación física: pending.
+Referencia de catálogo: REF-0003
+Cita: Iriarte Madurga, J. L. (s. f.). M008: Proyección y profundidad (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M008
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/depth-projection.js
+
+### M009 — Absorción selectiva · 0.1.0
+Absorción selectiva frente a ausencia de emisores
+Estado: implemented; validación física: pending.
+Referencia de catálogo: REF-0004
+Cita: Iriarte Madurga, J. L. (s. f.). M009: Absorción selectiva (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M009
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/selective-absorption.js
+
+### M010 — Rotación diferencial · 0.1.0
+Rotación diferencial, propagación radial y memoria
+Estado: implemented; validación física: pending.
+Referencia de catálogo: REF-0005
+Cita: Iriarte Madurga, J. L. (s. f.). M010: Rotación diferencial (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M010
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/differential-rotation.js
+
+### M011 — Observador dinámico · 0.1.0
+Demostración computacional; consultar el simulador y su módulo.
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M011: Observador dinámico (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M011
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/observer-motion.js
+
+### M017 — Pantalla óptica · 0.1.0
+Demostración computacional; consultar el simulador y su módulo.
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M017: Pantalla óptica (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M017
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/optical-screen.js
+
+### M018 — Superposición de ondas · 0.1.0
+Interferencia de dos fuentes coherentes
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M018: Superposición de ondas (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M018
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/wave-superposition.js
+
+### M019 — Respuesta instrumental · 0.1.0
+Desenfoque gaussiano y patrón sinc² ilustrativo
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M019: Respuesta instrumental (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M019
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/instrument-response.js
+
+### M020 — Síntesis armónica · 0.1.0
+Reconstrucción sintética por armónicos, no FFT inversa de una imagen
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M020: Síntesis armónica (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M020
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/fourier-reconstruction.js
+
+### M021 — Ruido y resolución · 0.1.0
+Fuentes con desenfoque y ruido reproducible
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M021: Ruido y resolución (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M021
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/noise-resolution.js
+
+### M022 — Geometría cuadriculada · 0.1.0
+Comparación de un anillo con dos discretizaciones
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M022: Geometría cuadriculada (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M022
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/grid-geometry.js
+
+### M023 — Fuentes múltiples · 0.1.0
+Superposición de emisores gaussianos
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M023: Fuentes múltiples (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M023
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/multiple-sources.js
+
+### M024 — Mecanismos combinados · 0.1.0
+Interferencia modulada por emisores y desenfoque
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M024: Mecanismos combinados (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M024
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/compare.html#catalogo
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/composite-mechanisms.js
+
+### M025 — El observador en movimiento · 0.2.0
+Proyección de un disco espiral desde una órbita con oscilación vertical
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M025: El observador en movimiento (versión 0.2.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M025
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/moving-observer.html
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/moving-observer.js
+
+### M026 — La estela de una esfera fija · 0.1.0
+La exposición acumulada registra el movimiento aparente de una fuente fija al desplazarse la cámara.
+Estado: implemented; validación física: pending.
+Referencia de catálogo: no asignada
+Cita: Iriarte Madurga, J. L. (s. f.). M026: La estela de una esfera fija (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M026
+Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/observer-halo.html
+Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/observer-halo.js
+
+## Referencias originales
+- bibliography: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
+- bibliography_json: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/bibliography.json
+- observational_data_provenance: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md
+- model_catalog: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json
+- citation_file: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/CITATION.cff

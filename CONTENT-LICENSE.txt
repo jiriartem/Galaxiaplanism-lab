@@ -1,0 +1,24 @@
+Galaxiaplanismo Lab — licencia de contenidos originales
+
+Autor: José Luis Iriarte Madurga
+Los textos e ilustraciones originales de José Luis Iriarte Madurga publicados
+en Galaxiaplanismo Lab se ofrecen bajo Creative Commons Atribución 4.0
+Internacional (CC BY 4.0).
+Licencia: https://creativecommons.org/licenses/by/4.0/
+Texto jurídico: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Puedes compartir y adaptar esos materiales, incluso con fines comerciales,
+siempre que conserves una atribución adecuada, el enlace a la licencia e
+indiques si se han realizado modificaciones. No insinúes respaldo del autor.
+
+Esta licencia no se aplica al código fuente ni a fotos, sonidos, datos,
+citas, imágenes, marcas u otros materiales de terceros, ni a materiales
+cuyos derechos estén pendientes de aclarar. Consulta las condiciones de
+cada fuente y de cada material antes de reutilizarlos. No se modifican las
+condiciones preexistentes de ningún tercero.
+
+Referencia recomendada: Iriarte Madurga, J. L. Galaxiaplanismo Lab.
+https://jiriartem.github.io/Galaxiaplanism-lab/
+
+Referencia por sección o modelo, con versión y límites de validación:
+https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/

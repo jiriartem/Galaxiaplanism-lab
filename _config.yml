@@ -8,3 +8,5 @@ exclude:
   - tests
   - package.json
   - AGENTS.md
+
+  - tools/build_knowledge.py
