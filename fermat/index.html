@@ -33,15 +33,25 @@ figure svg.linear{width:100%;aspect-ratio:6}
 #cube345{width:100%;max-width:320px;justify-self:center;cursor:grab;touch-action:none}
 #cube345:active{cursor:grabbing}
 @media(max-width:590px){.cubeRow{grid-template-columns:1fr;gap:0}#cube345{max-width:230px}}
+#more3{margin-top:16px}
+#more3 summary{cursor:pointer;width:fit-content;border:1px solid var(--line);border-radius:24px;padding:8px 18px;font-weight:600;margin:0 auto 18px}
+#pyLine i:nth-child(3),#pyKey span:nth-child(3):before{background:#20aa92}
+#pyResult{font-weight:600}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
 <section id="elegant" aria-labelledby="elegantTitle">
 <h2 id="elegantTitle" lang="en">you're simply elegant</h2>
+<div class="powerTrack" id="pyLine" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="powerKey" id="pyKey"></div>
+<label for="pySlider">Terna pitagórica</label>
+<input id="pySlider" type="range" min="1" max="2" value="1" step="1">
+<output id="pyResult" for="pySlider" aria-live="polite"></output>
+<details id="more3"><summary>3D y más</summary>
 <div class="powerTrack" id="powerTrack"><i></i><i></i><i></i><b></b></div>
 <div class="powerKey" id="powerKey"></div>
 <label for="powerN">Exponente n</label>
-<input type="range" min="1" max="20" step="1" value="3" id="powerN">
+<input type="range" min="3" max="20" step="1" value="3" id="powerN">
 <output id="powerResult" for="powerN" aria-live="polite"></output>
 <div class="cubeRow">
 <svg id="cube345" viewBox="-130 -130 260 260" role="img" aria-label="Cubo de 5 por 5 por 5. Arrastra para girar o usa las flechas." tabindex="0"></svg>
@@ -50,7 +60,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <div class="powerKey"><span>27 azules</span><span>64 amarillos</span><span>34 huecos</span></div>
 <p>3³ + 4³ = 91 de 125</p>
 <small>Arrastra el cubo para girarlo.</small></div>
-</div></section>
+</div></details></section>
 <p id="question">¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
 <div class="modes" role="group" aria-label="Exponente y ejemplo">
@@ -81,6 +91,23 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <p>Con exponentes enteros positivos, <i>n</i> &lt; 2 corresponde a <i>n</i> = 1.</p></main><script>
 (()=>{
  const by=id=>document.getElementById(id),bar=by('powerN'),track=by('powerTrack'),fmt=v=>v.toLocaleString('es-ES');
+ const triples=[],slider=by('pySlider');
+ function gcd(a,b){return b?gcd(b,a%b):a}
+ for(let x=1;x<200;x++)for(let y=x+1;y<=200;y++){
+  const z=Math.sqrt(x*x+y*y);
+  if(Number.isInteger(z)&&gcd(x,y)===1)triples.push([x,y,z]);
+ }
+ triples.sort(([a,b],[c,d])=>a*d-b*c);
+ slider.max=triples.length;
+ slider.value=1+triples.findIndex(([x,y])=>x===3&&y===4);
+ function showTriple(){
+  const [x,y,z]=triples[slider.value-1];
+  const values=[x,y,z];
+  values.forEach((v,i)=>by('pyLine').children[i].style.width=50*v*v/(z*z)+'%');
+  by('pyKey').innerHTML=values.map(v=>'<span>'+v+'² = '+fmt(v*v)+'</span>').join('');
+  by('pyResult').textContent=x+'² + '+y+'² = '+z+'²';
+ }
+ slider.addEventListener('input',showTriple);showTriple();
  function powers(){
   const n=+bar.value,a=3**n,b=4**n,c=5**n,d=c-a-b,total=Math.max(c,a+b);
   [a,b,Math.max(0,d)].forEach((v,i)=>track.children[i].style.width=100*v/total+'%');
@@ -121,7 +148,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
  cube.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.012));render()}};
  cube.onlostpointercapture=()=>drag=null;
  cube.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.key==='ArrowUp'?.2:e.key==='ArrowDown'?-.2:0)));render()}};
- render();
+ by('more3').addEventListener('toggle',()=>{if(by('more3').open)render()});
 })();
 </script>
 <script>
