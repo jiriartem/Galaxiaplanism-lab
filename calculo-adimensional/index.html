@@ -34,11 +34,61 @@ input{width:100%}small{opacity:.82}
 .fixed{text-align:center;border-block:1px solid var(--line);padding:10px}
 #half{display:block;margin:auto}#math,#distance{overflow-wrap:anywhere}
 @media(max-width:580px){.scene{grid-template-columns:1fr}#space{max-width:320px;margin:auto}}
+h2[id],#prueba{scroll-margin-top:16px}
+.chapters,.marks,.five,.lineDemo{display:flex;align-items:center}
+.chapters,.marks{flex-wrap:wrap;gap:6px 15px}
+.chapters{margin:18px 0}.chapters a{font-weight:600}
+article h2,#conclusiones{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.lineDemo{height:20px;overflow:hidden;border-radius:4px}.lineDemo span{height:100%}
+.marks{font-variant-numeric:tabular-nums;margin:6px 0 16px}.marks span{border-bottom:3px solid var(--tone)}
+.five{gap:3px}.five span{flex:1;background:var(--panel);text-align:center;border-bottom:3px solid #3686dc}
+.formula{text-align:center;font-size:1.13rem;overflow-wrap:anywhere}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;margin-bottom:16px}
+.rules button:hover{background:var(--panel)}
 </style></head>
 <body><main>
 <h1>Más dimensiones, una sola recta</h1>
 <p>¿Cómo añadir una dimensión sin tener que empezar de nuevo? Elige una regla para llevar la cuenta con una marca en la recta y actualizarla con cada coordenada.</p>
-<p><a href="#luz">Ir al experimento de la luz ↓</a></p><section aria-label="Distancia al origen">
+<div class="chapters"><a href="#dos">2D</a><a href="#tres">3D</a><a href="#cuatro">4D</a><a href="#dimensiones">n dimensiones</a><a href="#reglas">Reglas</a><a href="#prueba">Vista 3D</a><a href="#conclusiones">Conclusiones</a><a href="#luz">Luz</a></div>
+<article>
+<h2 id="dos">1. Cálculo en 2D</h2>
+<p>¿A qué distancia del origen está el punto (3, 4)? Para calcular la distancia euclídea, colocamos en la recta el cuadrado de cada coordenada.</p>
+<div class="lineDemo" role="img" aria-label="Tramos de 9, 16. Total 25."><span style="width:36%;background:#3686dc"></span><span style="width:64%;background:#ecad26"></span></div>
+<div class="marks">0 <span style="--tone:#3686dc">+ 3² → 9</span><span style="--tone:#ecad26">+ 4² → 25</span></div>
+<p>Podemos construir ambos tramos sumando unidades en grupos de tres y de cuatro.</p>
+<p class="formula">(3 + 3 + 3) + (4 + 4 + 4 + 4) = 25</p>
+<p>Ahora buscamos una longitud que, repetida tantas veces como indica su valor, complete el total. Aquí encajan cinco tramos de cinco unidades.</p>
+<div class="five" aria-label="Cinco tramos iguales"><span>5</span><span>5</span><span>5</span><span>5</span><span>5</span></div>
+<p class="formula">d = √25 = <strong>5</strong></p>
+<h2 id="tres">2. Cálculo en 3D</h2>
+<p>Añadimos una tercera coordenada. Para el punto (3, 4, 12) partimos de la marca 25 y avanzamos 12² = 144 unidades.</p>
+<div class="lineDemo" role="img" aria-label="Tramos de 9, 16, 144. Total 169."><span style="width:5.325443786982248%;background:#3686dc"></span><span style="width:9.467455621301776%;background:#ecad26"></span><span style="width:85.20710059171597%;background:#19a08c"></span></div>
+<div class="marks">0 <span style="--tone:#3686dc">+ 3² → 9</span><span style="--tone:#ecad26">+ 4² → 25</span><span style="--tone:#19a08c">+ 12² → 169</span></div>
+<p class="formula">25 + 144 = 169 &nbsp;·&nbsp; d = √169 = <strong>13</strong></p>
+<p>El total admite trece tramos de trece unidades. Podemos calcular la distancia sin dibujar el volumen.</p>
+<h2 id="cuatro">3. Cálculo en 4D</h2>
+<p>El punto es ahora (3, 4, 12, 84). Imagina que borramos todas las marcas salvo la última. Con el 169 anterior y la nueva coordenada basta para continuar.</p>
+<div class="lineDemo" role="img" aria-label="Tramos de 9, 16, 144, 7056. Total 7225."><span style="width:0.1245674740484429%;background:#3686dc"></span><span style="width:0.22145328719723184%;background:#ecad26"></span><span style="width:1.9930795847750864%;background:#19a08c"></span><span style="width:97.66089965397924%;background:#ab70d5"></span></div>
+<div class="marks">0 <span style="--tone:#3686dc">+ 3² → 9</span><span style="--tone:#ecad26">+ 4² → 25</span><span style="--tone:#19a08c">+ 12² → 169</span><span style="--tone:#ab70d5">+ 84² → 7225</span></div>
+<p class="formula">169 + 84² = 7225 &nbsp;·&nbsp; d = √7225 = <strong>85</strong></p>
+<p>El tramo morado ocupa casi toda la recta. Hemos cambiado la escala del dibujo para que quepa el total, pero los tres primeros tramos siguen sumando 169.</p>
+<h2 id="dimensiones">4. Generalización a cualquier dimensión finita</h2>
+<p>Empezamos con S = 0. Por cada coordenada xᵢ repetimos la misma regla.</p>
+<p class="formula">S ← S + xᵢ²</p>
+<p>Al terminar, extraemos la raíz del total una sola vez.</p>
+<p class="formula">d = √(x₁² + x₂² + … + xₙ²)</p>
+<p>Si el total no es un cuadrado perfecto, la distancia puede ser irracional. El punto (1, 1), por ejemplo, queda a √2 del origen.</p>
+<h2 id="reglas">5. Generalicemos la regla de cálculo</h2>
+<p>Conservemos el punto (3, 4, 12) y cambiemos qué aporta cada coordenada. Para p ≥ 1 y finito, la distancia al origen es</p>
+<p class="formula">dₚ = (|x₁|ᵖ + … + |xₙ|ᵖ)<sup>1/p</sup></p>
+<p>Elige una regla para verla en la figura giratoria. En cada caso, la superficie reúne los puntos que están a la misma distancia del origen.</p>
+<div class="rules">
+<button data-rule="1">Manhattan · p = 1<br>3 + 4 + 12 = 19</button>
+<button data-rule="2">Euclídea · p = 2<br>√(9 + 16 + 144) = 13</button>
+<button data-rule="3">Cúbica · p = 3<br>∛(27 + 64 + 1728) ≈ 12,207</button>
+<button data-rule="max">Máximo · p → ∞<br>máx(3, 4, 12) = 12</button>
+</div>
+</article><section id="prueba" tabindex="-1" aria-label="Distancia al origen">
 <div class="row"><button data-point="3 4">2D</button><button data-point="3 4 12">3D</button><button data-point="3 4 12 84">4D</button>
 <select aria-label="Regla de distancia" id="rule"><option value="2">Euclídea · p = 2</option><option value="1">Manhattan · p = 1</option><option value="3">Cúbica · p = 3</option><option value="max">Máximo · p = ∞</option></select></div>
 <label for="coords">Coordenadas del punto</label>
@@ -55,14 +105,12 @@ input{width:100%}small{opacity:.82}
 <div id="math"></div>
 <output for="coords rule" id="distance" aria-live="polite"></output>
 </div></section>
-<h2>¿Qué necesitamos recordar en cada paso?</h2>
-<p>En 2D, los cuadrados de 3 y 4 ocupan dos tramos de 9 y 16. La marca final es 25. Su raíz cuadrada nos da la distancia al origen, 5.</p>
-<p>Al añadir 12, la marca avanza de 25 a 169 y la distancia pasa de 5 a 13. Con una cuarta coordenada, 84, llegamos a 7225 y la distancia es 85.</p>
-<p>Imagina que, al llegar a 169, borras todas las marcas anteriores. Para dar el siguiente paso basta con sumar 84² a 169. Puedes repetir esa regla tantas veces como quieras y extraer la raíz cuadrada al final.</p>
-<p><strong>Lo que se mantiene acotado es el número de valores que necesitas recordar.</strong> Para calcular la distancia basta con conservar un total y leer la siguiente coordenada. El total puede crecer y requerir más cifras.</p>
-<details><summary>¿Qué cambia al elegir otra regla?</summary>
-<p>Con Manhattan sumamos las magnitudes de las coordenadas. Con p = 3 sumamos sus cubos en valor absoluto y extraemos la raíz cúbica. Con la norma del máximo conservamos solo la mayor magnitud.</p></details>
-<p>Si solo conservas la última marca, ¿podrías reconstruir las coordenadas originales?</p>
+<h2 id="conclusiones">Conclusiones · Principio de representación lineal</h2>
+<p><strong>La dimensión del problema y la de su representación pueden ser distintas.</strong> Para calcular estas distancias basta con una recta y una regla que indica cómo actualizar la marca al leer cada coordenada.</p>
+<p>Con las tres primeras reglas guardamos una suma parcial. Con la del máximo guardamos la mayor magnitud encontrada. En ambos casos se mantiene acotado el número de valores que necesitamos recordar, aunque el total pueda requerir más cifras.</p>
+<p>El camino inverso plantea otra dificultad. Los puntos (3, 4), (−3, 4) y (0, 5) dejan la misma marca euclídea, 25 antes de extraer la raíz. A partir de esa marca sabemos la distancia, pero no cuál era el punto.</p>
+<p><strong>¿Existe algún cálculo matemático que, conservando sus reglas esenciales, sea imposible representar mediante una recta de datos, marcas y operaciones?</strong></p>
+<p>La pregunta queda abierta. En el siguiente experimento veremos qué ocurre cuando intentamos reconstruir una marca intermedia conociendo solo los extremos.</p>
 <h2 id="luz">¿En qué instante llegó la luz al espejo?</h2>
 <p>Imagina un pulso que sale de A, se refleja en B y vuelve a A. El reloj de A marca 0 al salir y 2 microsegundos al volver. ¿Dónde pondrías la marca de B?</p>
 <section aria-label="Sincronización de relojes">
@@ -168,6 +216,10 @@ function draw(){
  id('distance').textContent='Distancia al origen · '+(p===1?'':(p===2?'√':'∛')+fmt(total)+(Number.isInteger(root)?' = ':' ≈ '))+fmt(root);
 }
 buttons.forEach(b=>b.onclick=()=>{field.value=b.dataset.point;draw()});
+document.querySelectorAll('button[data-rule]').forEach(b=>b.onclick=()=>{
+ field.value='3 4 12';rule.value=b.dataset.rule;draw();
+ id('prueba').focus({preventScroll:true});id('prueba').scrollIntoView();
+});
 field.oninput=rule.onchange=draw;draw();
 })();
 </script><script defer src="../lib/navigation.js?v=recta2"></script></body></html>
