@@ -7,14 +7,14 @@ J. E. Bresenham (1965). [Fuente](https://doi.org/10.1147/SJ.41.0025). Consulta: 
 
 - Relación: fundamento
 - Ámbito: lib/bresenham.js; players/
-- Nota: Rasterización; no ley de propagación.
+- Nota: Fundamentos de la rasterización y la representación discreta de trayectorias.
 
 ## BIB-002 — Equilibrium Points in N-Person Games
 J. F. Nash (1950). [Fuente](https://doi.org/10.1073/pnas.36.1.48). Consulta: 2026-12-15.
 
 - Relación: fundamento
 - Ámbito: lib/nash.js; players/
-- Nota: Equilibrio estratégico; no estabilidad orbital.
+- Nota: Fundamentos del equilibrio estratégico entre múltiples actores.
 
 ## BIB-003 — Bresenham's algorithm
 NIST. [Fuente](https://xlinux.nist.gov/dads/HTML/bresenham.html). Consulta: 2026-12-15.
@@ -84,7 +84,7 @@ Nicholas J. Higham (2020). [Fuente](https://nhigham.com/2020/03/25/what-is-backw
 
 - Relación: consulta metodológica
 - Ámbito: euclid/; lib/inverse-geometry.js
-- Nota: Análisis del error hacia atrás; la demo no implementa un análisis general.
+- Nota: Fundamentos del análisis del error hacia atrás, como herramienta para estudiar la precisión numérica.
 
 ## BIB-013 — Geometry of geodesics, §5.4 Spaces of constant curvature
 Notas docentes alojadas en University of Jyväskylä. [Fuente](https://users.jyu.fi/~jojapeil/opetus/mats4120k20/MATS4120-v5.pdf). Consulta: 2026-12-21.
@@ -137,7 +137,7 @@ Tamara M. Davis y Morag I. Scrimgeour (2014). [Fuente](https://doi.org/10.1093/m
 
 - Relación: fundamento
 - Ámbito: pi/vector-trace.html; lib/vector-error.js
-- Nota: Ejemplo astronómico real de sesgo por aproximación de los cálculos de velocidad peculiar; no implica una refutación cosmológica.
+- Nota: Estudio astronómico del sesgo introducido por las aproximaciones en los cálculos de velocidades peculiares.
 
 ### BIB-020 — The Dark Energy Survey Supernova Program: Slow supernovae show cosmological time dilation out to z ≈ 1
 Dark Energy Survey (2024). [Fuente](https://arxiv.org/abs/2406.05050). Consulta: 2026-12-21.
@@ -197,7 +197,7 @@ Planck Collaboration (2013). [Fuente](https://arxiv.org/abs/1303.5074). Consulta
 
 - Relación: contraste observacional
 - Ámbito: research/solar-outward.html; lib/solar-audit.js
-- Nota: Dependencia de la emisión de polvo interplanetario con la posición de observación; no origen local del CMB.
+- Nota: Estudio de la dependencia de la emisión de polvo interplanetario con la posición de observación y su tratamiento en los datos del CMB.
 
 ### BIB-028 — Planck 2018 results. I. Overview and the cosmological legacy of Planck
 Planck Collaboration (resultados de 2018). [Fuente](https://doi.org/10.1051/0004-6361/201833880). Consulta: 2026-12-22.
@@ -211,7 +211,7 @@ Lorenzo Iorio (2005, revisión posterior). [Fuente](https://arxiv.org/abs/gr-qc/
 
 - Relación: contraste metodológico
 - Ámbito: research/solar-outward.html; lib/solar-audit.js
-- Nota: Límites locales amplios; no detección ni refutación de Λ.
+- Nota: Estimación de los límites observacionales locales de la constante cosmológica Λ.
 
 ### BIB-030 — Support for the thermal origin of the Pioneer anomaly
 Slava G. Turyshev, Viktor T. Toth y colaboradores (2012). [Fuente](https://doi.org/10.1103/PhysRevLett.108.241101). Consulta: 2026-12-22.
@@ -253,7 +253,7 @@ Moritz Haslbauer, Indranil Banik y Pavel Kroupa (2020). [Fuente](https://arxiv.o
 
 - Relación: hipótesis a contrastar
 - Ámbito: research/solar-outward.html; lib/solar-audit.js
-- Nota: Subdensidad local, flujos peculiares y tensión de Hubble; interpretación discutida, no confirmación de las hipótesis del laboratorio.
+- Nota: Investigación sobre la posible influencia de la subdensidad local y los flujos peculiares en la tensión de Hubble.
 
 ### BIB-036 — The Local Perspective on the Hubble Tension: Local Structure Does Not Impact Measurement of the Hubble Constant
 D’Arcy Kenworthy, Dan Scolnic y Adam Riess (2019). [Fuente](https://doi.org/10.3847/1538-4357/ab0ebf). Consulta: 2026-12-22.
@@ -288,7 +288,7 @@ Jarek Duda (2025). [Fuente](https://arxiv.org/abs/2512.20692). Consulta: 2026-12
 
 - Relación: hipótesis a contrastar
 - Ámbito: research/solar-outward.html; lib/solar-audit.js
-- Nota: Preprint exploratorio: estimación propuesta de asimetría emisor–receptor para ondas gravitacionales. No prueba ondas avanzadas ni avala el laboratorio.
+- Nota: Preprint exploratorio sobre la estimación de asimetrías entre emisión y recepción de ondas gravitacionales.
 
 ## Propagación y representación
 
