@@ -14,7 +14,8 @@ h2{font-size:clamp(1.45rem,4vw,2rem);margin:1.15em 0 .45em}
 header{text-align:center;margin:32px 0 20px}header small{color:var(--accent);letter-spacing:.13em;font-weight:650}
 p{margin:.65em 0}article{font-size:1.06rem}
 figure{margin:0;border-radius:20px;overflow:hidden;background:var(--panel)}
-figure svg{width:100%;display:block}
+.scene{position:relative}.scene img{display:block;width:100%;height:auto}.scene span{position:absolute;font:bold italic clamp(15px,3vw,24px) Georgia,serif;color:#fff4c9;text-shadow:0 1px 5px #140b00,1px 1px 3px #140b00;opacity:0}
+#little{left:10%;top:39%}#big{left:32%;top:7%}#pastor{left:55%;top:13%}#fence{left:33%;top:66%}
 figcaption{display:flex;gap:16px;align-items:center;padding:16px}
 button{color:#241736;background:#ffca68;border:0;border-radius:22px;padding:12px 17px;font:650 15px system-ui;cursor:pointer;flex:none}
 button:hover{background:#ffdf91}button:active{transform:translateY(2px)}
@@ -23,43 +24,15 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:18px 0 30px}
 blockquote{font-size:1.34rem;line-height:1.42;margin:10px 0 14px}
 a{color:inherit}footer small{display:block}
 @media(max-width:600px){figcaption{display:block;text-align:center}output{display:block;margin-top:12px}}
-@media(prefers-reduced-motion:no-preference){.bark{animation:bark .4s ease-out 2;transform-box:fill-box;transform-origin:bottom center}@keyframes bark{40%{transform:translateY(-9px) rotate(-5deg)}}}
+@media(prefers-reduced-motion:no-preference){.bark{animation:bark 1.2s ease-out;transform-box:fill-box;transform-origin:bottom center}@keyframes bark{15%,75%{opacity:1}40%{transform:translateY(-9px) rotate(-5deg)}}}
 </style></head>
 <body><main>
 <header><small>ACTA DE LA JUNTA DE VECINOS · 03:17</small>
 <h1>Los ladridos del universo</h1>
 <p>Buscábamos los ladrillos del universo. Alguien tocó el timbre.</p></header>
 <figure>
-<svg viewBox="0 0 750 296" role="img" aria-label="Bajo las estrellas, Rufo y Oker ladran a ambos lados de una valla. Astor, el pastor alemán, asoma por la ventana. Zor duerme.">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#151a42"/><stop offset="1" stop-color="#655983"/></linearGradient>
-<pattern id="stars" width="147" height="93" patternUnits="userSpaceOnUse"><path fill="#fff3cd" d="M37 18l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM9 65h2v2H9zm77-49h2v2h-2zm21 26h3v3h-3zm17 39h2v2h-2zM60 54h2v2h-2z"/></pattern>
-<pattern id="wood" width="24" height="120" patternUnits="userSpaceOnUse"><path fill="#d79976" stroke="#382a42" stroke-width="2" d="M1 120V14L12 3l11 11v106"/></pattern>
-<g id="dog" stroke="#281e38" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path fill="none" stroke="currentColor" stroke-width="11" d="M-31-31Q-64-30-57-57"/>
-<path fill="currentColor" d="M-36 0Q-48-54-7-49L16-63 25-2H8L4-20-18-17-20 0Z"/>
-<path fill="#fff1d3" stroke="none" d="M11-44Q-5-22 9-5L18-6 19-43"/>
-<path fill="currentColor" d="M0-51Q-9-85 28-83L42-69 65-77Q77-59 50-52L55-43Q22-26 0-51Z"/>
-<path fill="#4a3041" d="M12-80Q-17-99-21-60Q-6-40 12-80Z"/>
-<circle cx="30" cy="-72" r="7" fill="white"/><circle cx="33" cy="-74" r="3" fill="#251e37"/>
-<ellipse cx="64" cy="-75" rx="7" ry="5" fill="#251e37"/>
-<path stroke="#e75351" stroke-width="6" d="M-2-45l25 9"/>
-</g></defs>
-<path fill="url(#sky)" d="M0 0h750v296H0z"/><path fill="url(#stars)" d="M0 0h750v220H0z"/>
-<path d="M89 23a31 31 0 1 0 26 45A33 33 0 0 1 89 23" fill="#ffe5a0"/>
-<path fill="#a6646b" d="M485 232V76l130-65 135 65v156Z"/>
-<path stroke="#45273f" stroke-width="17" d="M462 85L615 8l151 78" fill="none"/>
-<path fill="#ffce80" stroke="#f5cbba" stroke-width="9" d="M561 64h113v95H561z"/>
-<g id="pastor"><g transform="translate(627 178) scale(-1.06 1.06)" color="#c48541"><path d="M-4-78l19-38 9 36 13-27 3 44" fill="#573442"/><use href="#dog"/></g></g>
-<path fill="#a6646b" d="M531 157h160v40H531z"/><path stroke="#ffe2c4" stroke-width="10" d="M541 158h151"/>
-<path fill="#255363" d="M0 214Q34 138 88 196Q120 129 168 188Q220 136 302 197Q349 136 417 202Q478 137 525 207Q582 162 621 201Q685 148 750 182V296H0Z"/>
-<path fill="#193949" d="M0 237Q280 196 750 232V296H0Z"/>
-<g id="fence"><path stroke="#a56c56" stroke-width="13" d="M137 176h148m-148 45h148"/><path fill="url(#wood)" d="M144 120h132v120H144z"/></g>
-<g id="little"><use href="#dog" transform="translate(94 260) scale(.71)" color="#f4d8ac"/></g>
-<g id="big"><use href="#dog" transform="translate(387 251) scale(-1.54 1.54)" color="#cf8243"/></g>
-<g stroke="#281e38" stroke-width="3" fill="#aeb4bd"><ellipse cx="619" cy="254" rx="96" ry="18" fill="#ba6255"/><path d="M553 250Q590 215 602 229C650 164 720 253 672 253Z"/><ellipse cx="578" cy="237" rx="36" ry="21"/><path d="M600 220q36 1 8 33-11-6-8-33" fill="#565677"/><path fill="none" d="M559 233q7 8 14 0"/><ellipse cx="544" cy="239" rx="6" ry="4" fill="#281e38"/></g>
-<g fill="#fff0ca" font-family="system-ui" font-weight="800"><text x="34" y="188" font-size="21" transform="rotate(-10 34 188)">¡Guau!</text><text x="247" y="78" font-size="44" transform="rotate(6 247 78)">¡GUAU!</text><text x="479" y="133" font-size="20">¡Voy!</text><text x="554" y="209" font-size="19">z</text><text x="530" y="195" font-size="24">Z</text><text x="493" y="182" font-size="30">Z</text></g>
-</svg>
+<div class="scene"><img src="vecinos.jpg" width="1774" height="887" alt="Bajo la luna, Rufo y Oker se saludan a través de la valla. Astor salta por la ventana mientras Zor duerme sobre un cojín de brocado.">
+<span id="little">¡Guau!</span><span id="big">¡GUAU!</span><span id="pastor">¡Voy!</span><span id="fence">¡Ñic!</span></div>
 <figcaption><button id="bell" type="button">Tocar el timbre</button><output id="report" aria-live="polite">Aún no has tocado el timbre y ya están ladrando. Vamos bien.</output></figcaption>
 </figure>
 <article>
