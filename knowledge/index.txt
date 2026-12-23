@@ -107,9 +107,9 @@ Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/pi/vector-trace.html
 Cita: Iriarte Madurga, J. L. (s. f.). Un objeto, tres posiciones. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/vector-trace.html
 
 ### Bibliografía científica y técnica (Referencias)
-Registro de fundamentos, consultas y contrastes pendientes. Las referencias no implican respaldo a las hipótesis del laboratorio.
-Fuente: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
-Cita: Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
+Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
+Cita: Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
 
 ## Modelos
 ### M001 — Esfera móvil · 0.2.0
@@ -241,7 +241,8 @@ Simulador/catálogo: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/
 Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/observer-halo.js
 
 ## Referencias originales
-- bibliography: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
+- bibliography: https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
+- bibliography_markdown: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md
 - bibliography_json: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/bibliography.json
 - observational_data_provenance: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md
 - model_catalog: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json
