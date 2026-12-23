@@ -9,15 +9,17 @@
 figure{--blue:#3484df;--orange:#ef7925;--yellow:#f6cb38;--muted:#92979d55;--background:var(--panel);font-variant-numeric:tabular-nums}
 figure svg{width:min(100%,390px);aspect-ratio:1}
 .parts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px}
+#blueSide{accent-color:var(--blue)}#side{accent-color:#ce9116}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
 <p>¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
-<label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1">
+<div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
 <svg role="img"></svg>
-<div class="parts"><span>🟦 3 × 3</span><span id="corner200"></span><span id="arms200"></span></div>
-<output for="side" aria-live="polite"></output>
+<div class="parts"><span id="blueCount">🟦 3 × 3</span><span id="corner200"></span><span id="arms200"></span></div>
+<output for="blueSide side" aria-live="polite"></output>
 <figcaption style="text-align:center;margin-top:1em;font-style:italic">El algoritmo que dibuja esto es la solución, pero no necesitas verlo para comprender.</figcaption>
 </figure>
 <p><strong>Conservar la cantidad de piezas no garantiza conservar la estructura.</strong></p>
@@ -26,26 +28,28 @@ figure svg{width:min(100%,390px);aspect-ratio:1}
 <p>El dibujo explora el caso <i>n</i> = 2.</p></main>
 <script>
 (()=>{
-const root=document.querySelector('main figure'),q=s=>root.querySelector(s),bar=q('#side'),svg=q('svg');
+const root=document.querySelector('main figure'),q=s=>root.querySelector(s),blue=q('#blueSide'),bar=q('#side'),svg=q('svg');
 function draw(){
- const y=+bar.value,n=Math.ceil(Math.sqrt(9+y*y)),k=n-3,r=y*y-k*k;
- const a=Math.ceil(r/2),b=r-a,g=n*n-9-y*y;
+ const x=+blue.value,y=+bar.value,n=Math.ceil(Math.sqrt(x*x+y*y)),k=n-x,r=y*y-k*k;
+ const a=Math.ceil(r/2),b=r-a,g=n*n-x*x-y*y;
 
  svg.setAttribute('viewBox','0 0 '+n+' '+n);
  let html='';
  function block(x,y,w,h,c){if(w&&h)html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="var(--'+c+')"/>'}
- block(0,0,n,n,'muted');block(0,0,3,3,'blue');block(3,3,k,k,'orange');
- block(3,0,k,Math.floor(a/k),'yellow');block(3,Math.floor(a/k),a%k,1,'yellow');
- block(0,3,Math.floor(b/k),k,'yellow');block(Math.floor(b/k),3,1,b%k,'yellow');
+ block(0,0,n,n,'muted');block(0,0,x,x,'blue');block(x,x,k,k,'orange');
+ block(x,0,k,Math.floor(a/k),'yellow');block(x,Math.floor(a/k),a%k,1,'yellow');
+ block(0,x,Math.floor(b/k),k,'yellow');block(Math.floor(b/k),x,1,b%k,'yellow');
  let lines='';
  for(let i=0;i<=n;i++)lines+='M'+i+' 0V'+n+'M0 '+i+'H'+n;
  svg.innerHTML=html+'<path d="'+lines+'" stroke="var(--background)" stroke-width="'+Math.min(.055,n/650)+'" opacity="'+(n>75?.3:.9)+'"/>';
+ q('#blueCount').textContent='🟦 '+x+' × '+x;
  q('#corner200').textContent='🟧 '+k+' × '+k;
  q('#arms200').textContent='🟨 Laterales · '+a+' + '+b;
- const msg=n+' × '+n+' · '+(9+y*y)+' piezas · '+(g?g+' huecos':'Encaje exacto');
+ const msg=n+' × '+n+' · '+(x*x+y*y)+' piezas · '+(g?g+' huecos':'Encaje exacto');
  q('output').textContent=msg;svg.setAttribute('aria-label',msg);
 }
 
+blue.addEventListener('input',draw);
 bar.addEventListener('input',draw);
 draw();
 })();
