@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cálculo adimensional · Galaxiaplanismo Lab</title>
+<title>Más dimensiones, una sola recta · Galaxiaplanismo Lab</title>
 <meta name="description" content="Calcula distancias en dos, tres o más dimensiones colocando las aportaciones de cada coordenada sobre una recta.">
 <link rel="stylesheet" href="../style/navigation.css?v=recta1">
 <style>
@@ -25,8 +25,8 @@ input{width:100%}small{opacity:.82}
 @media(max-width:540px){select{width:100%}}
 </style></head>
 <body><main>
-<h1>Cálculo adimensional</h1>
-<p>¿Cuántas dimensiones necesitas dibujar para calcular una distancia? Probemos con una sola recta.</p>
+<h1>Más dimensiones, una sola recta</h1>
+<p>¿Cómo añadir una dimensión sin tener que empezar de nuevo? Elige una regla para llevar la cuenta con una marca en la recta y actualizarla con cada coordenada.</p>
 <section aria-label="Distancia al origen">
 <div class="row"><button data-point="3 4">2D</button><button data-point="3 4 12">3D</button><button data-point="3 4 12 84">4D</button>
 <select aria-label="Regla de distancia" id="rule"><option value="2">Euclídea · p = 2</option><option value="1">Manhattan · p = 1</option><option value="3">Cúbica · p = 3</option><option value="max">Máximo · p = ∞</option></select></div>
@@ -41,13 +41,14 @@ input{width:100%}small{opacity:.82}
 <div id="math"></div>
 <output for="coords rule" id="distance" aria-live="polite"></output>
 </div></section>
-<h2>De la recta a cualquier dimensión</h2>
+<h2>¿Qué necesitamos recordar en cada paso?</h2>
 <p>En 2D, los cuadrados de 3 y 4 ocupan dos tramos de 9 y 16. La marca final es 25. Su raíz cuadrada nos da la distancia al origen, 5.</p>
 <p>Al añadir 12, la marca avanza de 25 a 169 y la distancia pasa de 5 a 13. Con una cuarta coordenada, 84, llegamos a 7225 y la distancia es 85.</p>
-<p>En cualquier número finito de dimensiones podemos repetir la misma operación. Para la distancia euclídea, cada coordenada aporta su cuadrado y al final extraemos la raíz cuadrada de la suma.</p>
+<p>Imagina que, al llegar a 169, borras todas las marcas anteriores. Para dar el siguiente paso basta con sumar 84² a 169. Puedes repetir esa regla tantas veces como quieras y extraer la raíz cuadrada al final.</p>
+<p><strong>Lo que se mantiene acotado es el número de valores que necesitas recordar.</strong> Para calcular la distancia basta con conservar un total y leer la siguiente coordenada. El total puede crecer y requerir más cifras.</p>
 <details><summary>¿Qué cambia al elegir otra regla?</summary>
 <p>Con Manhattan sumamos las magnitudes de las coordenadas. Con p = 3 sumamos sus cubos en valor absoluto y extraemos la raíz cúbica. Con la norma del máximo conservamos solo la mayor magnitud.</p></details>
-<p>Aquí «adimensional» alude a usar una sola recta para el cálculo. La distancia conserva las unidades de las coordenadas. ¿Podrías recuperar los signos originales a partir de las marcas?</p>
+<p>Si solo conservas la última marca, ¿podrías reconstruir las coordenadas originales?</p>
 <a href="../fermat/">Volver a la recta de Fermat →</a>
 </main><script>
 (()=>{
@@ -75,4 +76,4 @@ function draw(){
 buttons.forEach(b=>b.onclick=()=>{field.value=b.dataset.point;draw()});
 field.oninput=rule.onchange=draw;draw();
 })();
-</script><script defer src="../lib/navigation.js?v=recta1"></script></body></html>
+</script><script defer src="../lib/navigation.js?v=recta2"></script></body></html>
