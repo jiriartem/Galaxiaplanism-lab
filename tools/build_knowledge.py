@@ -4,6 +4,7 @@ Run python tools/build_knowledge.py after changes to public content or models.
 Do not enumerate files: unpublished drafts and restricted materials are excluded.
 """
 import argparse
+from build_bibliography import render as render_bibliography
 import html
 import json
 from pathlib import Path
@@ -15,9 +16,7 @@ REPO = "https://github.com/jiriartem/Galaxiaplanism-lab"
 AUTHOR = "José Luis Iriarte Madurga"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 TITLE = "Galaxiaplanismo Lab"
-SCOPE = ("Laboratorio de exploración conceptual: distingue conocimiento contrastado, "
-         "demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. "
-         "Una simulación no demuestra por sí sola una explicación física.")
+SCOPE = "Laboratorio de exploración conceptual: lanza ideas y preguntas, busca sesgos y distingue conocimiento contrastado, demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. Una simulación no demuestra por sí sola una explicación física."
 RIGHTS = ("Los textos e ilustraciones originales de José Luis Iriarte Madurga se ofrecen "
           "bajo CC BY 4.0. Conserva la atribución, el enlace a la licencia y una indicación "
           "de las modificaciones. La licencia no se extiende al código ni a fotografías, "
@@ -31,13 +30,13 @@ SECTIONS = [
  ("guia", "demo/", "Demostración guiada", "Observación", "Demostración conceptual",
   "Recorrido interactivo por mecanismos de formación de imágenes. Permite experimentar con parámetros; no es una validación astronómica."),
  ("pi", "pi/", "De la derivada a la deriva", "Fundamentos", "Demostración numérica e hipótesis",
-  "Explora discretización, aproximaciones de π, rasterización de Bresenham y sensibilidad del recorrido a errores angulares y de propagación. π no cambia de valor; los errores ilustrativos no son medidas cosmológicas."),
+  "Explora la función de aproximación de π, la discretización, la rasterización de Bresenham y la sensibilidad del recorrido a errores angulares y de propagación. π no cambia de valor; los errores ilustrativos no son medidas cosmológicas."),
  ("sombra", "experiments/shadow.html", "Sombra que tanto me asombra", "Fundamentos", "Demostración e hipótesis abierta",
-  "Compara dispersión óptica y lente gravitacional idealizada. La transformación de franjas en anillos es una hipótesis geométrica; no demuestra eclipses gravitacionales ni estabilidad orbital."),
+  "Explora dispersión óptica, lente gravitacional idealizada y la hipótesis del eclipse gravitacional, con flujos de ondas y franjas orbitales. La transformación de franjas en anillos es una hipótesis geométrica; no demuestra eclipses gravitacionales ni estabilidad orbital."),
  ("dimensiones", "dimensions/", "Más allá del espacio-tiempo", "Fundamentos", "Demostración matemática",
-  "Series de Fourier, representación de magnitudes, coordenadas y espacio-tiempo. Distingue la representación matemática del mecanismo físico."),
+  "Series de Fourier, frecuencias, representación y conversión de magnitudes, coordenadas y espacio-tiempo. Distingue la representación matemática del mecanismo físico."),
  ("euclides", "euclid/", "De Euclides al espacio matemático", "Fundamentos", "Demostración matemática",
-  "Geometrías euclídeas y no euclídeas, discretización e ingeniería inversa. La geometría ideal, el cálculo y la visualización no son idénticos."),
+  "Geometrías esférica, euclídea e hiperbólica: compara el coeficiente π efectivo C/(2r), la curvatura, la discretización y la ingeniería inversa. La geometría ideal, el cálculo y la visualización no son idénticos."),
  ("tiempo", "time/", "Del cielo al reloj atómico", "Fundamentos", "Divulgación y sensibilidades",
   "Historia de medición del tiempo, ciclos naturales, frecuencias, efecto Doppler y retraso de señales. Distingue precisión instrumental de inferencia del emisor."),
  ("catalogo", "experiments/compare.html#catalogo", "Catálogo de modelos", "Experimentación", "Catálogo experimental",
@@ -45,15 +44,15 @@ SECTIONS = [
  ("comparador", "experiments/compare.html#comparar", "Modelos comparativos", "Experimentación", "Herramienta experimental",
   "Compara dos simulaciones o parámetros de un mismo modelo, conserva la escala y exporta los ensayos."),
  ("interacciones", "players/", "Interacciones interiores y exteriores", "Experimentación", "Juego matemático e hipótesis",
-  "Explora las relaciones interiores y exteriores mediante un juego abstracto y ejemplos coorbitales. Un equilibrio de Nash no demuestra estabilidad orbital."),
+  "Explora las relaciones interiores y exteriores mediante un juego abstracto inspirado en Nash, interacciones múltiples, agrupación como hipótesis de modelado y ejemplos coorbitales. Un equilibrio de Nash no demuestra estabilidad orbital."),
  ("solar", "research/solar-outward.html", "Del sistema solar hacia fuera", "Investigación", "Líneas abiertas",
-  "Propone calibrar con observaciones cercanas antes de extrapolar. Separa observación, reducción, interpretación, predicción, incertidumbre y residuos."),
+  "Propone calibrar con observaciones cercanas antes de extrapolar y explorar hipótesis sobre gravedad, ondas, energía oscura y propagación. Separa observación, reducción, interpretación, predicción, incertidumbre y residuos."),
  ("laniakea", "laniakea/", "Galaxias y Laniakea", "Investigación", "Animación conceptual",
   "Viaje visual por una estructura ramificada y cambios de perspectiva. Es una representación conceptual, no una reconstrucción observacional de Laniakea."),
  ("atlas", "cases/", "3I/ATLAS: ¿cola, rastro o apariencia óptica?", "Investigación", "Caso de estudio abierto",
-  "Distingue trayectoria, polvo, gas ionizado, iluminación y perspectiva; confronta explicaciones con observaciones y referencias, sin afirmar una explicación alternativa demostrada."),
+  "Distingue trayectoria, polvo, gas ionizado, iluminación y perspectiva; explora cómo se infiere la distribución de materia a partir de observaciones y referencias, sin afirmar una explicación alternativa demostrada."),
  ("mirada", "bias/", "Depurar la mirada", "Documentación", "Metodología y autocrítica",
-  "Revisa sesgos de selección, autoridad, género, cultura y especie y la procedencia del dato. Aplica la misma exigencia a las ideas propias y a modelos establecidos."),
+  "Explora múltiples lenguajes para describir fenómenos y revisa sesgos de selección, autoridad, género, cultura y especie, y la procedencia del dato. Aplica la misma exigencia a las ideas propias y a modelos establecidos."),
  ("autocritica", "bias/hossenfelderometro.html", "Sabine Hossenfelderómetro", "Documentación", "Autoevaluación editorial",
   "Boletín de evidencias, objeciones y pruebas pendientes. No representa opiniones ni aprobación científica de Sabine Hossenfelder."),
  ("datos", "research/observed-data.html", "Datos observacionales", "Investigación", "Reproducción y sensibilidades",
@@ -62,8 +61,8 @@ SECTIONS = [
   "Compara costes y exactitud de representaciones racionales, enteras y binarias en cálculos definidos. Los tiempos dependen del equipo y no miden exactitud física."),
  ("vectores", "pi/vector-trace.html", "Un objeto, tres posiciones", "Fundamentos", "Auditoría numérica",
   "Compara interpretación cosmológica y cálculo aproximado con una señal sintética fija; los residuos son diferencias de coordenadas, no curvaturas físicas."),
- ("bibliografia", REPO + "/blob/main/research/BIBLIOGRAPHY.md", "Bibliografía científica y técnica", "Documentación", "Referencias",
-  "Registro de fundamentos, consultas y contrastes pendientes. Las referencias no implican respaldo a las hipótesis del laboratorio."),
+ ("bibliografia", "research/bibliography.html", "Bibliografía científica y técnica", "Documentación", "Referencias",
+  "Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
         "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html"}
@@ -97,7 +96,8 @@ def main():
                     reference_text=citation(f'{mid}: {model["name"]}',target,model["version"]))
         entries.append(item)
     references = {
-        "bibliography": REPO + "/blob/main/research/BIBLIOGRAPHY.md",
+        "bibliography": BASE + "research/bibliography.html",
+        "bibliography_markdown": REPO + "/blob/main/research/BIBLIOGRAPHY.md",
         "bibliography_json": BASE + "catalog/bibliography.json",
         "observational_data_provenance": REPO + "/blob/main/research/data/README.md",
         "model_catalog": BASE + "catalog/models.json",
@@ -107,7 +107,7 @@ def main():
                 scope=SCOPE, content_license=LICENSE, license_scope=RIGHTS,
                 repository=REPO, citation=citation(TITLE,BASE), references=references,
                 sections=sections, models=entries)
-    outputs = {}
+    outputs = {"research/bibliography.html": render_bibliography()}
     outputs["knowledge/index.json"] = json.dumps(data,ensure_ascii=False,indent=2) + "\n"
     txt = [f"# {TITLE} — conocimiento abierto", "", SCOPE, "", f"Autor: {AUTHOR}", RIGHTS,
            f"Licencia: {LICENSE}", f"Cita: {data['citation']}", "",
@@ -130,6 +130,7 @@ def main():
             f"- [Texto completo del índice]({BASE}knowledge/index.txt): Resúmenes y referencias legibles sin JavaScript.",
             f"- [Índice JSON]({BASE}knowledge/index.json): Metadatos de secciones y modelos.",
             f"- [Catálogo de modelos]({references['model_catalog']}): Versiones y validación.",
+            f"- [Bibliografía por temas]({references['bibliography']}): Fuentes originales y notas.",
             f"- [Bibliografía JSON]({references['bibliography_json']}): Referencias originales.",
             f"- [CITATION.cff]({references['citation_file']}): Cita del proyecto.", "", "## Secciones públicas"]
     llms.extend(f"- [{s['title']}]({s['url']}): {s['summary']}" for s in sections)
