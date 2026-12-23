@@ -43,7 +43,7 @@
 </section>
 <div class="actions"><button type="button" id="reset">Repetir ejemplo inicial</button><a href="#audit">Ver trazabilidad y bibliografía ↓</a></div>
 <details id="audit"><summary>Ingeniería inversa · contribución firmada por etapa</summary>
-<p>Los residuos son diferencias de coordenadas, no vectores físicos de curvatura. La suma por etapas reconstruye el residuo total. El orden de rotaciones está fijado X → Y → Z; cambiarlo puede cambiar las contribuciones. Una vuelta exacta (cuatro giros de 90°) debe recuperar el vector original. El recuento de operaciones, por sí solo, no mide su error.</p>
+<p>Los residuos cuantifican las diferencias de coordenadas. La suma por etapas permite reconstruir el residuo total y estudiar sus posibles orígenes. El orden de rotaciones está fijado X → Y → Z; cambiarlo puede cambiar las contribuciones. Una vuelta exacta (cuatro giros de 90°) debe recuperar el vector original. El recuento de operaciones, por sí solo, no mide su error.</p>
 <table><thead><tr><th>Etapa</th><th>ΔX</th><th>ΔY</th><th>ΔZ</th><th>Δt</th></tr></thead><tbody id="steps"></tbody></table>
 <p>Primero se corrige B → C manteniendo el modelo. Si aún queda A → B, se estudian los supuestos físicos y el marco de referencia con observaciones adicionales. No se presupone que A sea la verdad ni que toda desviación sea un fallo: no es posible identificar su causa única usando solo un redshift y una dirección.</p>
 </details>
@@ -51,9 +51,9 @@
 <p>En A usamos una ΛCDM plana de referencia: H₀ = 70 km/s/Mpc, Ωₘ = 0,3, ΩΛ = 0,7; omitimos radiación en este rango. Con E(z) = H(z)/H₀:</p>
 <p class="formula">D = (c/H₀) ∫₀ᶻ du/E(u)<br>t = −(1/H₀) ∫₀ᶻ du/[(1+u)E(u)]<br>(X, Y, Z) = D (cos δ cos α, cos δ sin α, sin δ)</p>
 <p>En ΛCDM, E(u) = √[0,3(1+u)³ + 0,7]. En la expansión lineal ilustrativa E(u) = 1+u. No se está modificando la constante matemática π ni la velocidad de la luz local. En A y B las integrales se aproximan con 4096 intervalos de punto medio, no son valores exactos. En C se reduce esa resolución deliberadamente y se redondea π para probar el algoritmo; se usan las funciones trigonométricas del lenguaje.</p>
-<p>Se descompone el redshift observado en factores: (1+z<sub>obs</sub>) = (1+z<sub>modelo</sub>)(1+z<sub>extra</sub>). El porcentaje de la barra se refiere al logaritmo del factor observado, no al porcentaje de distancia. La contribución adicional es un parámetro de sensibilidad, no un mecanismo identificado.</p>
-<p>El juguete estático usa D = (c/H₀) ln(1+z<sub>modelo</sub>), t = −D/c. No ofrece mecanismo para el redshift, ni una teoría cosmológica alternativa validada. En particular no demuestra que el Big Bang sea erróneo. La coordenada radial comóvil de FLRW y la distancia euclídea estática corresponden a convenciones de modelos distintas; restarlas permite comparar mapas inferidos, no definir una separación física invariante entre eventos. Tampoco se suman Gpc y Gyr como si fueran una misma unidad.</p>
-<p>Para revisar la expansión o la historia térmica temprana habría que ajustar datos independientes: distancias de fuentes calibradas, dilatación temporal en supernovas, oscilaciones acústicas bariónicas, radiación cósmica de fondo y abundancias primordiales. Una diferencia de cálculo no invalida por sí sola el modelo del Big Bang caliente.</p>
+<p>Se descompone el redshift observado en factores: (1+z<sub>obs</sub>) = (1+z<sub>modelo</sub>)(1+z<sub>extra</sub>). El porcentaje de la barra se refiere al logaritmo del factor observado, no al porcentaje de distancia. La contribución adicional permite explorar la sensibilidad del resultado ante posibles efectos de propagación.</p>
+<p>El modelo estático utiliza D = (c/H₀) ln(1+z<sub>modelo</sub>), t = −D/c. Utiliza una relación entre distancia y redshift como hipótesis de cálculo para comparar distintas reconstrucciones del universo. Estudiar los mecanismos de propagación y contrastar los resultados con otras observaciones son posibles líneas de investigación. La coordenada radial comóvil de FLRW y la distancia euclídea estática corresponden a convenciones de modelos distintas; restarlas permite comparar mapas inferidos, no definir una separación física invariante entre eventos. Tampoco se suman Gpc y Gyr como si fueran una misma unidad.</p>
+<p>Para revisar la expansión o la historia térmica temprana habría que ajustar datos independientes: distancias de fuentes calibradas, dilatación temporal en supernovas, oscilaciones acústicas bariónicas, radiación cósmica de fondo y abundancias primordiales. Las diferencias de cálculo permiten identificar qué supuestos merecen una revisión y qué observaciones adicionales ayudarían a contrastarlos.</p>
 </details>
 <details><summary>Bibliografía · del error computacional a la astronomía</summary>
 <ul>
@@ -63,11 +63,11 @@
 <li><a href="https://arxiv.org/abs/2304.06441">Garima Singh, Baidyanath Kundu, Harshitha Menon y colaboradores (2023) · CHEF-FP</a> — estimación de errores mediante diferenciación automática.</li>
 <li><a href="https://nhigham.com/2020/03/25/what-is-backward-error/">Nicholas J. Higham · What Is Backward Error?</a> — análisis inverso de perturbaciones en los datos.</li>
 <li><a href="https://arxiv.org/abs/astro-ph/9905116">David W. Hogg · Distance Measures in Cosmology</a> — distancias y tiempos cosmológicos, fórmulas de referencia.</li>
-<li><a href="https://doi.org/10.1093/mnras/stu920">Tamara M. Davis y Morag I. Scrimgeour (2014) · Deriving accurate peculiar velocities (even at high redshift)</a> — caso real de una aproximación que introduce un sesgo sistemático; no es una refutación cosmológica.</li>
+<li><a href="https://doi.org/10.1093/mnras/stu920">Tamara M. Davis y Morag I. Scrimgeour (2014) · Deriving accurate peculiar velocities (even at high redshift)</a> — Caso real de una aproximación que introduce un sesgo sistemático en los cálculos cosmológicos.</li>
 <li><a href="https://arxiv.org/abs/2406.05050">Dark Energy Survey (2024) · Slow supernovae show cosmological time dilation out to z ≈ 1</a> — 1504 supernovas de tipo Ia: contraste observacional que desfavorece los modelos sin dilatación temporal.</li>
 <li><a href="https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/">NASA · Big Bang and the Evolution of the Universe</a> — contexto observacional del modelo.</li>
 </ul>
-<p>Esta propuesta de trazabilidad vectorial es una aplicación didáctica propia del laboratorio, inspirada en esos métodos. No reproduce sus analizadores generales ni pretende atribuirles esta aplicación cosmológica. <a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md">Bibliografía general</a>.</p>
+<p>Esta propuesta de trazabilidad vectorial es una aplicación propia del laboratorio que explora el uso de esos métodos en cálculos cosmológicos. <a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md">Bibliografía general</a>.</p>
 </details>
 </main><script src="../lib/model-loader.js" data-entry="pi/vector-trace.js"></script><script defer src="../lib/navigation.js"></script></body></html>
 
