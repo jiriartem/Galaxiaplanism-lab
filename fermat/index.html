@@ -45,6 +45,10 @@ figure svg.linear{width:100%;aspect-ratio:6}
 #powerKey span,#powerResult{overflow-wrap:anywhere;min-width:0}
 #cubeEquation{font-size:1.35rem}
 #cubeControls{margin-bottom:14px}
+#smash{background:var(--panel);box-shadow:0 2px 0 var(--line)}
+#smash span{display:inline-block;transition:transform .16s ease}
+#smash:hover span{transform:rotate(-12deg) scale(1.13)}
+#smash:active{transform:translateY(2px);box-shadow:none}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
@@ -71,7 +75,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <button type="button" id="linear" aria-pressed="false">n &lt; 2</button>
 <button type="button" id="example60" aria-controls="explain60">36² + 48² = 60²</button>
 </div>
-<div id="squareControls"><div id="sharedSides"><div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
+<div id="squareControls"><div id="sharedSides"><div class="modes"><button type="button" id="smash"><span aria-hidden="true">🎲💥</span> random smash</button></div><div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
 <div id="family">
 <label for="factor345">Proporción 3-4-5 · multiplicador k</label>
 <input id="factor345" type="range" min="1" max="50" value="1" step="1">
@@ -229,6 +233,14 @@ q('#example60').onclick=()=>{
  blue.value='36';
  bar.value='48';
  mode(false);
+ for(const control of [blue,bar])control.dispatchEvent(new Event('input',{bubbles:true}));
+};
+q('#smash').onclick=()=>{
+ if(line)mode(false);
+ const pick=()=>1+Math.floor(Math.random()*200);
+ let x,y;
+ do{x=pick();y=pick()}while(Number.isInteger(Math.sqrt(x*x+y*y))||(x===+blue.value&&y===+bar.value));
+ blue.value=x;bar.value=y;
  for(const control of [blue,bar])control.dispatchEvent(new Event('input',{bubbles:true}));
 };
 function draw(){
