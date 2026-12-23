@@ -313,6 +313,8 @@ Jarek Duda (2025). [Fuente](https://arxiv.org/abs/2512.20692). Consulta: 2026-12
 ## Sesgos, procedencia y naturaleza
 - [Margaret W. Rossiter (1993), The Matthew Matilda Effect in Science](https://doi.org/10.1177/030631293023002004).
 - [MacTutor: Hipatia de Alejandría](https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/).
+- [Henriette Harich-Schwarzbauer, Hypatia (Oxford Classical Dictionary, actualizado 2022)](https://doi.org/10.1093/acrefore/9780199381135.013.3196). Síntesis historiográfica de su actividad matemática, astronómica y filosófica y de los testimonios conservados.
+- [Sócrates Escolástico, Historia eclesiástica, libro VII, capítulo 15](https://www.newadvent.org/fathers/26017.htm). Testimonio de la Antigüedad tardía sobre su magisterio y reconocimiento intelectual.
 - [MacTutor: Madhava y la escuela de Kerala](https://mathshistory.st-andrews.ac.uk/Projects/Pearce/chapter-18/).
 - [Harvard–Smithsonian: cuadernos de Henrietta Swan Leavitt](https://transcription.si.edu/projects/cfa/9691).
 - [Marie Dacke, Emily Baird et al. (2013), Dung beetles use the Milky Way for orientation](https://pubmed.ncbi.nlm.nih.gov/23352694/).
