@@ -6,12 +6,8 @@ from urllib.parse import unquote, urlsplit
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-# Preserve the author's explicit decision: this draft is not part of Pages.
-DRAFT = 'research/directional-balance.html'
-DRAFT_ASSETS = {
-    DRAFT, 'research/directional-balance.js', 'research/directional-balance.css',
-    'research/_drafts'
-}
+DRAFT = 'research/_drafts'
+DRAFT_ASSETS = {DRAFT}
 
 
 class Document(HTMLParser):
@@ -40,13 +36,13 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_public_page_ids_unique(self):
         for path, doc in self.docs.items():
-            if path.relative_to(ROOT).as_posix() != DRAFT:
+            if not path.relative_to(ROOT).as_posix().startswith(DRAFT + '/'):
                 with self.subTest(page=path.relative_to(ROOT)):
                     self.assertFalse([key for key, n in doc.ids.items() if n > 1])
 
     def test_public_local_links_and_assets(self):
         for path, doc in self.docs.items():
-            if path.relative_to(ROOT).as_posix() == DRAFT:
+            if path.relative_to(ROOT).as_posix().startswith(DRAFT + '/'):
                 continue
             for link in doc.links:
                 url = urlsplit(link)
@@ -71,12 +67,13 @@ class SiteIntegrityTests(unittest.TestCase):
         for path in DRAFT_ASSETS:
             self.assertIn('  - ' + path + '\n', config + '\n')
         for path, doc in self.docs.items():
-            if path.relative_to(ROOT).as_posix() == DRAFT:
+            if path.relative_to(ROOT).as_posix().startswith(DRAFT + '/'):
                 continue
             for link in doc.links:
-                self.assertNotIn('directional-balance', link)
-        self.assertNotIn('directional-balance.html',
+                self.assertNotIn('_drafts', link)
+        self.assertNotIn('_drafts/',
                          (ROOT / 'lib/navigation.js').read_text(encoding='utf-8'))
+        self.assertIn('directional-balance.html', (ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

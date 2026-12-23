@@ -16,7 +16,7 @@ REPO = "https://github.com/jiriartem/Galaxiaplanism-lab"
 AUTHOR = "José Luis Iriarte Madurga"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 TITLE = "Galaxiaplanismo Lab"
-SCOPE = "Laboratorio de exploración conceptual: lanza ideas y preguntas, busca sesgos y distingue conocimiento contrastado, demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. Una simulación no demuestra por sí sola una explicación física."
+SCOPE = "Un globo sonda de ideas. Espacio de curiosidad y exploración conceptual: modelos computacionales, demostraciones matemáticas, investigación abierta, búsqueda de sesgos y diversidad de lenguajes."
 RIGHTS = ("Los textos e ilustraciones originales de José Luis Iriarte Madurga se ofrecen "
           "bajo CC BY 4.0. Conserva la atribución, el enlace a la licencia y una indicación "
           "de las modificaciones. La licencia no se extiende al código ni a fotografías, "
@@ -26,17 +26,17 @@ RIGHTS = ("Los textos e ilustraciones originales de José Luis Iriarte Madurga s
 SECTIONS = [
  ("inicio", "", "Galaxiaplanismo Lab", "Inicio", "Presentación", SCOPE),
  ("analizador", "analysis/", "Analizador de imágenes", "Observación", "Herramienta experimental",
-  "Compara rasgos de imágenes normalizadas con modelos sintéticos. Una semejanza no identifica un mecanismo físico ni implica igualdad de intensidad absoluta."),
+  "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."),
  ("guia", "demo/", "Demostración guiada", "Observación", "Demostración conceptual",
-  "Recorrido interactivo por mecanismos de formación de imágenes. Permite experimentar con parámetros; no es una validación astronómica."),
+  "Recorrido interactivo por diferentes mecanismos de formación de imágenes. Experimenta con algoritmos, parámetros y representaciones."),
  ("pi", "pi/", "De la derivada a la deriva", "Fundamentos", "Demostración numérica e hipótesis",
-  "Explora la función de aproximación de π, la discretización, la rasterización de Bresenham y la sensibilidad del recorrido a errores angulares y de propagación. π no cambia de valor; los errores ilustrativos no son medidas cosmológicas."),
+  "Explora las aproximaciones de π, la discretización, Bresenham y la acumulación de errores angulares y de propagación en la reconstrucción de trayectorias."),
  ("sombra", "experiments/shadow.html", "Sombra que tanto me asombra", "Fundamentos", "Demostración e hipótesis abierta",
-  "Explora dispersión óptica, lente gravitacional idealizada y la hipótesis del eclipse gravitacional, con flujos de ondas y franjas orbitales. La transformación de franjas en anillos es una hipótesis geométrica; no demuestra eclipses gravitacionales ni estabilidad orbital."),
+  "Explora la propagación y superposición de ondas, la dispersión óptica y la hipótesis del eclipse gravitacional mediante transformaciones geométricas y franjas orbitales."),
  ("dimensiones", "dimensions/", "Más allá del espacio-tiempo", "Fundamentos", "Demostración matemática",
-  "Series de Fourier, frecuencias, representación y conversión de magnitudes, coordenadas y espacio-tiempo. Distingue la representación matemática del mecanismo físico."),
+  "Series de Fourier, frecuencias, magnitudes, coordenadas y espacio-tiempo. Explora las relaciones entre diferentes lenguajes matemáticos y sus aplicaciones."),
  ("euclides", "euclid/", "De Euclides al espacio matemático", "Fundamentos", "Demostración matemática",
-  "Geometrías esférica, euclídea e hiperbólica: compara el coeficiente π efectivo C/(2r), la curvatura, la discretización y la ingeniería inversa. La geometría ideal, el cálculo y la visualización no son idénticos."),
+  "Compara geometrías esféricas, euclídeas e hiperbólicas mediante π efectivo, curvatura, discretización e ingeniería inversa."),
  ("tiempo", "time/", "Del cielo al reloj atómico", "Fundamentos", "Divulgación y sensibilidades",
   "Historia de medición del tiempo, ciclos naturales, frecuencias, efecto Doppler y retraso de señales. Distingue precisión instrumental de inferencia del emisor."),
  ("catalogo", "experiments/compare.html#catalogo", "Catálogo de modelos", "Experimentación", "Catálogo experimental",
@@ -44,28 +44,32 @@ SECTIONS = [
  ("comparador", "experiments/compare.html#comparar", "Modelos comparativos", "Experimentación", "Herramienta experimental",
   "Compara dos simulaciones o parámetros de un mismo modelo, conserva la escala y exporta los ensayos."),
  ("interacciones", "players/", "Interacciones interiores y exteriores", "Experimentación", "Juego matemático e hipótesis",
-  "Explora las relaciones interiores y exteriores mediante un juego abstracto inspirado en Nash, interacciones múltiples, agrupación como hipótesis de modelado y ejemplos coorbitales. Un equilibrio de Nash no demuestra estabilidad orbital."),
+  "Explora interacciones múltiples, agrupaciones, fronteras y equilibrios mediante un juego inspirado en Nash y ejemplos de dinámica orbital."),
  ("solar", "research/solar-outward.html", "Del sistema solar hacia fuera", "Investigación", "Líneas abiertas",
   "Propone calibrar con observaciones cercanas antes de extrapolar y explorar hipótesis sobre gravedad, ondas, energía oscura y propagación. Separa observación, reducción, interpretación, predicción, incertidumbre y residuos."),
+ ("balance", "research/directional-balance.html", "El equilibrio que vemos", "Investigación", "Ingeniería inversa y balance direccional",
+  "Ingeniería inversa de la dinámica actual de Mercurio y Venus mediante balances direccionales de energía, impulso y momento angular."),
  ("laniakea", "laniakea/", "Galaxias y Laniakea", "Investigación", "Animación conceptual",
-  "Viaje visual por una estructura ramificada y cambios de perspectiva. Es una representación conceptual, no una reconstrucción observacional de Laniakea."),
+  "Viaje visual y conceptual por estructuras ramificadas y cambios de perspectiva del observador."),
  ("atlas", "cases/", "3I/ATLAS: ¿cola, rastro o apariencia óptica?", "Investigación", "Caso de estudio abierto",
-  "Distingue trayectoria, polvo, gas ionizado, iluminación y perspectiva; explora cómo se infiere la distribución de materia a partir de observaciones y referencias, sin afirmar una explicación alternativa demostrada."),
+  "Explora las contribuciones de la materia, la iluminación, la propagación de señales y la geometría de observación a las estructuras visibles."),
  ("mirada", "bias/", "Depurar la mirada", "Documentación", "Metodología y autocrítica",
   "Explora múltiples lenguajes para describir fenómenos y revisa sesgos de selección, autoridad, género, cultura y especie, y la procedencia del dato. Aplica la misma exigencia a las ideas propias y a modelos establecidos."),
  ("autocritica", "bias/hossenfelderometro.html", "Sabine Hossenfelderómetro", "Documentación", "Autoevaluación editorial",
-  "Boletín de evidencias, objeciones y pruebas pendientes. No representa opiniones ni aprobación científica de Sabine Hossenfelder."),
+  "Seguimiento de investigaciones, preguntas abiertas, resultados reproducibles y próximos pasos. Homenaje editorial independiente a Sabine Hossenfelder."),
  ("datos", "research/observed-data.html", "Datos observacionales", "Investigación", "Reproducción y sensibilidades",
   "Reproduce cálculos sobre tablas reducidas de espectros solares y del fondo de microondas, conserva las referencias originales y distingue recalibración de nuevas mediciones."),
  ("representaciones", "research/number-representations.html", "Fracciones frente a decimales", "Fundamentos", "Ensayo computacional",
-  "Compara costes y exactitud de representaciones racionales, enteras y binarias en cálculos definidos. Los tiempos dependen del equipo y no miden exactitud física."),
+  "Compara el rendimiento y la precisión numérica de representaciones racionales, enteras y binarias mediante experimentos computacionales."),
  ("vectores", "pi/vector-trace.html", "Un objeto, tres posiciones", "Fundamentos", "Auditoría numérica",
-  "Compara interpretación cosmológica y cálculo aproximado con una señal sintética fija; los residuos son diferencias de coordenadas, no curvaturas físicas."),
+  "Ingeniería inversa de trayectorias: compara modelos cosmológicos, aproximaciones numéricas y residuos de coordenadas a partir de señales sintéticas."),
  ("bibliografia", "research/bibliography.html", "Bibliografía científica y técnica", "Documentación", "Referencias",
   "Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
         "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html"}
+
+MODEL_DESCRIPTIONS = {'M001': 'Modelo computacional M001: Esfera móvil. Explora la ocultación de un fondo sintético y compara geometría e intensidad de imágenes.', 'M007': 'Modelo computacional M007: Memoria del medio. Explora transporte, difusión, decaimiento y distintos tiempos de respuesta.', 'M025': 'Modelo computacional M025: El observador en movimiento. Explora la geometría y los cambios de perspectiva mediante movimientos relativos.', 'M026': 'Modelo computacional M026: La estela de una esfera fija. Explora perspectiva, exposición acumulada y estructuras visuales.'}
 
 def url(path):
     return path if path.startswith("https://") else BASE + path
@@ -94,6 +98,8 @@ def main():
         item = dict(model, citation_url=target, simulator=url(LIVE.get(mid,"experiments/compare.html#catalogo")),
                     source=REPO + "/blob/main/" + model["module"],
                     reference_text=citation(f'{mid}: {model["name"]}',target,model["version"]))
+        if mid in MODEL_DESCRIPTIONS:
+            item["summary"] = MODEL_DESCRIPTIONS[mid]
         entries.append(item)
     references = {
         "bibliography": BASE + "research/bibliography.html",
@@ -118,14 +124,14 @@ def main():
     txt.append("## Modelos")
     for m in entries:
         txt.extend([f"### {m['id']} — {m['name']} · {m['version']}",
-                    m.get("hypothesis") or "Demostración computacional; consultar el simulador y su módulo.",
+                    m.get("summary") or m.get("hypothesis") or "Demostración computacional; consultar el simulador y su módulo.",
                     f"Estado: {m['status']}; validación física: {m['validation']}.",
                     f"Referencia de catálogo: {m.get('reference') or 'no asignada'}",
                     f"Cita: {m['reference_text']}", f"Simulador/catálogo: {m['simulator']}", f"Código: {m['source']}", ""])
     txt.extend(["## Referencias originales", *[f"- {k}: {v}" for k,v in references.items()], ""])
     outputs["knowledge/index.txt"] = "\n".join(txt)
     llms = [f"# {TITLE}", "", f"> {SCOPE}", "", f"Autor: {AUTHOR}. {RIGHTS}",
-            "Los documentos no son prueba de las hipótesis físicas. Cita la sección precisa, el modelo y su versión, y las fuentes originales cuando corresponda.", "",
+            "Consulta el alcance de cada sección y modelo. Cita la sección precisa, el modelo y su versión, y las fuentes originales cuando corresponda.", "",
             "## Índices y referencias", f"- [Consulta humana y citas]({BASE}knowledge/): Referencias por sección y modelo.",
             f"- [Texto completo del índice]({BASE}knowledge/index.txt): Resúmenes y referencias legibles sin JavaScript.",
             f"- [Índice JSON]({BASE}knowledge/index.json): Metadatos de secciones y modelos.",
@@ -145,9 +151,9 @@ def main():
 
     page = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
             '<title>Conocimiento abierto y citación · Galaxiaplanismo Lab</title>',
-            '<meta name="description" content="Índice de conocimiento abierto, referencias y citas de las secciones y modelos del Galaxiaplanismo Lab.">',
+            '<meta name="description" content="Índice de conocimiento abierto, referencias y citas de las secciones y modelos del Galaxiaplanismo Lab."><meta property="og:type" content="website"><meta property="og:title" content="Conocimiento abierto y citación · Galaxiaplanismo Lab"><meta property="og:description" content="Índice de conocimiento abierto, referencias y citas de las secciones y modelos del Galaxiaplanismo Lab."><meta property="og:url" content="https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/">',
             f'<meta name="author" content="{esc(AUTHOR)}"><link rel="canonical" href="{BASE}knowledge/"><link rel="license" href="{LICENSE}">',
-            '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"WebPage","name":"Conocimiento abierto y citación","url":BASE+"knowledge/","description":SCOPE,"inLanguage":"es","creator":{"@type":"Person","name":AUTHOR},"license":LICENSE,"isPartOf":{"@type":"WebSite","name":TITLE,"url":BASE}},ensure_ascii=False) + '</script>',
+            '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"WebPage","name":"Conocimiento abierto y citación","url":BASE+"knowledge/","description":"Índice de conocimiento abierto, referencias y citas de las secciones y modelos del Galaxiaplanismo Lab.","inLanguage":"es","creator":{"@type":"Person","name":AUTHOR},"license":LICENSE,"isPartOf":{"@type":"WebSite","name":TITLE,"url":BASE}},ensure_ascii=False) + '</script>',
             '<link rel="stylesheet" href="../style/lab.css"><link rel="stylesheet" href="../style/navigation.css">',
             '<style>main{max-width:920px;margin:auto}section{margin:2rem 0}article{padding:1rem;margin:1rem 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}article p{margin:.5rem 0}code,a{overflow-wrap:anywhere}.citation{font-size:.9rem}.jump{display:flex;flex-wrap:wrap;gap:12px}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>',
             '</head><body><main><p><a href="../index.html">← Inicio</a></p><h1>Conocimiento abierto y citación</h1>',
@@ -160,9 +166,9 @@ def main():
             '<section id="secciones"><h2>Secciones y referencias</h2>']
     for s in sections:
         page.append(f'<article id="{esc(s["id"])}"><h3>{link(s["url"],s["title"])}</h3><p><strong>{esc(s["kind"])}</strong> · {esc(s["category"])}</p><p>{esc(s["summary"])}</p><p class="citation"><strong>Citar:</strong> {esc(s["reference"])}</p></article>')
-    page.append('</section><section id="modelos"><h2>Modelos computacionales</h2><p>Cada ficha tiene una URL propia con ancla. El estado describe el software, no una comprobación física.</p>')
+    page.append('</section><section id="modelos"><h2>Modelos computacionales</h2><p>Cada ficha tiene una URL propia con ancla. Consulta la versión, el estado técnico y el estado del contraste físico.</p>')
     for m in entries:
-        page.append(f'<article id="{esc(m["id"])}"><h3>{esc(m["id"])} · {esc(m["name"])}</h3><p>Versión {esc(m["version"])} · Estado técnico: {esc(m["status"])} · Validación física: {esc(m["validation"])}</p><p>{esc(m.get("hypothesis") or "Demostración computacional; consultar el simulador.")}</p><p>{link(m["simulator"],"Simulador o catálogo")} · {link(m["source"],"Código fuente")}</p><p>Referencia de catálogo: {esc(m.get("reference") or "no asignada")}.</p><p class="citation"><strong>Citar:</strong> {esc(m["reference_text"])}</p></article>')
+        page.append(f'<article id="{esc(m["id"])}"><h3>{esc(m["id"])} · {esc(m["name"])}</h3><p>Versión {esc(m["version"])} · Estado técnico: {esc(m["status"])} · Validación física: {esc(m["validation"])}</p><p>{esc(m.get("summary") or m.get("hypothesis") or "Demostración computacional; consultar el simulador.")}</p><p>{link(m["simulator"],"Simulador o catálogo")} · {link(m["source"],"Código fuente")}</p><p>Referencia de catálogo: {esc(m.get("reference") or "no asignada")}.</p><p class="citation"><strong>Citar:</strong> {esc(m["reference_text"])}</p></article>')
     page.extend(['</section><section id="fuentes"><h2>Fuentes y procedencia</h2><ul>',
                  *[f'<li>{link(v,k.replace("_"," "))}</li>' for k,v in references.items()],
                  '</ul><p>La bibliografía distingue fundamentos, consultas y contrastes futuros. Conserva atribución y condiciones de uso de los datos y las imágenes.</p></section></main>',

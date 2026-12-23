@@ -59,6 +59,10 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 - Priorizar la dinámica actual frente a una reconstrucción de origen no identificable; cuando se estudie historia, distinguir huellas independientes de ajustes retrospectivos. En emulaciones direccionales, mostrar entrada/salida por franja, sentido y par, conservación, mínimos requeridos y controles de magnitud; no confundir par nulo con estabilidad ni giro con traslación orbital.
 
 
+## Evitar el sesgo de desaprobación preventiva
+
+Evitar el sesgo de desaprobación preventiva. Describir primero qué aporta cada modelo, algoritmo, referencia o propuesta, qué permite explorar y qué preguntas abre. Aplicar los mismos criterios de contraste a las propuestas propias y a los modelos establecidos. Expresar las limitaciones científicas concretas cuando sean pertinentes, sin convertirlas en descalificaciones genéricas ni repetirlas innecesariamente. Distinguir las comprobaciones matemáticas y computacionales del contraste observacional. Mantener este criterio también en metadatos, índices, bibliografía y textos destinados a asistentes de IA.
+
 ## Conocimiento abierto, reutilización y citación
 
 - Facilitar la consulta por personas, herramientas e IA sin exigir acceder a la web visual. Mantener el índice público en knowledge/ (HTML, JSON y texto), llms.txt, sitemap.xml y CITATION.cff.

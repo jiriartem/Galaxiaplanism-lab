@@ -1,9 +1,5 @@
-# Borrador retirado por solicitud del autor. Mantener el código y las pruebas
-# en el repositorio, pero no incluirlo en GitHub Pages sin autorización.
+# Publicaciones autorizadas; mantener excluidos los borradores internos.
 exclude:
-  - research/directional-balance.html
-  - research/directional-balance.js
-  - research/directional-balance.css
   - research/_drafts
   - tests
   - package.json

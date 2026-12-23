@@ -1,11 +1,11 @@
 # Galaxiaplanismo Lab
-Laboratorio de reconstrucción inversa de imágenes. M001: esfera móvil y ocultación de un fondo sintético. El falso color se aplica después de integrar las muestras. No implica bandas físicas ni plausibilidad astronómica demostrada. REF-0001 se conserva localmente hasta aclarar derechos. Ejecutar mediante GitHub Pages o `python -m http.server 8000`. Registrar ensayos exitosos y fallidos.
+Un globo sonda de ideas. Espacio de curiosidad y exploración conceptual: modelos computacionales, demostraciones matemáticas, investigación abierta, búsqueda de sesgos y diversidad de lenguajes. Laboratorio de reconstrucción inversa de imágenes. M001: esfera móvil y ocultación de un fondo sintético. El falso color se aplica después de integrar las muestras. El falso color visualiza los campos sintéticos; las comparaciones astronómicas son una línea de investigación. REF-0001 se conserva localmente hasta aclarar derechos. Ejecutar mediante GitHub Pages o `python -m http.server 8000`. Registrar ensayos exitosos y fallidos.
 
 ## M007
-Transporte semi-lagrangiano, difusión explícita (coeficiente 0–0.24), decaimiento exponencial y fuente circular móvil. Dos campos escalares con distinta persistencia; falso color posterior. Sin validación física ni comparación cuantitativa con REF-0002. Referencias locales. Exportación manual de ensayos.
+Transporte semi-lagrangiano, difusión explícita (coeficiente 0–0.24), decaimiento exponencial y fuente circular móvil. Dos campos escalares con distinta persistencia; falso color posterior. Comparación cuantitativa con REF-0002 pendiente. Referencias locales. Exportación manual de ensayos.
 
 ## M008–M010
-M008 integra emisividad anisótropa y absorción a lo largo de la línea visual; M009 compara una máscara de ausencia de emisores con absorción exponencial en dos coeficientes; M010 integra una fuente bilateral con transporte radial y rotación diferencial prescritos. Son modelos idealizados, no ajustes a datos ni validaciones físicas. La interfaz compartida exporta parámetros y PNG; catalogación de ensayos manual.
+M008 integra emisividad anisótropa y absorción a lo largo de la línea visual; M009 compara una máscara de ausencia de emisores con absorción exponencial en dos coeficientes; M010 integra una fuente bilateral con transporte radial y rotación diferencial prescritos. Son modelos computacionales idealizados para explorar mecanismos y contrastarlos con datos. La interfaz compartida exporta parámetros y PNG; catalogación de ensayos manual.
 
 
 ## Arquitectura actual
@@ -18,7 +18,7 @@ Aplicación estática (HTML/CSS y módulos ES de JavaScript, sin dependencias de
 - `lib/`: contrato de ejecución, geometría, ondas, métricas, renderizado, navegación y otras utilidades compartidas.
 - `demo/`, `experiments/`, `analysis/`: guía, simuladores, comparador y búsqueda inversa de imágenes.
 - `pi/`, `euclid/`, `dimensions/`, `time/`, `players/`, `laniakea/`, `cases/`: experimentos conceptuales y divulgativos.
-- `research/`: auditorías de datos, aritmética exacta/adaptativa, documentación, datos de terceros y sus condiciones de uso.
+- `research/`: auditorías de datos, aritmética exacta/adaptativa, [El equilibrio que vemos](research/directional-balance.html), documentación, datos de terceros y sus condiciones de uso.
 - `bias/`: revisión de metodología, sesgos y autocrítica.
 
 | Modelos | Familia de experimentos |
@@ -28,7 +28,7 @@ Aplicación estática (HTML/CSS y módulos ES de JavaScript, sin dependencias de
 | M021–M024 | Ruido, discretización, emisores y composición |
 | M025–M026 | Perspectiva móvil y exposición acumulada |
 
-La lista autoritativa de versiones y archivos está en el catálogo. Todos los modelos están implementados como demostraciones, con validación física pendiente.
+La lista autoritativa de versiones y archivos está en el catálogo. Los 16 modelos están implementados como demostraciones computacionales. El catálogo distingue su estado técnico de su estado de contraste físico, actualmente pendiente.
 
 ## Desarrollo y pruebas
 
@@ -62,7 +62,7 @@ En Linux puede ser necesario instalar dependencias del navegador con `python -m 
 ## Convenciones de cálculo y presentación
 
 - `runModel` exige dos canales finitos de ancho × alto; sus intensidades pueden superar uno.
-- El comparador conserva y exporta el pico de escala utilizado en cada simulación. El analizador compara rasgos de imágenes normalizadas; por tanto, el parecido no equivale a igualdad de intensidad absoluta ni a una identificación física.
+- El comparador conserva y exporta el pico de escala utilizado en cada simulación. El analizador compara rasgos de imágenes normalizadas; la intensidad absoluta y la identificación de mecanismos requieren controles específicos.
 - Las métricas rechazan vectores vacíos, incompatibles o no finitos. Calcular con valores originales y aplicar el falso color posteriormente.
 - Mantener `catalog/models.json`, `demo/models.js`, las vistas y sus pruebas sincronizados. Versionar los cambios de algoritmo, no solamente los de presentación.
 - El cargador conserva la revisión compartida por navegación para evitar mezclar módulos antiguos y nuevos. No eliminar esa protección sin pruebas de recarga y caché del navegador.
@@ -73,12 +73,14 @@ En Linux puede ser necesario instalar dependencias del navegador con `python -m 
 - [Bibliografía científica y técnica](research/BIBLIOGRAPHY.md)
 - [Catálogo estructurado de citas](catalog/bibliography.json)
 
-Las referencias distinguen fundamento, consulta técnica y futuras comparaciones. No constituyen validación física de los modelos.
+Las referencias aportan fundamentos, consultas técnicas y antecedentes para futuras comparaciones.
 
 ## Criterio editorial permanente
 
 Cada demostración comienza por el resultado visual o la pregunta sorprendente, sin presentar una hipótesis como un descubrimiento. Después: explicación intuitiva, experimentación y finalmente fórmulas, algoritmos, referencias y límites. Mantener accesibles las fuentes y distinguir observación, simulación, metáfora e hipótesis. El humor cuestiona nuestras interpretaciones, no inferioriza especies ni colectivos. Aplicar los mismos controles a modelos propios y establecidos. Conservar resultados negativos y documentar incertidumbres.
 
+
+Evitar el sesgo de desaprobación preventiva. Describir primero qué aporta cada modelo, algoritmo, referencia o propuesta, qué permite explorar y qué preguntas abre. Aplicar los mismos criterios de contraste a las propuestas propias y a los modelos establecidos. Expresar las limitaciones científicas concretas cuando sean pertinentes, sin convertirlas en descalificaciones genéricas ni repetirlas innecesariamente. Distinguir las comprobaciones matemáticas y computacionales del contraste observacional. Mantener este criterio también en metadatos, índices, bibliografía y textos destinados a asistentes de IA.
 
 ## Conocimiento abierto, reutilización y citación
 
@@ -92,4 +94,4 @@ Regenerar y comprobar los índices al modificar las secciones públicas o el cat
 python tools/build_knowledge.py
 python tools/build_knowledge.py --check
 ```
-El generador utiliza una lista explícita de publicaciones; no añadir borradores, datos sin permisos ni materiales de derechos pendientes. Los resúmenes deben distinguir resultados, hipótesis y autocrítica y conservar las referencias originales. La licencia no implica validación científica ni respaldo externo.
+El generador utiliza una lista explícita de publicaciones; no añadir borradores, datos sin permisos ni materiales de derechos pendientes. Los resúmenes deben distinguir resultados, hipótesis y autocrítica y conservar las referencias originales. Consulta el alcance de las licencias y las fuentes originales.

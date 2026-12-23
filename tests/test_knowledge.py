@@ -49,7 +49,6 @@ class KnowledgeTests(unittest.TestCase):
         for url in urls + [s["url"] for s in data["sections"] if s["url"].startswith(BASE)]:
             with self.subTest(url=url):
                 self.assertTrue(url.startswith(BASE))
-                self.assertNotIn("directional-balance", url)
                 self.assertNotIn("_drafts", url)
                 rel = urlsplit(url[len(BASE):])
                 path = ROOT / (rel.path + "index.html" if not rel.path or rel.path.endswith("/") else rel.path)
@@ -57,12 +56,17 @@ class KnowledgeTests(unittest.TestCase):
                 tags = Tags(path).tags
                 self.assertEqual([a["href"] for t,a in tags if t == "link" and a.get("rel") == "canonical"],
                                  [url.split("#")[0]])
-                self.assertTrue(any(t == "meta" and a.get("name") == "description" and a.get("content") for t,a in tags))
+                descriptions = [a["content"] for t, a in tags if t == "meta" and a.get("name") == "description" and a.get("content")]
+                self.assertEqual(len(descriptions), 1)
+                self.assertEqual([a["content"] for t, a in tags if t == "meta" and a.get("property") == "og:description"], descriptions)
+                schema = re.search(r'<script type="application/ld\+json">(.*?)</script>', path.read_text(encoding="utf-8"), re.S)
+                self.assertIsNotNone(schema)
+                self.assertEqual(json.loads(schema.group(1))["description"], descriptions[0])
                 if rel.fragment:
                     self.assertTrue(any(a.get("id") == rel.fragment for _,a in tags))
         for path in ("llms.txt", "sitemap.xml", "knowledge/index.json", "knowledge/index.txt", "knowledge/index.html"):
             content = (ROOT / path).read_text(encoding="utf-8")
-            self.assertNotIn("directional-balance", content)
+            self.assertIn("directional-balance.html", content)
             self.assertNotIn("_drafts", content)
 
     def test_bibliography_access(self):

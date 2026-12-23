@@ -4,7 +4,7 @@
   "creator": "José Luis Iriarte Madurga",
   "url": "https://jiriartem.github.io/Galaxiaplanism-lab/",
   "language": "es",
-  "scope": "Laboratorio de exploración conceptual: lanza ideas y preguntas, busca sesgos y distingue conocimiento contrastado, demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. Una simulación no demuestra por sí sola una explicación física.",
+  "scope": "Un globo sonda de ideas. Espacio de curiosidad y exploración conceptual: modelos computacionales, demostraciones matemáticas, investigación abierta, búsqueda de sesgos y diversidad de lenguajes.",
   "content_license": "https://creativecommons.org/licenses/by/4.0/",
   "license_scope": "Los textos e ilustraciones originales de José Luis Iriarte Madurga se ofrecen bajo CC BY 4.0. Conserva la atribución, el enlace a la licencia y una indicación de las modificaciones. La licencia no se extiende al código ni a fotografías, datos, citas, materiales o elementos de terceros; consulta sus condiciones específicas.",
   "repository": "https://github.com/jiriartem/Galaxiaplanism-lab",
@@ -24,7 +24,7 @@
       "title": "Galaxiaplanismo Lab",
       "category": "Inicio",
       "kind": "Presentación",
-      "summary": "Laboratorio de exploración conceptual: lanza ideas y preguntas, busca sesgos y distingue conocimiento contrastado, demostraciones matemáticas y computacionales, hipótesis abiertas y autocrítica. Una simulación no demuestra por sí sola una explicación física.",
+      "summary": "Un globo sonda de ideas. Espacio de curiosidad y exploración conceptual: modelos computacionales, demostraciones matemáticas, investigación abierta, búsqueda de sesgos y diversidad de lenguajes.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Galaxiaplanismo Lab. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/"
     },
     {
@@ -33,7 +33,7 @@
       "title": "Analizador de imágenes",
       "category": "Observación",
       "kind": "Herramienta experimental",
-      "summary": "Compara rasgos de imágenes normalizadas con modelos sintéticos. Una semejanza no identifica un mecanismo físico ni implica igualdad de intensidad absoluta.",
+      "summary": "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Analizador de imágenes. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/analysis/"
     },
     {
@@ -42,7 +42,7 @@
       "title": "Demostración guiada",
       "category": "Observación",
       "kind": "Demostración conceptual",
-      "summary": "Recorrido interactivo por mecanismos de formación de imágenes. Permite experimentar con parámetros; no es una validación astronómica.",
+      "summary": "Recorrido interactivo por diferentes mecanismos de formación de imágenes. Experimenta con algoritmos, parámetros y representaciones.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Demostración guiada. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/demo/"
     },
     {
@@ -51,7 +51,7 @@
       "title": "De la derivada a la deriva",
       "category": "Fundamentos",
       "kind": "Demostración numérica e hipótesis",
-      "summary": "Explora la función de aproximación de π, la discretización, la rasterización de Bresenham y la sensibilidad del recorrido a errores angulares y de propagación. π no cambia de valor; los errores ilustrativos no son medidas cosmológicas.",
+      "summary": "Explora las aproximaciones de π, la discretización, Bresenham y la acumulación de errores angulares y de propagación en la reconstrucción de trayectorias.",
       "reference": "Iriarte Madurga, J. L. (s. f.). De la derivada a la deriva. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/"
     },
     {
@@ -60,7 +60,7 @@
       "title": "Sombra que tanto me asombra",
       "category": "Fundamentos",
       "kind": "Demostración e hipótesis abierta",
-      "summary": "Explora dispersión óptica, lente gravitacional idealizada y la hipótesis del eclipse gravitacional, con flujos de ondas y franjas orbitales. La transformación de franjas en anillos es una hipótesis geométrica; no demuestra eclipses gravitacionales ni estabilidad orbital.",
+      "summary": "Explora la propagación y superposición de ondas, la dispersión óptica y la hipótesis del eclipse gravitacional mediante transformaciones geométricas y franjas orbitales.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Sombra que tanto me asombra. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/experiments/shadow.html"
     },
     {
@@ -69,7 +69,7 @@
       "title": "Más allá del espacio-tiempo",
       "category": "Fundamentos",
       "kind": "Demostración matemática",
-      "summary": "Series de Fourier, frecuencias, representación y conversión de magnitudes, coordenadas y espacio-tiempo. Distingue la representación matemática del mecanismo físico.",
+      "summary": "Series de Fourier, frecuencias, magnitudes, coordenadas y espacio-tiempo. Explora las relaciones entre diferentes lenguajes matemáticos y sus aplicaciones.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Más allá del espacio-tiempo. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/dimensions/"
     },
     {
@@ -78,7 +78,7 @@
       "title": "De Euclides al espacio matemático",
       "category": "Fundamentos",
       "kind": "Demostración matemática",
-      "summary": "Geometrías esférica, euclídea e hiperbólica: compara el coeficiente π efectivo C/(2r), la curvatura, la discretización y la ingeniería inversa. La geometría ideal, el cálculo y la visualización no son idénticos.",
+      "summary": "Compara geometrías esféricas, euclídeas e hiperbólicas mediante π efectivo, curvatura, discretización e ingeniería inversa.",
       "reference": "Iriarte Madurga, J. L. (s. f.). De Euclides al espacio matemático. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/euclid/"
     },
     {
@@ -114,7 +114,7 @@
       "title": "Interacciones interiores y exteriores",
       "category": "Experimentación",
       "kind": "Juego matemático e hipótesis",
-      "summary": "Explora las relaciones interiores y exteriores mediante un juego abstracto inspirado en Nash, interacciones múltiples, agrupación como hipótesis de modelado y ejemplos coorbitales. Un equilibrio de Nash no demuestra estabilidad orbital.",
+      "summary": "Explora interacciones múltiples, agrupaciones, fronteras y equilibrios mediante un juego inspirado en Nash y ejemplos de dinámica orbital.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Interacciones interiores y exteriores. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/players/"
     },
     {
@@ -127,12 +127,21 @@
       "reference": "Iriarte Madurga, J. L. (s. f.). Del sistema solar hacia fuera. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/solar-outward.html"
     },
     {
+      "id": "balance",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/research/directional-balance.html",
+      "title": "El equilibrio que vemos",
+      "category": "Investigación",
+      "kind": "Ingeniería inversa y balance direccional",
+      "summary": "Ingeniería inversa de la dinámica actual de Mercurio y Venus mediante balances direccionales de energía, impulso y momento angular.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). El equilibrio que vemos. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/directional-balance.html"
+    },
+    {
       "id": "laniakea",
       "url": "https://jiriartem.github.io/Galaxiaplanism-lab/laniakea/",
       "title": "Galaxias y Laniakea",
       "category": "Investigación",
       "kind": "Animación conceptual",
-      "summary": "Viaje visual por una estructura ramificada y cambios de perspectiva. Es una representación conceptual, no una reconstrucción observacional de Laniakea.",
+      "summary": "Viaje visual y conceptual por estructuras ramificadas y cambios de perspectiva del observador.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Galaxias y Laniakea. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/laniakea/"
     },
     {
@@ -141,7 +150,7 @@
       "title": "3I/ATLAS: ¿cola, rastro o apariencia óptica?",
       "category": "Investigación",
       "kind": "Caso de estudio abierto",
-      "summary": "Distingue trayectoria, polvo, gas ionizado, iluminación y perspectiva; explora cómo se infiere la distribución de materia a partir de observaciones y referencias, sin afirmar una explicación alternativa demostrada.",
+      "summary": "Explora las contribuciones de la materia, la iluminación, la propagación de señales y la geometría de observación a las estructuras visibles.",
       "reference": "Iriarte Madurga, J. L. (s. f.). 3I/ATLAS: ¿cola, rastro o apariencia óptica?. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/cases/"
     },
     {
@@ -159,7 +168,7 @@
       "title": "Sabine Hossenfelderómetro",
       "category": "Documentación",
       "kind": "Autoevaluación editorial",
-      "summary": "Boletín de evidencias, objeciones y pruebas pendientes. No representa opiniones ni aprobación científica de Sabine Hossenfelder.",
+      "summary": "Seguimiento de investigaciones, preguntas abiertas, resultados reproducibles y próximos pasos. Homenaje editorial independiente a Sabine Hossenfelder.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Sabine Hossenfelderómetro. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/hossenfelderometro.html"
     },
     {
@@ -177,7 +186,7 @@
       "title": "Fracciones frente a decimales",
       "category": "Fundamentos",
       "kind": "Ensayo computacional",
-      "summary": "Compara costes y exactitud de representaciones racionales, enteras y binarias en cálculos definidos. Los tiempos dependen del equipo y no miden exactitud física.",
+      "summary": "Compara el rendimiento y la precisión numérica de representaciones racionales, enteras y binarias mediante experimentos computacionales.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Fracciones frente a decimales. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/number-representations.html"
     },
     {
@@ -186,7 +195,7 @@
       "title": "Un objeto, tres posiciones",
       "category": "Fundamentos",
       "kind": "Auditoría numérica",
-      "summary": "Compara interpretación cosmológica y cálculo aproximado con una señal sintética fija; los residuos son diferencias de coordenadas, no curvaturas físicas.",
+      "summary": "Ingeniería inversa de trayectorias: compara modelos cosmológicos, aproximaciones numéricas y residuos de coordenadas a partir de señales sintéticas.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Un objeto, tres posiciones. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/vector-trace.html"
     },
     {
@@ -211,7 +220,8 @@
       "citation_url": "https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M001",
       "simulator": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/moving-sphere.html",
       "source": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/moving-sphere.js",
-      "reference_text": "Iriarte Madurga, J. L. (s. f.). M001: Esfera móvil (versión 0.2.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M001"
+      "reference_text": "Iriarte Madurga, J. L. (s. f.). M001: Esfera móvil (versión 0.2.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M001",
+      "summary": "Modelo computacional M001: Esfera móvil. Explora la ocultación de un fondo sintético y compara geometría e intensidad de imágenes."
     },
     {
       "id": "M007",
@@ -224,7 +234,8 @@
       "citation_url": "https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M007",
       "simulator": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/medium-memory.html",
       "source": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/medium-memory.js",
-      "reference_text": "Iriarte Madurga, J. L. (s. f.). M007: Memoria del medio (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M007"
+      "reference_text": "Iriarte Madurga, J. L. (s. f.). M007: Memoria del medio (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M007",
+      "summary": "Modelo computacional M007: Memoria del medio. Explora transporte, difusión, decaimiento y distintos tiempos de respuesta."
     },
     {
       "id": "M008",
@@ -404,7 +415,8 @@
       "citation_url": "https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M025",
       "simulator": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/moving-observer.html",
       "source": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/moving-observer.js",
-      "reference_text": "Iriarte Madurga, J. L. (s. f.). M025: El observador en movimiento (versión 0.2.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M025"
+      "reference_text": "Iriarte Madurga, J. L. (s. f.). M025: El observador en movimiento (versión 0.2.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M025",
+      "summary": "Modelo computacional M025: El observador en movimiento. Explora la geometría y los cambios de perspectiva mediante movimientos relativos."
     },
     {
       "id": "M026",
@@ -418,7 +430,8 @@
       "citation_url": "https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M026",
       "simulator": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/observer-halo.html",
       "source": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/observer-halo.js",
-      "reference_text": "Iriarte Madurga, J. L. (s. f.). M026: La estela de una esfera fija (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M026"
+      "reference_text": "Iriarte Madurga, J. L. (s. f.). M026: La estela de una esfera fija (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M026",
+      "summary": "Modelo computacional M026: La estela de una esfera fija. Explora perspectiva, exposición acumulada y estructuras visuales."
     }
   ]
 }

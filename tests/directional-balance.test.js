@@ -44,12 +44,13 @@ test('Cota inversa de irradiancia exterior requerida',async()=>{
  assert.ok(minimumOutsideForVenus(100)>2.5e7);assert.ok(minimumOutsideForVenus(5114)>4.9e5);assert.ok(minimumOutsideForVenus(100)>minimumOutsideForVenus(5114));
 });
 
-test('El borrador se conserva en el repositorio y queda excluido de la web pública',async()=>{
+test('Balance direccional es público y sus notas internas permanecen excluidas',async()=>{
  const {readFileSync}=await import('node:fs');
  const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
  const config=read('_config.yml');
- for(const path of ['research/directional-balance.html','research/directional-balance.js','research/directional-balance.css','research/_drafts'])assert.ok(config.includes('  - '+path));
- for(const path of ['research/solar-outward.html','bias/hossenfelderometro.html','research/BIBLIOGRAPHY.md','index.html'])assert.ok(!read(path).includes('directional-balance.html'),path);
+ for(const path of ['research/directional-balance.html','research/directional-balance.js','research/directional-balance.css'])assert.ok(!config.includes('  - '+path));
+ assert.ok(config.includes('  - research/_drafts'));
+ for(const path of ['knowledge/index.json','sitemap.xml','llms.txt','research/solar-outward.html'])assert.ok(read(path).includes('directional-balance.html'),path);
  assert.match(read('research/directional-balance.html'),/id="conclusiones"/);
  assert.match(read('research/_drafts/directional-balance-notas.md'),/Revisión 4/);
 });
