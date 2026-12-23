@@ -10,7 +10,8 @@
   "repository": "https://github.com/jiriartem/Galaxiaplanism-lab",
   "citation": "Iriarte Madurga, J. L. (s. f.). Galaxiaplanismo Lab. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/",
   "references": {
-    "bibliography": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md",
+    "bibliography": "https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html",
+    "bibliography_markdown": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md",
     "bibliography_json": "https://jiriartem.github.io/Galaxiaplanism-lab/catalog/bibliography.json",
     "observational_data_provenance": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md",
     "model_catalog": "https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json",
@@ -190,12 +191,12 @@
     },
     {
       "id": "bibliografia",
-      "url": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html",
       "title": "Bibliografía científica y técnica",
       "category": "Documentación",
       "kind": "Referencias",
-      "summary": "Registro de fundamentos, consultas y contrastes pendientes. Las referencias no implican respaldo a las hipótesis del laboratorio.",
-      "reference": "Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md"
+      "summary": "Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html"
     }
   ],
   "models": [
