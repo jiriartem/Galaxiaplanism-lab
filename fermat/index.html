@@ -16,9 +16,41 @@ figure svg{width:min(100%,390px);aspect-ratio:1}
 .modes button[aria-pressed=true]{background:CanvasText;color:Canvas}
 figure svg.linear{width:100%;aspect-ratio:6}
 #family{margin-top:12px}#factor345{accent-color:#158975}#ratio345{text-align:center;font-weight:600}
+#elegant{--a:#3484df;--b:#f6cb38;--c:#929ba9;font-variant-numeric:tabular-nums;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+#elegantTitle{font:italic 500 clamp(1.7rem,5vw,2.4rem) Georgia,serif;text-align:center;margin:20px 0}
+.powerTrack{display:flex;position:relative;height:22px;border-radius:6px;margin:12px 0}
+.powerTrack i:first-child{border-radius:6px 0 0 6px}
+.powerTrack i:last-of-type{border-radius:0 6px 6px 0}
+.powerTrack b{position:absolute;height:34px;top:-6px;border-left:2px solid currentColor}
+.powerKey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem;margin:10px 0 16px}
+.powerKey span:before{content:"";display:inline-block;width:.78em;height:.78em;border-radius:2px;margin-right:6px}
+.powerTrack i:first-child,.powerKey span:first-child:before{background:var(--a)}
+.powerTrack i:nth-child(2),.powerKey span:nth-child(2):before{background:var(--b)}
+.powerTrack i:nth-child(3),.powerKey span:nth-child(3):before{background:var(--c)}
+#powerResult{font-weight:600;overflow-wrap:anywhere}
+.cubeRow{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);align-items:center;gap:22px}
+.cubeRow h3{margin:0;font-size:1.1rem}
+#cube345{width:100%;max-width:320px;justify-self:center;cursor:grab;touch-action:none}
+#cube345:active{cursor:grabbing}
+@media(max-width:590px){.cubeRow{grid-template-columns:1fr;gap:0}#cube345{max-width:230px}}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
+<section id="elegant" aria-labelledby="elegantTitle">
+<h2 id="elegantTitle" lang="en">you're simply elegant</h2>
+<div class="powerTrack" id="powerTrack"><i></i><i></i><i></i><b></b></div>
+<div class="powerKey" id="powerKey"></div>
+<label for="powerN">Exponente n</label>
+<input type="range" min="1" max="20" step="1" value="3" id="powerN">
+<output id="powerResult" for="powerN" aria-live="polite"></output>
+<div class="cubeRow">
+<svg id="cube345" viewBox="-130 -130 260 260" role="img" aria-label="Cubo de 5 por 5 por 5. Arrastra para girar o usa las flechas." tabindex="0"></svg>
+<div><h3>El cubo y la recta · n = 3</h3>
+<div class="powerTrack" aria-hidden="true"><i style="width:21.6%"></i><i style="width:51.2%"></i><i style="width:27.2%"></i></div>
+<div class="powerKey"><span>27 azules</span><span>64 amarillos</span><span>34 huecos</span></div>
+<p>3³ + 4³ = 91 de 125</p>
+<small>Arrastra el cubo para girarlo.</small></div>
+</div></section>
 <p id="question">¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
 <div class="modes" role="group" aria-label="Exponente y ejemplo">
@@ -46,7 +78,52 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <p><strong>Conservar la cantidad de piezas no garantiza conservar la estructura.</strong></p>
 <h2>¿Y si cambiamos el exponente?</h2>
 <p>Con cuadrados, a veces encaja. El último teorema de Fermat afirma que para cualquier entero <i>n</i> mayor que 2, la igualdad <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> no tiene soluciones en enteros positivos.</p>
-<p>Con exponentes enteros positivos, <i>n</i> &lt; 2 corresponde a <i>n</i> = 1.</p></main>
+<p>Con exponentes enteros positivos, <i>n</i> &lt; 2 corresponde a <i>n</i> = 1.</p></main><script>
+(()=>{
+ const by=id=>document.getElementById(id),bar=by('powerN'),track=by('powerTrack'),fmt=v=>v.toLocaleString('es-ES');
+ function powers(){
+  const n=+bar.value,a=3**n,b=4**n,c=5**n,d=c-a-b,total=Math.max(c,a+b);
+  [a,b,Math.max(0,d)].forEach((v,i)=>track.children[i].style.width=100*v/total+'%');
+  track.lastElementChild.style.left=100*c/total+'%';
+  by('powerKey').innerHTML='<span>3<sup>'+n+'</sup> = '+fmt(a)+'</span><span>4<sup>'+n+'</sup> = '+fmt(b)+'</span>'+(d>0?'<span>Faltan '+fmt(d)+'</span>':'');
+  by('powerResult').textContent='n = '+n+' · '+fmt(a+b)+' de '+fmt(c)+(d<0?' · Sobran '+(-d):d===0?' · Encaje exacto':'');
+ }
+ bar.addEventListener('input',powers);powers();
+ const cube=by('cube345'),cells=[];
+ let angle=.72,tilt=.53,drag=null,used=0;
+ for(let z=0;z<5;z++)for(let y=0;y<5;y++)for(let x=0;x<5;x++){
+  const color=x>=2&&y>=2&&z>=2?'a':used++<34?'c':'b';
+  cells.push({p:[x-2,y-2,z-2],color});
+ }
+ const cellsByPosition=new Map(cells.map(o=>[o.p.join(','),o.color]));
+ function render(){
+  const co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const depth=[co*ct,si*ct,st];
+  const project=([x,y,z])=>[28*(si*x-co*y),28*(st*(co*x+si*y)-ct*z)].join(',');
+  const score=o=>o.p.reduce((s,v,i)=>s+v*depth[i],0);
+  let html='';
+  for(const {p,color} of cells.sort((a,b)=>score(a)-score(b))){
+   for(let axis=0;axis<3;axis++){
+    const sign=Math.sign(depth[axis]);
+    if(p[axis]!==sign*2){
+     const neighbor=cellsByPosition.get(p.map((v,i)=>v+(i===axis?sign:0)).join(','));
+     if(neighbor!=='c')continue;
+    }
+    const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{
+     const t=p.slice();t[axis]+=sign*.5;t[(axis+1)%3]+=u*.5;t[(axis+2)%3]+=v*.5;return project(t);
+    }).join(' ');
+    html+='<polygon points="'+points+'" fill="var(--'+color+')" fill-opacity="'+(color==='c'?.16:1)+'" stroke="var(--ink)" stroke-opacity=".38" stroke-width=".7" style="filter:brightness('+[.84,.96,1.08][axis]+')"/>';
+   }
+  }
+  cube.innerHTML=html;
+ }
+ cube.onpointerdown=e=>{cube.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
+ cube.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.012));render()}};
+ cube.onlostpointercapture=()=>drag=null;
+ cube.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.key==='ArrowUp'?.2:e.key==='ArrowDown'?-.2:0)));render()}};
+ render();
+})();
+</script>
 <script>
 (()=>{
 const root=document.querySelector('main figure'),q=s=>root.querySelector(s),blue=q('#blueSide'),bar=q('#side'),svg=q('svg');
