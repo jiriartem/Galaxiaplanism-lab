@@ -41,6 +41,10 @@ figure svg.linear{width:100%;aspect-ratio:6}
 @media(max-width:480px){#stepName{order:-1;width:100%;text-align:center}}
 #pyLine i:nth-child(3),#pyKey span:nth-child(3):before{background:#20aa92}
 #pyResult{font-weight:600}
+.songLine{font:italic 500 clamp(1.7rem,5vw,2.4rem) Georgia,serif;text-align:center;margin:14px 0 20px}
+#powerKey span,#powerResult{overflow-wrap:anywhere;min-width:0}
+#cubeEquation{font-size:1.35rem}
+#cubeControls{margin-bottom:14px}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
@@ -58,20 +62,22 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <input id="pySlider" type="range" min="1" max="2" value="1" step="1">
 <output id="pyResult" for="pySlider" aria-live="polite"></output>
 </section>
-<section id="squares" hidden><p id="question">¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
+<section id="squares" hidden><div id="squarePhrase" class="songLine" lang="en" aria-live="polite"></div>
+<p style="text-align:center;font-size:.9rem;margin:-10px 0 24px">Robert Smith (The Cure) · <cite lang="en"><a href="https://www.allmusic.com/song/why-cant-i-be-you-mt0007516608">Why Can’t I Be You?</a></cite> (1987)</p>
+<p id="question">¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
 <div class="modes" role="group" aria-label="Exponente y ejemplo">
 <button type="button" id="square" aria-pressed="true">n = 2</button>
 <button type="button" id="linear" aria-pressed="false">n &lt; 2</button>
 <button type="button" id="example60" aria-controls="explain60">36² + 48² = 60²</button>
 </div>
-<div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
+<div id="squareControls"><div id="sharedSides"><div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
 <div id="family">
 <label for="factor345">Proporción 3-4-5 · multiplicador k</label>
 <input id="factor345" type="range" min="1" max="50" value="1" step="1">
 <div id="ratio345" aria-live="polite"></div>
 </div>
-<svg role="img"></svg>
+</div></div><svg role="img"></svg>
 <div class="parts"><span id="blueCount">🟦 3 × 3</span><span id="corner200"></span><span id="arms200"></span></div>
 <output for="blueSide side factor345" aria-live="polite"></output>
 <div id="explain60" hidden style="text-align:center;margin-top:1em">
@@ -84,20 +90,20 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <p>Para cualquier entero positivo <i>k</i>, <strong>(3k)² + (4k)² = (5k)²</strong>. La escala cambia, la proporción permanece y el encaje es siempre exacto.</p>
 <p><strong>Conservar la cantidad de piezas no garantiza conservar la estructura.</strong></p>
 <p>Con exponentes enteros positivos, <i>n</i> &lt; 2 corresponde a <i>n</i> = 1.</p></section>
-<section id="more3" hidden><h2>3D y más · La terna 3-4-5</h2>
-<div class="powerTrack" id="powerTrack"><i></i><i></i><i></i><b></b></div>
-<div class="powerKey" id="powerKey"></div>
+<section id="more3" hidden><div id="cubePhrase" class="songLine" lang="en" aria-live="polite"></div>
+<p style="text-align:center;font-size:.9rem;margin:-10px 0 24px">Robert Smith (The Cure) · <cite lang="en"><a href="https://www.allmusic.com/song/why-cant-i-be-you-mt0007516608">Why Can’t I Be You?</a></cite> (1987)</p>
+<div id="cubeControls"></div>
 <label for="powerN">Exponente n</label>
-<input type="range" min="3" max="20" step="1" value="3" id="powerN">
-<output id="powerResult" for="powerN" aria-live="polite"></output>
+<input type="range" min="2" max="20" step="1" value="3" id="powerN">
 <div class="cubeRow">
 <svg id="cube345" viewBox="-130 -130 260 260" role="img" aria-label="Cubo de 5 por 5 por 5. Arrastra para girar o usa las flechas." tabindex="0"></svg>
-<div><h3>El cubo y la recta · n = 3</h3>
-<div class="powerTrack" aria-hidden="true"><i style="width:21.6%"></i><i style="width:51.2%"></i><i style="width:27.2%"></i></div>
-<div class="powerKey"><span>27 azules</span><span>64 amarillos</span><span>34 huecos</span></div>
-<p>3³ + 4³ = 91 de 125</p>
-<small>Arrastra el cubo para girarlo.</small></div>
-</div><h2>¿Y si cambiamos el exponente?</h2>
+<div><h3 id="cubeEquation"></h3>
+<div class="powerTrack" id="powerTrack"><i></i><i></i><i></i><b></b></div>
+<div class="powerKey" id="powerKey"></div>
+<output id="powerResult" for="powerN blueSide side" aria-live="polite"></output>
+</div></div>
+<small>Arrastra el cubo para girarlo. Cada capa ocupa la misma proporción que su tramo en la recta.</small>
+<h2>¿Y si cambiamos el exponente?</h2>
 <p>Con cuadrados, a veces encaja. El último teorema de Fermat afirma que para cualquier entero <i>n</i> mayor que 2, la igualdad <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> no tiene soluciones en enteros positivos.</p>
 </section>
 </main><script>
@@ -120,42 +126,49 @@ figure svg.linear{width:100%;aspect-ratio:6}
   by('pyResult').textContent=x+'² + '+y+'² = '+z+'²';
  }
  slider.addEventListener('input',showTriple);showTriple();
+ const cube=by('cube345');
+ let angle=.72,tilt=.53,drag=null,parts=[];
  function powers(){
-  const n=+bar.value,a=3**n,b=4**n,c=5**n,d=c-a-b,total=Math.max(c,a+b);
-  [a,b,Math.max(0,d)].forEach((v,i)=>track.children[i].style.width=100*v/total+'%');
-  track.lastElementChild.style.left=100*c/total+'%';
-  by('powerKey').innerHTML='<span>3<sup>'+n+'</sup> = '+fmt(a)+'</span><span>4<sup>'+n+'</sup> = '+fmt(b)+'</span>'+(d>0?'<span>Faltan '+fmt(d)+'</span>':'');
-  by('powerResult').textContent='n = '+n+' · '+fmt(a+b)+' de '+fmt(c)+(d<0?' · Sobran '+(-d):d===0?' · Encaje exacto':'');
+  const x=+by('blueSide').value,y=+by('side').value,z=Math.ceil(Math.sqrt(x*x+y*y)),n=+bar.value;
+  const pow=v=>BigInt(v)**BigInt(n);
+  const a=pow(x),b=pow(y),c=pow(z),d=c-a-b;
+  parts=[a,b,d].map(v=>Number(v)/Number(c));
+  parts.forEach((v,i)=>track.children[i].style.width=100*v+'%');
+  track.lastElementChild.style.left='100%';
+  by('powerKey').innerHTML=[a,b,d].map((v,i)=>'<span>'+(i===2?'Faltan ':[x,y][i]+'<sup>'+n+'</sup> = ')+fmt(v)+'</span>').join('');
+  by('powerResult').textContent=fmt(a+b)+' de '+fmt(c)+(d===0n?' · Encaje exacto':'');
+  by('cubeEquation').innerHTML=x+'<sup>'+n+'</sup> + '+y+'<sup>'+n+'</sup> '+(d===0n?'=':'≠')+' '+z+'<sup>'+n+'</sup>';
+  by('cubePhrase').textContent=d===0n?"you're simply elegant":"why can't I be you";
+  cube.setAttribute('aria-label','Proporciones en el cubo. '+by('powerResult').textContent+'. Gira con las flechas.');
+  render();
  }
- bar.addEventListener('input',powers);powers();
- const cube=by('cube345'),cells=[];
- let angle=.72,tilt=.53,drag=null,used=0;
- for(let z=0;z<5;z++)for(let y=0;y<5;y++)for(let x=0;x<5;x++){
-  const color=x>=2&&y>=2&&z>=2?'a':used++<34?'c':'b';
-  cells.push({p:[x-2,y-2,z-2],color});
- }
- const cellsByPosition=new Map(cells.map(o=>[o.p.join(','),o.color]));
  function render(){
   const co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
   const depth=[co*ct,si*ct,st];
-  const project=([x,y,z])=>[28*(si*x-co*y),28*(st*(co*x+si*y)-ct*z)].join(',');
-  const score=o=>o.p.reduce((s,v,i)=>s+v*depth[i],0);
+  const project=([x,y,z])=>[140*(si*x-co*y),140*(st*(co*x+si*y)-ct*z)].join(',');
+  const bands=[];
+  let start=-.5;
+  parts.forEach((h,i)=>{
+   if(h>0)bands.push({lo:start,hi:start+h,i});
+   start+=h;
+  });
+  if(st<0)bands.reverse();
   let html='';
-  for(const {p,color} of cells.sort((a,b)=>score(a)-score(b))){
+  for(const {lo,hi,i} of bands){
+   const limits=[[-.5,.5],[-.5,.5],[lo,hi]];
    for(let axis=0;axis<3;axis++){
-    const sign=Math.sign(depth[axis]);
-    if(p[axis]!==sign*2){
-     const neighbor=cellsByPosition.get(p.map((v,i)=>v+(i===axis?sign:0)).join(','));
-     if(neighbor!=='c')continue;
-    }
-    const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{
-     const t=p.slice();t[axis]+=sign*.5;t[(axis+1)%3]+=u*.5;t[(axis+2)%3]+=v*.5;return project(t);
+    if(axis===2&&i===(st>0?0:1))continue;
+    const points=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>{
+     const t=[],j=(axis+1)%3,k=(axis+2)%3;
+     t[axis]=limits[axis][depth[axis]>0?1:0];t[j]=limits[j][u];t[k]=limits[k][v];return project(t);
     }).join(' ');
-    html+='<polygon points="'+points+'" fill="var(--'+color+')" fill-opacity="'+(color==='c'?.16:1)+'" stroke="var(--ink)" stroke-opacity=".38" stroke-width=".7" style="filter:brightness('+[.84,.96,1.08][axis]+')"/>';
+    html+='<polygon points="'+points+'" fill="var(--'+['a','b','c'][i]+')" fill-opacity="'+(i===2?.22:1)+'" stroke="var(--ink)" stroke-opacity=".32" stroke-width=".65" style="filter:brightness('+[.84,.96,1.08][axis]+')"/>';
    }
   }
   cube.innerHTML=html;
  }
+ bar.addEventListener('input',powers);
+ for(const id of ['blueSide','side'])by(id).addEventListener('input',()=>{if(page===2)powers()});
  cube.onpointerdown=e=>{cube.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
  cube.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.012));render()}};
  cube.onlostpointercapture=()=>drag=null;
@@ -172,12 +185,14 @@ figure svg.linear{width:100%;aspect-ratio:6}
     for(const id of ['blueSide','side'])by(id).dispatchEvent(new Event('input',{bubbles:true}));
    }
   }
+  if(to===2)by('square').click();
+  by(to===2?'cubeControls':'squareControls').append(by('sharedSides'));
   page=to;
   pages.forEach((id,i)=>by(id).hidden=i!==page);
   by('stepName').textContent=(page+1)+' de 3 · '+names[page];
   by('prevStep').disabled=page===0;
   by('nextStep').disabled=page===2;
-  if(page===2)render();
+  if(page===2)powers();
  }
  by('prevStep').onclick=()=>go(page-1);
  by('nextStep').onclick=()=>go(page+1);
@@ -185,7 +200,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 </script>
 <script>
 (()=>{
-const root=document.querySelector('main figure'),q=s=>root.querySelector(s),blue=q('#blueSide'),bar=q('#side'),svg=q('svg');
+const root=document.querySelector('main figure'),q=s=>root.querySelector(s)||document.getElementById('sharedSides').querySelector(s),blue=q('#blueSide'),bar=q('#side'),svg=q('svg');
 const question=document.getElementById('question'),original=question.textContent;
 let line=false;
 function mode(active){
@@ -229,6 +244,7 @@ function draw(){
  q('#explain60').hidden=line||x!==36||y!==48;
  const a=Math.ceil(r/2),b=r-a,g=n*n-x*x-y*y;
 
+ document.getElementById('squarePhrase').textContent=line||g===0?"you're simply elegant":"why can't I be you";
  svg.setAttribute('viewBox','0 0 '+n+' '+n);
  let html='';
  function block(x,y,w,h,c){if(w&&h)html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="var(--'+c+')"/>'}
