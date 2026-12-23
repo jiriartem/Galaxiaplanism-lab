@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cálculo adimensional · Galaxiaplanismo Lab</title>
+<meta name="description" content="Calcula distancias en dos, tres o más dimensiones colocando las aportaciones de cada coordenada sobre una recta.">
+<link rel="stylesheet" href="../style/navigation.css?v=recta1">
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--panel:#f6f7f9;--line:#8885}
+@media(prefers-color-scheme:dark){:root{--panel:#25282e}}
+body{max-width:860px;margin:auto;padding:clamp(14px,4vw,36px);font:16px/1.55 system-ui}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.04em;margin:.6em 0 0}
+p{margin:.5em 0 1em}h2{font-size:1.2rem}a{color:inherit}
+section{padding:clamp(14px,3vw,26px);background:var(--panel);border:1px solid var(--line);border-radius:16px;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--line);background:Canvas;border-radius:12px;padding:8px 13px;min-height:44px;box-sizing:border-box;max-width:100%}
+button,select{cursor:pointer}button[aria-pressed=true]{background:CanvasText;color:Canvas}
+select{margin-left:auto}label{display:block;font-weight:600;margin:16px 0 5px}
+input{width:100%}small{opacity:.82}
+#axis{display:flex;height:30px;margin:8px 0;background:var(--line)}
+#axis span{box-shadow:inset -1px 0 var(--panel)}
+.ends{display:flex;justify-content:space-between;margin-top:22px}
+#key{display:flex;flex-wrap:wrap;gap:6px 16px}
+#key span:before{content:'';display:inline-block;width:.8em;height:.8em;background:var(--tone);border-radius:3px;margin-right:6px}
+#math,output{text-align:center;overflow-wrap:anywhere;display:block}
+#math{margin-top:22px}output{font-size:1.3rem;font-weight:600}
+@media(max-width:540px){select{width:100%}}
+</style></head>
+<body><main>
+<h1>Cálculo adimensional</h1>
+<p>¿Cuántas dimensiones necesitas dibujar para calcular una distancia? Probemos con una sola recta.</p>
+<section aria-label="Distancia al origen">
+<div class="row"><button data-point="3 4">2D</button><button data-point="3 4 12">3D</button><button data-point="3 4 12 84">4D</button>
+<select aria-label="Regla de distancia" id="rule"><option value="2">Euclídea · p = 2</option><option value="1">Manhattan · p = 1</option><option value="3">Cúbica · p = 3</option><option value="max">Máximo · p = ∞</option></select></div>
+<label for="coords">Coordenadas del punto</label>
+<input id="coords" value="3 4" autocomplete="off" aria-describedby="hint">
+<small id="hint">Separa las coordenadas con espacios. Puedes añadir más o usar valores negativos.</small>
+<div id="error" role="alert"></div>
+<div id="result">
+<div class="ends"><span>0</span><span id="end"></span></div>
+<div id="axis" aria-hidden="true"></div>
+<div id="key"></div>
+<div id="math"></div>
+<output for="coords rule" id="distance" aria-live="polite"></output>
+</div></section>
+<h2>De la recta a cualquier dimensión</h2>
+<p>En 2D, los cuadrados de 3 y 4 ocupan dos tramos de 9 y 16. La marca final es 25. Su raíz cuadrada nos da la distancia al origen, 5.</p>
+<p>Al añadir 12, la marca avanza de 25 a 169 y la distancia pasa de 5 a 13. Con una cuarta coordenada, 84, llegamos a 7225 y la distancia es 85.</p>
+<p>En cualquier número finito de dimensiones podemos repetir la misma operación. Para la distancia euclídea, cada coordenada aporta su cuadrado y al final extraemos la raíz cuadrada de la suma.</p>
+<details><summary>¿Qué cambia al elegir otra regla?</summary>
+<p>Con Manhattan sumamos las magnitudes de las coordenadas. Con p = 3 sumamos sus cubos en valor absoluto y extraemos la raíz cúbica. Con la norma del máximo conservamos solo la mayor magnitud.</p></details>
+<p>Aquí «adimensional» alude a usar una sola recta para el cálculo. La distancia conserva las unidades de las coordenadas. ¿Podrías recuperar los signos originales a partir de las marcas?</p>
+<a href="../fermat/">Volver a la recta de Fermat →</a>
+</main><script>
+(()=>{
+const id=x=>document.getElementById(x),field=id('coords'),rule=id('rule'),buttons=document.querySelectorAll('button[data-point]');
+const fmt=n=>n.toLocaleString('es-ES',{maximumSignificantDigits:9});
+function draw(){
+ const parts=field.value.trim().split(/\s+/),v=parts.map(t=>Number(t.replace(',','.')));
+ const invalid=parts.some((t,i)=>!/^[-+]?(?:\d+[.,]?\d*|[.,]\d+)$/.test(t)||!Number.isFinite(v[i]));
+ const max=rule.value==='max',p=max?1:Number(rule.value),terms=v.map(x=>Math.abs(x)**p);
+ const total=max?terms.reduce((a,b)=>Math.max(a,b),0):terms.reduce((a,b)=>a+b,0);
+ const bad=invalid||!Number.isFinite(total);
+ id('error').textContent=bad?'Introduce números separados por espacios dentro del rango de cálculo.':'';
+ id('result').hidden=bad;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(!bad&&b.dataset.point===v.join(' '))));
+ if(bad)return;
+ const root=p===2?Math.sqrt(total):p===3?Math.cbrt(total):total;
+ const palette=['#3686dc','#ecad26','#19a08c','#ab70d5','#d25c79'];
+ const selected=terms.indexOf(total);
+ id('axis').innerHTML=terms.map((n,i)=>'<span style="background:'+palette[i%5]+';width:'+(total===0?0:max?(i===selected?100:0):n/total*100)+'%"></span>').join('');
+ id('key').innerHTML=terms.map((n,i)=>'<span style="--tone:'+palette[i%5]+'">'+(i+1)+' · |'+fmt(v[i])+'|'+(['','','²','³'][p])+' = '+fmt(n)+'</span>').join('');
+ id('end').textContent=fmt(total);
+ id('math').textContent=max?'máx('+terms.map(fmt).join(' · ')+')':terms.map(fmt).join(' + ')+(terms.length>1?' = '+fmt(total):'');
+ id('distance').textContent='Distancia al origen · '+(p===1?'':(p===2?'√':'∛')+fmt(total)+(Number.isInteger(root)?' = ':' ≈ '))+fmt(root);
+}
+buttons.forEach(b=>b.onclick=()=>{field.value=b.dataset.point;draw()});
+field.oninput=rule.onchange=draw;draw();
+})();
+</script><script defer src="../lib/navigation.js?v=recta1"></script></body></html>
