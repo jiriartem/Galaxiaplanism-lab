@@ -6,13 +6,17 @@
 .lab-links .lab-icon{width:21px;height:21px}
 :root{--ink:CanvasText} @media(prefers-color-scheme:light){body{--panel:#f6f7f9}} @media(prefers-color-scheme:dark){body{--panel:#25282e}}
 :root{color-scheme:light dark;--line:#8885;--panel:#8881}body{max-width:820px;margin:auto;padding:clamp(16px,4vw,36px);font:16px/1.55 system-ui}a{color:inherit}nav{font-size:.9rem}h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.04em;margin:.65em 0 .2em}p{margin:.5em 0 1em}figure{margin:1.3em 0;padding:clamp(12px,3vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:16px}figure svg{display:block;width:100%;margin:1em auto}text{fill:currentColor;font:600 19px system-ui}label{display:block;font-weight:600}input{width:100%;min-width:0;height:32px;accent-color:#ce9116;cursor:pointer}output{display:block;text-align:center}main p strong{font-size:1.14em}h2{font-size:1.15em;margin-bottom:0}small{display:block;text-align:center}
+figure{--blue:#3484df;--orange:#ef7925;--yellow:#f6cb38;--muted:#92979d55;--background:var(--panel);font-variant-numeric:tabular-nums}
+figure svg{width:min(100%,390px);aspect-ratio:1}
+.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:8px}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
 <p>¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
-<label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="8" value="4" step="1">
-<svg viewBox="0 0 610 242" role="img" aria-label="Dos cuadrados de piezas azules y amarillas y su suma en una cuadrícula"></svg>
+<label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1">
+<svg role="img"></svg>
+<div class="parts"><span>🟦 3 × 3</span><span id="corner200"></span><span id="arms200"></span></div>
 <output for="side" aria-live="polite"></output>
 <figcaption style="text-align:center;margin-top:1em;font-style:italic">El algoritmo que dibuja esto es la solución, pero no necesitas verlo para comprender.</figcaption>
 </figure>
@@ -21,24 +25,28 @@
 <p>Con cuadrados, a veces encaja. El último teorema de Fermat afirma que para cualquier entero <i>n</i> mayor que 2, la igualdad <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> no tiene soluciones en enteros positivos.</p>
 <p>El dibujo explora el caso <i>n</i> = 2.</p></main>
 <script>
-const slider=document.querySelector('input'), svg=document.querySelector('figure svg');
+(()=>{
+const root=document.querySelector('main figure'),q=s=>root.querySelector(s),bar=q('#side'),svg=q('svg');
 function draw(){
- const y=Number(slider.value), total=9+y*y, z=Math.ceil(Math.sqrt(total)), gaps=z*z-total;
- const unit=Math.min(36,196/z);
+ const y=+bar.value,n=Math.ceil(Math.sqrt(9+y*y)),k=n-3,r=y*y-k*k;
+ const a=Math.ceil(r/2),b=r-a,g=n*n-9-y*y;
 
- let markup='';
- function label(x,y,t){markup+='<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'}
- function grid(center,n,blue,count,title){
-  for(let i=0;i<n*n;i++){
-   const x=center+(i%n-n/2)*unit+1.4, top=202-(1+Math.floor(i/n))*unit+1.4;
-   const style=i>=count?'fill="none" stroke="currentColor" stroke-opacity=".48" stroke-dasharray="4 3"':'fill="'+(i<blue?'#3484df':'#efb42c')+'"';
-   markup+='<rect x="'+x+'" y="'+top+'" width="'+(unit-2.8)+'" height="'+(unit-2.8)+'" rx="3" '+style+'/>';
-  }
-  label(center,232,title)
- }
- grid(60,3,9,9,'3²');label(137,232,'+');grid(254,y,0,y*y,y+'²');label(378,232,'=');grid(500,z,9,total,total+' piezas');
- svg.innerHTML=markup;
- document.querySelector('output').textContent=gaps?'Entre '+(z-1)+'² y '+z+'². '+(gaps===1?'Falta 1 pieza':'Faltan '+gaps+' piezas')+' para completar el cuadrado de '+z+' × '+z+'.':'¡Encaja! 3² + '+y+'² = '+z+'². Las '+total+' piezas forman un cuadrado de '+z+' × '+z+'.';
+ svg.setAttribute('viewBox','0 0 '+n+' '+n);
+ let html='';
+ function block(x,y,w,h,c){if(w&&h)html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="var(--'+c+')"/>'}
+ block(0,0,n,n,'muted');block(0,0,3,3,'blue');block(3,3,k,k,'orange');
+ block(3,0,k,Math.floor(a/k),'yellow');block(3,Math.floor(a/k),a%k,1,'yellow');
+ block(0,3,Math.floor(b/k),k,'yellow');block(Math.floor(b/k),3,1,b%k,'yellow');
+ let lines='';
+ for(let i=0;i<=n;i++)lines+='M'+i+' 0V'+n+'M0 '+i+'H'+n;
+ svg.innerHTML=html+'<path d="'+lines+'" stroke="var(--background)" stroke-width="'+Math.min(.055,n/650)+'" opacity="'+(n>75?.3:.9)+'"/>';
+ q('#corner200').textContent='🟧 '+k+' × '+k;
+ q('#arms200').textContent='🟨 Laterales · '+a+' + '+b;
+ const msg=n+' × '+n+' · '+(9+y*y)+' piezas · '+(g?g+' huecos':'Encaje exacto');
+ q('output').textContent=msg;svg.setAttribute('aria-label',msg);
 }
-slider.addEventListener('input',draw);draw();
+
+bar.addEventListener('input',draw);
+draw();
+})();
 </script><script defer src="../lib/navigation.js?v=fermat1"></script></html>
