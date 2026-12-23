@@ -23,18 +23,32 @@ input{width:100%}small{opacity:.82}
 #math,output{text-align:center;overflow-wrap:anywhere;display:block}
 #math{margin-top:22px}output{font-size:1.3rem;font-weight:600}
 @media(max-width:540px){select{width:100%}}
+.scene{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:14px}
+#space{width:100%;touch-action:none;cursor:grab}#space:active{cursor:grabbing}
+#times{display:flex;height:24px;margin:12px 0;background:#199785;border-radius:6px}
+#outward{background:#4088de;border-right:3px solid CanvasText;border-radius:6px 0 0 6px;box-sizing:border-box}
+#epsilon{width:100%;padding:0}
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.legs>div{border-left:4px solid #4088de;padding-left:9px}
+.legs>div+div{border-color:#199785}
+.fixed{text-align:center;border-block:1px solid var(--line);padding:10px}
+#half{display:block;margin:auto}#math,#distance{overflow-wrap:anywhere}
+@media(max-width:580px){.scene{grid-template-columns:1fr}#space{max-width:320px;margin:auto}}
 </style></head>
 <body><main>
 <h1>Más dimensiones, una sola recta</h1>
 <p>¿Cómo añadir una dimensión sin tener que empezar de nuevo? Elige una regla para llevar la cuenta con una marca en la recta y actualizarla con cada coordenada.</p>
-<section aria-label="Distancia al origen">
+<p><a href="#luz">Ir al experimento de la luz ↓</a></p><section aria-label="Distancia al origen">
 <div class="row"><button data-point="3 4">2D</button><button data-point="3 4 12">3D</button><button data-point="3 4 12 84">4D</button>
 <select aria-label="Regla de distancia" id="rule"><option value="2">Euclídea · p = 2</option><option value="1">Manhattan · p = 1</option><option value="3">Cúbica · p = 3</option><option value="max">Máximo · p = ∞</option></select></div>
 <label for="coords">Coordenadas del punto</label>
-<input id="coords" value="3 4" autocomplete="off" aria-describedby="hint">
+<input id="coords" value="3 4 12" autocomplete="off" aria-describedby="hint">
 <small id="hint">Separa las coordenadas con espacios. Puedes añadir más o usar valores negativos.</small>
 <div id="error" role="alert"></div>
-<div id="result">
+<div id="result"><div class="scene">
+<canvas width="720" height="640" id="space" role="img" aria-label="Superficie de igual distancia. Arrastra para girar o usa las flechas." tabindex="0"></canvas>
+<div><b id="shape"></b><p id="method"></p><small id="focus"></small><small>Arrastra la figura para girarla.</small></div>
+</div>
 <div class="ends"><span>0</span><span id="end"></span></div>
 <div id="axis" aria-hidden="true"></div>
 <div id="key"></div>
@@ -49,11 +63,91 @@ input{width:100%}small{opacity:.82}
 <details><summary>¿Qué cambia al elegir otra regla?</summary>
 <p>Con Manhattan sumamos las magnitudes de las coordenadas. Con p = 3 sumamos sus cubos en valor absoluto y extraemos la raíz cúbica. Con la norma del máximo conservamos solo la mayor magnitud.</p></details>
 <p>Si solo conservas la última marca, ¿podrías reconstruir las coordenadas originales?</p>
-<a href="../fermat/">Volver a la recta de Fermat →</a>
+<h2 id="luz">¿En qué instante llegó la luz al espejo?</h2>
+<p>Imagina un pulso que sale de A, se refleja en B y vuelve a A. El reloj de A marca 0 al salir y 2 microsegundos al volver. ¿Dónde pondrías la marca de B?</p>
+<section aria-label="Sincronización de relojes">
+<div class="ends"><b>A · Emisión</b><b>A · Regreso</b></div>
+<div class="ends" style="margin:0"><span>0 µs</span><span>2 µs</span></div>
+<div id="times"><span id="outward"></span><span></span></div>
+<output id="eventB"></output>
+<label for="epsilon">Porcentaje del tiempo asignado a la ida</label>
+<input id="epsilon" type="range" min="10" max="90" value="50" step="1">
+<div class="legs"><div><b>Ida · A → B</b><div id="there"></div></div><div><b>Vuelta · B → A</b><div id="back"></div></div></div>
+<p class="fixed">Tiempo medido en A · 2 µs<br>Velocidad de ida y vuelta · c</p>
+<button id="half">Sincronización de Einstein · 50 %</button>
+</section>
+<h2>¿Qué hemos dado por supuesto?</h2>
+<p><b>El montaje.</b> Suponemos vacío, una separación conocida de 299,792458 m, A y B en reposo relativo en un sistema inercial y una reflexión sin demora. En un montaje real habría que calibrar los retardos de emisión, reflexión y detección.</p>
+<p><b>Los relojes.</b> Para restar una lectura de B y otra de A necesitamos conocer cómo marchan ambos relojes y cómo se han sincronizado. Un desfase entre ellos se sumaría al tiempo de ida y se restaría del de vuelta.</p>
+<p><b>La marca central.</b> La sincronización de Einstein asigna a la reflexión el instante medio. Si usamos esa asignación para obtener tiempos iguales y luego los presentamos como prueba independiente de la igualdad, el razonamiento es circular.</p>
+<p>La barra cambia la hora que asignamos al suceso en B. Las velocidades de cada tramo son velocidades de coordenadas. Incluso si una supera c con otro reparto, el experimento físico sigue siendo el mismo.</p>
+<p><strong>La última marca basta para conocer el total. ¿Qué dato adicional justifica colocar la marca intermedia?</strong></p>
+<small><a href="https://plato.stanford.edu/entries/spacetime-convensimul/">Stanford · Simultaneidad y sincronización</a> · <a href="https://www.bipm.org/en/si-base-units/metre">BIPM · El metro y la velocidad de la luz</a></small><hr><a href="../fermat/">Volver a la recta de Fermat →</a>
 </main><script>
 (()=>{
 const id=x=>document.getElementById(x),field=id('coords'),rule=id('rule'),buttons=document.querySelectorAll('button[data-point]');
 const fmt=n=>n.toLocaleString('es-ES',{maximumSignificantDigits:9});
+function clock(){
+ const e=+id('epsilon').value/100;
+ id('outward').style.width=e*100+'%';
+ id('eventB').textContent='B · Reflexión asignada a '+fmt(2*e)+' µs';
+ const leg=t=>fmt(2*t)+' µs · '+(1/(2*t)).toLocaleString('es-ES',{maximumFractionDigits:3})+' c';
+ id('there').textContent=leg(e);id('back').textContent=leg(1-e);
+}
+id('epsilon').oninput=clock;
+id('half').onclick=()=>{id('epsilon').value=50;id('epsilon').dispatchEvent(new Event('input',{bubbles:true}))};clock();
+let yaw=.82,pitch=.36,drag=null,coords=[];
+const canvas=id('space'),ctx=canvas.getContext('2d');
+function plot(){
+ const a=coords.slice(0,3);while(a.length<3)a.push(0);
+ const m=rule.value==='max',p=m?1:+rule.value;
+ const norm=w=>{const t=w.reduce((s,n)=>m?Math.max(s,Math.abs(n)):s+Math.abs(n)**p,0);return p===3?Math.cbrt(t):p===2?Math.sqrt(t):t};
+ const radius=norm(a),ink=getComputedStyle(canvas).color;
+ const info={
+ '1':['Octaedro','Suma los tres desplazamientos de color. La ruta sigue los ejes.'],
+ '2':['Esfera','Mide el segmento recto de O a P. Los tres tramos de color indican las coordenadas.'],
+ '3':['Superficie cúbica redondeada','Eleva cada magnitud al cubo, suma y extrae la raíz cúbica. Las componentes grandes pesan más que en la regla euclídea.'],
+ 'max':['Cubo','La longitud del tramo de color más largo determina la distancia.']
+ }[rule.value];
+ id('shape').textContent=radius?info[0]+' · '+fmt(radius):'P coincide con O';
+ id('method').textContent=info[1];
+ id('focus').textContent=(coords.length>3?'Vista limitada a las tres primeras coordenadas. La recta incluye todas. ':'')+(radius?'Cada punto de la superficie está a la misma distancia de O que P según esta regla. ':'');
+ const co=Math.cos(yaw),si=Math.sin(yaw),ct=Math.cos(pitch),st=Math.sin(pitch);
+ const proj=([x,y,z])=>[180+84*(si*x-co*y),160+84*(st*(co*x+si*y)-ct*z),ct*(co*x+si*y)+st*z];
+ ctx.clearRect(0,0,720,640);ctx.setTransform(2,0,0,2,0,0);
+ function path(points,color,width,fill){
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ const faces=[];
+ if(radius)for(let k=0;k<3;k++)for(let sign of [-1,1]){
+ const point=(i,j)=>{let v=[0,0,0];v[k]=sign;v[(k+1)%3]=i/4;v[(k+2)%3]=j/4;const r=norm(v);return proj(v.map(t=>t/r))};
+ for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){
+ const q=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)];
+ faces.push({q,d:q.reduce((s,t)=>s+t[2]/4,0)})
+ }}
+ for(const {q,d} of faces.sort((a,b)=>a.d-b.d))path(q,'rgba(38,142,175,'+(d>0?.46:.12)+')',.65,'rgba(39,155,183,.065)');
+ const origin=proj([0,0,0]),v=[0,0,0];
+ ctx.font='bold 14px system-ui';ctx.fillStyle=ink;
+ for(let k=0;k<3;k++){
+ const axis=[0,0,0];axis[k]=1.57;
+ const tip=proj(axis);ctx.globalAlpha=.52;path([proj(axis.map(n=>-n)),tip],ink,1);ctx.globalAlpha=1;
+ ctx.fillText('xyz'[k],tip[0]+4,tip[1]);
+ }
+ if(radius)for(let k=0;k<3;k++){
+ const prev=proj(v);v[k]=a[k]/radius;
+ path([prev,proj(v)],['#3686dc','#ecad26','#19a08c'][k],3.5);
+ }
+ const end=proj(v);ctx.setLineDash([4,3]);path([origin,end],ink,1.6);ctx.setLineDash([]);
+ for(const [t,name] of [[origin,'O'],[end,'P']]){
+ ctx.beginPath();ctx.arc(t[0],t[1],3.6,0,Math.PI*2);ctx.fill();ctx.fillText(name,t[0]+6,t[1]-6)
+ }
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=drag[3]+(e.clientY-drag[1])*.012;plot()}};
+canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.18:e.key==='ArrowRight'?.18:0;pitch+=e.key==='ArrowUp'?.18:e.key==='ArrowDown'?-.18:0;plot()}};
 function draw(){
  const parts=field.value.trim().split(/\s+/),v=parts.map(t=>Number(t.replace(',','.')));
  const invalid=parts.some((t,i)=>!/^[-+]?(?:\d+[.,]?\d*|[.,]\d+)$/.test(t)||!Number.isFinite(v[i]));
@@ -63,7 +157,7 @@ function draw(){
  id('error').textContent=bad?'Introduce números separados por espacios dentro del rango de cálculo.':'';
  id('result').hidden=bad;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(!bad&&b.dataset.point===v.join(' '))));
- if(bad)return;
+ if(bad)return;coords=v;plot();
  const root=p===2?Math.sqrt(total):p===3?Math.cbrt(total):total;
  const palette=['#3686dc','#ecad26','#19a08c','#ab70d5','#d25c79'];
  const selected=terms.indexOf(total);
