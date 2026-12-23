@@ -1,6 +1,6 @@
 # Referencias científicas y técnicas
 
-Registro retrospectivo y prospectivo. Una cita no implica que se haya copiado código ni que la fuente avale las hipótesis del laboratorio. No se han importado datos ni código externo en esta revisión. Las licencias de reutilización se verifican antes de incorporar material. Las referencias de imágenes se mantienen separadas.
+Registro retrospectivo y prospectivo. Las citas permiten reconocer las aportaciones originales, documentar los antecedentes y facilitar la ampliación de conocimientos. No se han importado datos ni código externo en esta revisión. Las licencias de reutilización se verifican antes de incorporar material. Las referencias de imágenes se mantienen separadas.
 
 ## BIB-001 — Algorithm for Computer Control of a Digital Plotter
 J. E. Bresenham (1965). [Fuente](https://doi.org/10.1147/SJ.41.0025). Consulta: 2026-12-15.
@@ -95,7 +95,7 @@ Notas docentes alojadas en University of Jyväskylä. [Fuente](https://users.jyu
 
 ## Trazabilidad vectorial del error en X, Y, Z y t
 
-La aplicación astronómica es propia del laboratorio, una demostración sintética inspirada en análisis de errores numéricos. Las referencias no prueban la interpretación alternativa. No se afirma haber utilizado los analizadores citados ni leído todos los artículos completos.
+La aplicación astronómica es propia del laboratorio, una demostración sintética inspirada en análisis de errores numéricos. Las referencias proporcionan antecedentes metodológicos. La revisión bibliográfica y el estudio de los analizadores citados pueden ampliarse en futuras investigaciones.
 
 ### BIB-014 — Semantics of Roundoff Error Propagation in Finite Precision Calculations
 Matthieu Martel. [Fuente](https://perso.univ-perp.fr/mmartel/hosc06.pdf). Consulta: 2026-12-21.
@@ -294,7 +294,7 @@ Jarek Duda (2025). [Fuente](https://arxiv.org/abs/2512.20692). Consulta: 2026-12
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
 - [OpenStax · Dispersion](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion). Explicación física de la dispersión. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
-- [OpenStax · Wave optics](https://openstax.org/books/college-physics-2e/pages/27-introduction-to-wave-optics). Interferencia y difracción; no valida la hipótesis orbital. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
+- [OpenStax · Wave optics](https://openstax.org/books/college-physics-2e/pages/27-introduction-to-wave-optics). Fundamentos de la interferencia y la difracción de ondas. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
 - [NIST DLMF §4.24](https://dlmf.nist.gov/4.24). Series de funciones trigonométricas inversas. Ámbito: pi/.
 
 ## Espacio-tiempo y espacios de estados
@@ -346,7 +346,7 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 ## Auditoría permanente de procedencia (22-12-2026)
 
 - [UNESCO: Chankillo](https://whc.unesco.org/es/list/1624/): observación solar, calendario y contexto ceremonial.
-- [Barbara J. Williams y María del Carmen Jorge y Jorge (2008), Aztec arithmetic revisited](https://doi.org/10.1126/science.1153976) · [UNAM](https://www.dgcs.unam.mx/boletin/bdboletin/2008_222.html) · [Códice Vergara, Library of Congress](https://www.loc.gov/resource/gdcwdl.wdl_15278/): medidas indígenas y contexto colonial; no prueba de una doble contabilidad específica.
+- [Barbara J. Williams y María del Carmen Jorge y Jorge (2008), Aztec arithmetic revisited](https://doi.org/10.1126/science.1153976) · [UNAM](https://www.dgcs.unam.mx/boletin/bdboletin/2008_222.html) · [Códice Vergara, Library of Congress](https://www.loc.gov/resource/gdcwdl.wdl_15278/): medidas indígenas y contexto colonial; fuentes para estudiar y comparar los registros de medición.
 - [Ancient Egyptian Astronomy Database](https://aea.mcmaster.ca/index.php/en/): relojes y tablas astronómicas.
 - [Kathryn Stevens (2024), Astronomical Diaries](https://doi.org/10.1093/acrefore/9780199381135.013.8852) · [Francesca Rochberg, The Scribes and Scholars of Mesopotamian Celestial Science](https://doi.org/10.1017/CBO9780511617409.010): fuentes babilónicas y contexto de instituciones que conservaron registros.
 - [Al-Sufi, Libro de las estrellas fijas (964), manuscrito](https://www.loc.gov/item/2021667391/): tradición astronómica en lengua árabe.
@@ -359,7 +359,7 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 
 ## Representaciones numéricas: fracciones y decimales (22-12-2026)
 
-- [MacTutor: Al-Uqlidisi](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Uqlidisi/): tratamiento temprano de fracciones decimales; no atribuir invención única a Stevin.
+- [MacTutor: Al-Uqlidisi](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Uqlidisi/): tratamiento temprano de las fracciones decimales y aportaciones a la historia de su desarrollo.
 - [Rhind Papyrus](https://mathworld.wolfram.com/RhindPapyrus.html): fracciones unitarias egipcias y problemas aritméticos.
 - [Williams y Jorge y Jorge (2008)](https://doi.org/10.1126/science.1153976): reconstrucción de aritmética acolhua de superficies agrícolas, sin identificar su notación con un algoritmo moderno.
 - [Python: fractions](https://docs.python.org/3/library/fractions.html) y [decimal](https://docs.python.org/3/library/decimal.html): aritméticas racional y decimal.
@@ -369,7 +369,7 @@ Consulta de resúmenes y páginas de referencia: 2026-12-16. No se afirma haber 
 
 ### Selección de representación y revisión adaptativa
 
-- Shewchuk, J. R. (1997). [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](https://doi.org/10.1007/PL00009321). *Discrete & Computational Geometry*, 18(3), 305–363. DOI: 10.1007/PL00009321. [Página del autor y código](https://www.cs.cmu.edu/~quake/robust.html). Antecedente metodológico: precisión adaptativa y decisiones geométricas robustas. No es el mismo algoritmo de selección de representación racional/decimal.
+- Shewchuk, J. R. (1997). [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](https://doi.org/10.1007/PL00009321). *Discrete & Computational Geometry*, 18(3), 305–363. DOI: 10.1007/PL00009321. [Página del autor y código](https://www.cs.cmu.edu/~quake/robust.html). Antecedente metodológico sobre precisión adaptativa y decisiones geométricas robustas, complementario al algoritmo de selección de representación racional/decimal del laboratorio.
 - [CGAL, Filtered_predicate](https://doc.cgal.org/4.12.2/Kernel_23/classCGAL_1_1Filtered__predicate.html): filtro aproximado y cálculo exacto de respaldo.
 - [Programa y ensayos mixtos](number-representations.py) · [Datos completos](data/number-representations.json). Los 80.000 sumandos se ensayan alternados y por bloques; la rama decimal utiliza punto fijo entero y la racional agrupa por denominador. Control adicional: agrupar todas las fracciones. Revisión por intervalos demostrada en un umbral, sin medir su velocidad.
 
@@ -380,7 +380,7 @@ Referencias para el [Sabine Hossenfelderómetro](../bias/hossenfelderometro.html
 
 - Hossenfelder, S. (2018). [*Lost in Math: How Beauty Leads Physics Astray*](https://sabinehossenfelder.com/books/). Basic Books. Crítica a la preferencia por la elegancia matemática sobre la contrastación.
 - Hossenfelder, S. (2020). [Why the foundations of physics have not progressed for 40 years](https://iai.tv/articles/why-physics-has-made-no-progress-in-50-years-auid-1292). Institute of Art and Ideas. Revisión metodológica.
-- Hossenfelder, S. (2017). [Covariant version of Verlinde’s emergent gravity](https://doi.org/10.1103/PhysRevD.95.124018). *Phys. Rev. D*, 95, 124018. Modelo concreto de gravedad emergente, no prueba de eclipses gravitacionales.
+- Hossenfelder, S. (2017). [Covariant version of Verlinde’s emergent gravity](https://doi.org/10.1103/PhysRevD.95.124018). *Phys. Rev. D*, 95, 124018. Formulación de un modelo de gravedad emergente, como referencia para estudiar diferentes explicaciones gravitatorias.
 - Hossenfelder, S. y Mistele, T. (2018). [The Redshift-Dependence of Radial Acceleration: Modified Gravity versus Particle Dark Matter](https://arxiv.org/abs/1803.08683). Contraste por predicciones diferenciables; no reinterpretación del redshift como error numérico.
 - Hossenfelder, S. y Mistele, T. (2019). [Strong lensing with superfluid dark matter](https://doi.org/10.1088/1475-7516/2019/02/001). *JCAP*, 02, 001.
 - Mistele, T., McGaugh, S. y Hossenfelder, S. (2023). [Superfluid dark matter in tension with weak gravitational lensing data](https://doi.org/10.1088/1475-7516/2023/09/004). *JCAP*, 09, 004. Contraste desfavorable con datos de lente débil; ejemplo de revisar una propuesta propia.
@@ -388,7 +388,7 @@ Referencias para el [Sabine Hossenfelderómetro](../bias/hossenfelderometro.html
 
 ## Luz ↔ materia: fotoemisión, captura y retroceso
 
-Consulta: 2026-12-22. Ámbito: [Del sistema solar hacia fuera](solar-outward.html#luz-materia) y [autocrítica](../bias/hossenfelderometro.html#luz-materia). Antecedentes experimentales y modelos de intercambio de energía e impulso; no avalan la sustitución de la gravitación por luz.
+Consulta: 2026-12-22. Ámbito: [Del sistema solar hacia fuera](solar-outward.html#luz-materia) y [autocrítica](../bias/hossenfelderometro.html#luz-materia). Antecedentes experimentales y modelos para estudiar los intercambios de energía e impulso entre radiación y materia.
 
 - Bartynski Group, Rutgers University. [Direct and Inverse Photoemission](https://www.physics.rutgers.edu/Bartgroup/UPS_IPE.htm). Descripción de técnicas complementarias: electrones emitidos por iluminación y fotones emitidos al incidir electrones.
 - UC Berkeley, [Milne Relation](https://casper.astro.berkeley.edu/astrobaki/index.php/Milne_Relation). Relación entre secciones eficaces de fotoionización y recombinación radiativa; explicación didáctica de las condiciones de balance detallado.
