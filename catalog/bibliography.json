@@ -6,7 +6,7 @@
     "url": "https://doi.org/10.1147/SJ.41.0025",
     "relation": "fundamento",
     "scope": "lib/bresenham.js; players/",
-    "note": "Rasterización; no ley de propagación.",
+    "note": "Fundamentos de la rasterización y la representación discreta de trayectorias.",
     "accessed": "2026-12-15",
     "reuseLicense": null
   },
@@ -17,7 +17,7 @@
     "url": "https://doi.org/10.1073/pnas.36.1.48",
     "relation": "fundamento",
     "scope": "lib/nash.js; players/",
-    "note": "Equilibrio estratégico; no estabilidad orbital.",
+    "note": "Fundamentos del equilibrio estratégico entre múltiples actores.",
     "accessed": "2026-12-15",
     "reuseLicense": null
   },
@@ -127,7 +127,7 @@
     "url": "https://nhigham.com/2020/03/25/what-is-backward-error/",
     "relation": "consulta metodológica",
     "scope": "euclid/; lib/inverse-geometry.js",
-    "note": "Análisis del error hacia atrás; la demo no implementa un análisis general.",
+    "note": "Fundamentos del análisis del error hacia atrás, como herramienta para estudiar la precisión numérica.",
     "accessed": "2026-12-21",
     "reuseLicense": null
   },
@@ -204,7 +204,7 @@
     "url": "https://doi.org/10.1093/mnras/stu920",
     "relation": "fundamento",
     "scope": "pi/vector-trace.html; lib/vector-error.js",
-    "note": "Ejemplo astronómico real de sesgo por aproximación de los cálculos de velocidad peculiar; no implica una refutación cosmológica.",
+    "note": "Estudio astronómico del sesgo introducido por las aproximaciones en los cálculos de velocidades peculiares.",
     "accessed": "2026-12-21",
     "reuseLicense": null
   },
@@ -292,7 +292,7 @@
     "url": "https://arxiv.org/abs/1303.5074",
     "relation": "contraste observacional",
     "scope": "research/solar-outward.html; lib/solar-audit.js",
-    "note": "Dependencia de la emisión de polvo interplanetario con la posición de observación; no origen local del CMB.",
+    "note": "Estudio de la dependencia de la emisión de polvo interplanetario con la posición de observación y su tratamiento en los datos del CMB.",
     "accessed": "2026-12-22",
     "reuseLicense": null
   },
@@ -314,7 +314,7 @@
     "url": "https://arxiv.org/abs/gr-qc/0511137",
     "relation": "contraste metodológico",
     "scope": "research/solar-outward.html; lib/solar-audit.js",
-    "note": "Límites locales amplios; no detección ni refutación de Λ.",
+    "note": "Estimación de los límites observacionales locales de la constante cosmológica Λ.",
     "accessed": "2026-12-22",
     "reuseLicense": null
   },
@@ -380,7 +380,7 @@
     "url": "https://arxiv.org/abs/2009.11292",
     "relation": "hipótesis a contrastar",
     "scope": "research/solar-outward.html; lib/solar-audit.js",
-    "note": "Subdensidad local, flujos peculiares y tensión de Hubble; interpretación discutida, no confirmación de las hipótesis del laboratorio.",
+    "note": "Investigación sobre la posible influencia de la subdensidad local y los flujos peculiares en la tensión de Hubble.",
     "accessed": "2026-12-22",
     "reuseLicense": null
   },
@@ -435,7 +435,7 @@
     "url": "https://arxiv.org/abs/2512.20692",
     "relation": "hipótesis a contrastar",
     "scope": "research/solar-outward.html; lib/solar-audit.js",
-    "note": "Preprint exploratorio: estimación propuesta de asimetría emisor–receptor para ondas gravitacionales. No prueba ondas avanzadas ni avala el laboratorio.",
+    "note": "Preprint exploratorio sobre la estimación de asimetrías entre emisión y recepción de ondas gravitacionales.",
     "accessed": "2026-12-22",
     "reuseLicense": null
   },
