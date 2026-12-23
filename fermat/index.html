@@ -11,7 +11,7 @@ figure svg{width:min(100%,390px);aspect-ratio:1}
 .parts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:8px}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px}
 #blueSide{accent-color:var(--blue)}#side{accent-color:#ce9116}
-.modes{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
 .modes button{font:600 1rem system-ui;cursor:pointer;border:1px solid var(--line);border-radius:24px;padding:10px 24px;color:inherit;background:transparent}
 .modes button[aria-pressed=true]{background:CanvasText;color:Canvas}
 figure svg.linear{width:100%;aspect-ratio:6}
@@ -20,14 +20,20 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <main><h1>Fermat y los cuadrados de colores</h1>
 <p id="question">¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
-<div class="modes" role="group" aria-label="Exponente">
+<div class="modes" role="group" aria-label="Exponente y ejemplo">
 <button type="button" id="square" aria-pressed="true">n = 2</button>
 <button type="button" id="linear" aria-pressed="false">n &lt; 2</button>
+<button type="button" id="example60" aria-controls="explain60">36² + 48² = 60²</button>
 </div>
 <div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
 <svg role="img"></svg>
 <div class="parts"><span id="blueCount">🟦 3 × 3</span><span id="corner200"></span><span id="arms200"></span></div>
 <output for="blueSide side" aria-live="polite"></output>
+<div id="explain60" hidden style="text-align:center;margin-top:1em">
+<strong>Es la proporción 3-4-5 multiplicada por 12.</strong>
+<p>Al multiplicar cada lado por 12, el 3 pasa a 36, el 4 a 48 y el 5 a 60.</p>
+<p>36² + 48² = 1296 + 2304 = 3600 = 60²</p>
+</div>
 <figcaption style="text-align:center;margin-top:1em;font-style:italic">El algoritmo que dibuja esto es la solución, pero no necesitas verlo para comprender.</figcaption>
 </figure>
 <p><strong>Conservar la cantidad de piezas no garantiza conservar la estructura.</strong></p>
@@ -52,8 +58,15 @@ function mode(active){
 }
 q('#linear').onclick=()=>mode(true);
 q('#square').onclick=()=>mode(false);
+q('#example60').onclick=()=>{
+ blue.value='36';
+ bar.value='48';
+ mode(false);
+ for(const control of [blue,bar])control.dispatchEvent(new Event('input',{bubbles:true}));
+};
 function draw(){
  const x=+blue.value,y=+bar.value,n=Math.ceil(Math.sqrt(x*x+y*y)),k=n-x,r=y*y-k*k;
+ q('#explain60').hidden=line||x!==36||y!==48;
  const a=Math.ceil(r/2),b=r-a,g=n*n-x*x-y*y;
 
  svg.setAttribute('viewBox','0 0 '+n+' '+n);
