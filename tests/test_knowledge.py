@@ -65,6 +65,17 @@ class KnowledgeTests(unittest.TestCase):
             self.assertNotIn("directional-balance", content)
             self.assertNotIn("_drafts", content)
 
+    def test_bibliography_access(self):
+        path = ROOT / "research/bibliography.html"
+        tags = Tags(path).tags
+        links = {a["href"] for t, a in tags if t == "a" and "href" in a}
+        catalog = json.loads((ROOT / "catalog/bibliography.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(r["url"] in links for r in catalog))
+        self.assertTrue(all(any(a.get("id") == r["id"] for _, a in tags) for r in catalog))
+        data = json.loads((ROOT / "knowledge/index.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["references"]["bibliography"], BASE + "research/bibliography.html")
+        self.assertTrue(any(x["url"] == data["references"]["bibliography"] for x in data["sections"]))
+
     def test_home_and_navigation_reference_portal(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         js = (ROOT / "lib/navigation.js").read_text(encoding="utf-8")
