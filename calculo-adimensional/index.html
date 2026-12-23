@@ -130,10 +130,27 @@ article h2,#conclusiones{border-top:1px solid var(--line);padding-top:20px;margi
 <p><b>La marca central.</b> La sincronización de Einstein asigna a la reflexión el instante medio. Si usamos esa asignación para obtener tiempos iguales y luego los presentamos como prueba independiente de la igualdad, el razonamiento es circular.</p>
 <p>La barra cambia la hora que asignamos al suceso en B. Las velocidades de cada tramo son velocidades de coordenadas. Incluso si una supera c con otro reparto, el experimento físico sigue siendo el mismo.</p>
 <p><strong>La última marca basta para conocer el total. ¿Qué dato adicional justifica colocar la marca intermedia?</strong></p>
-<small><a href="https://plato.stanford.edu/entries/spacetime-convensimul/">Stanford · Simultaneidad y sincronización</a> · <a href="https://www.bipm.org/en/si-base-units/metre">BIPM · El metro y la velocidad de la luz</a></small><hr><a href="../fermat/">Volver a la recta de Fermat →</a>
+<small><a href="https://plato.stanford.edu/entries/spacetime-convensimul/">Stanford · Simultaneidad y sincronización</a> · <a href="https://www.bipm.org/en/si-base-units/metre">BIPM · El metro y la velocidad de la luz</a></small><hr><aside id="viaje-de-c" style="text-align:center;margin:32px auto;max-width:720px">
+<h2>La vida secreta de <i>c</i></h2>
+<figure style="margin:0">
+<img id="comicC" width="720" height="406" loading="lazy" style="width:100%;height:auto;border-radius:16px" alt="La c esquiva agujeros negros rumbo a otra galaxia. Desde lejos, el recorrido parece recto. Al llegar, le piden volver para medirlo." data-src="la-vida-de-c.gif">
+<figcaption style="margin:8px 0 16px">Guiño a The Beatles · <a href="https://www.thebeatles.com/day-life"><cite>A Day in the Life</cite></a><br><small><cite>Sgt. Pepper’s Lonely Hearts Club Band</cite> (1967)</small></figcaption>
+</figure>
+<button id="playC" type="button">Ver animación</button> · <a href="la-vida-de-c.gif" download>Descargar GIF</a>
+</aside>
+<a href="../fermat/">Volver a la recta de Fermat →</a>
 </main><script>
 (()=>{
 const id=x=>document.getElementById(x),field=id('coords'),rule=id('rule'),buttons=document.querySelectorAll('button[data-point]');
+const comic=id('comicC'),play=id('playC');
+function showComic(show){
+ comic.hidden=!show;
+ if(show)comic.src=comic.dataset.src;
+ else comic.removeAttribute('src');
+ play.textContent=show?'Ocultar animación':'Ver animación';
+}
+showComic(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+play.onclick=()=>showComic(comic.hidden);
 const fmt=n=>n.toLocaleString('es-ES',{maximumSignificantDigits:9});
 function clock(){
  const e=+id('epsilon').value/100;
