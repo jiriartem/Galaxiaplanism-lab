@@ -10,6 +10,7 @@ Los documentos no son prueba de las hipótesis físicas. Cita la sección precis
 - [Texto completo del índice](https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/index.txt): Resúmenes y referencias legibles sin JavaScript.
 - [Índice JSON](https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/index.json): Metadatos de secciones y modelos.
 - [Catálogo de modelos](https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json): Versiones y validación.
+- [Bibliografía por temas](https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html): Fuentes originales y notas.
 - [Bibliografía JSON](https://jiriartem.github.io/Galaxiaplanism-lab/catalog/bibliography.json): Referencias originales.
 - [CITATION.cff](https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/CITATION.cff): Cita del proyecto.
 
@@ -33,4 +34,4 @@ Los documentos no son prueba de las hipótesis físicas. Cita la sección precis
 - [Datos observacionales](https://jiriartem.github.io/Galaxiaplanism-lab/research/observed-data.html): Reproduce cálculos sobre tablas reducidas de espectros solares y del fondo de microondas, conserva las referencias originales y distingue recalibración de nuevas mediciones.
 - [Fracciones frente a decimales](https://jiriartem.github.io/Galaxiaplanism-lab/research/number-representations.html): Compara costes y exactitud de representaciones racionales, enteras y binarias en cálculos definidos. Los tiempos dependen del equipo y no miden exactitud física.
 - [Un objeto, tres posiciones](https://jiriartem.github.io/Galaxiaplanism-lab/pi/vector-trace.html): Compara interpretación cosmológica y cálculo aproximado con una señal sintética fija; los residuos son diferencias de coordenadas, no curvaturas físicas.
-- [Bibliografía científica y técnica](https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md): Registro de fundamentos, consultas y contrastes pendientes. Las referencias no implican respaldo a las hipótesis del laboratorio.
+- [Bibliografía científica y técnica](https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html): Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia.
