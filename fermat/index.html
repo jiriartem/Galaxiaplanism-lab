@@ -2,13 +2,13 @@
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fermat · Galaxiaplanismo Lab</title>
 <style>
-:root{color-scheme:light dark;--line:#8885;--panel:#8881}body{max-width:820px;margin:auto;padding:clamp(16px,4vw,36px);font:16px/1.55 system-ui}a{color:inherit}nav{font-size:.9rem}h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.04em;margin:.65em 0 .2em}p{margin:.5em 0 1em}figure{margin:1.3em 0;padding:clamp(12px,3vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:16px}svg{display:block;width:100%;margin:1em auto}text{fill:currentColor;font:600 19px system-ui}label{display:flex;align-items:center;gap:14px;font-weight:600}input{flex:1;min-width:0;height:32px;accent-color:#ce9116;cursor:pointer}output{display:block;text-align:center}strong{font-size:1.14em}h2{font-size:1.15em;margin-bottom:0}small{display:block;text-align:center}
+:root{color-scheme:light dark;--line:#8885;--panel:#8881}body{max-width:820px;margin:auto;padding:clamp(16px,4vw,36px);font:16px/1.55 system-ui}a{color:inherit}nav{font-size:.9rem}h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.04em;margin:.65em 0 .2em}p{margin:.5em 0 1em}figure{margin:1.3em 0;padding:clamp(12px,3vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:16px}figure svg{display:block;width:100%;margin:1em auto}text{fill:currentColor;font:600 19px system-ui}label{display:block;font-weight:600}input{width:100%;min-width:0;height:32px;accent-color:#ce9116;cursor:pointer}output{display:block;text-align:center}main p strong{font-size:1.14em}h2{font-size:1.15em;margin-bottom:0}small{display:block;text-align:center}
 </style>
 <nav><a href="../#fundamentos">← Galaxiaplanismo Lab</a> · Fundamentos</nav>
 <main><h1>Fermat y los cuadrados de colores</h1>
 <p>¿Puedes formar un solo cuadrado con todas las piezas de los otros dos, sin cortar ni añadir ninguna?</p>
 <figure>
-<label for="side">Lado amarillo <span id="value">4</span><input id="side" type="range" min="1" max="8" value="4" step="1"></label>
+<label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="8" value="4" step="1">
 <svg viewBox="0 0 610 242" role="img" aria-label="Dos cuadrados de piezas azules y amarillas y su suma en una cuadrícula"></svg>
 <output for="side" aria-live="polite"></output>
 <figcaption style="text-align:center;margin-top:1em;font-style:italic">El algoritmo que dibuja esto es la solución, pero no necesitas verlo para comprender.</figcaption>
@@ -22,7 +22,7 @@ const slider=document.querySelector('input'), svg=document.querySelector('svg');
 function draw(){
  const y=Number(slider.value), total=9+y*y, z=Math.ceil(Math.sqrt(total)), gaps=z*z-total;
  const unit=Math.min(36,196/z);
- document.getElementById('value').textContent=y;
+
  let markup='';
  function label(x,y,t){markup+='<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'}
  function grid(center,n,blue,count,title){
@@ -38,4 +38,4 @@ function draw(){
  document.querySelector('output').textContent=gaps?'Entre '+(z-1)+'² y '+z+'². '+(gaps===1?'Falta 1 pieza':'Faltan '+gaps+' piezas')+' para completar el cuadrado de '+z+' × '+z+'.':'¡Encaja! 3² + '+y+'² = '+z+'². Las '+total+' piezas forman un cuadrado de '+z+' × '+z+'.';
 }
 slider.addEventListener('input',draw);draw();
-</script></html>
+</script><script defer src="../lib/navigation.js?v=fermat1"></script></html>
