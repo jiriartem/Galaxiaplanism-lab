@@ -35,6 +35,8 @@ SECTIONS = [
   "Explora la propagación y superposición de ondas, la dispersión óptica y la hipótesis del eclipse gravitacional mediante transformaciones geométricas y franjas orbitales."),
  ("dimensiones", "dimensions/", "Más allá del espacio-tiempo", "Fundamentos", "Demostración matemática",
   "Series de Fourier, frecuencias, magnitudes, coordenadas y espacio-tiempo. Explora las relaciones entre diferentes lenguajes matemáticos y sus aplicaciones."),
+ ("fermat", "fermat/", "Fermat y los cuadrados de colores", "Fundamentos", "Demostración matemática",
+  "Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica."),
  ("euclides", "euclid/", "De Euclides al espacio matemático", "Fundamentos", "Demostración matemática",
   "Compara geometrías esféricas, euclídeas e hiperbólicas mediante π efectivo, curvatura, discretización e ingeniería inversa."),
  ("tiempo", "time/", "Del cielo al reloj atómico", "Fundamentos", "Divulgación y sensibilidades",

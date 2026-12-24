@@ -186,13 +186,34 @@ class BrowserSmoke(unittest.TestCase):
                 self.assertEqual(sides, [page.locator('#'+id).input_value() for id in ('blueSide','side')])
                 expect(page.locator('#cubePhrase')).to_have_text("you're simply elegant")
 
+    def test_fermat_advanced(self):
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('fermat/', mobile)
+                for _ in range(3):
+                    page.locator('#nextStep').click()
+                expect(page.locator('#advLine')).to_be_visible()
+                page.locator('#advPresets button[data-n="2"]').click()
+                expect(page.locator('#advExact')).to_contain_text('Encaje entero exacto')
+                page.locator('#advPresets button[data-n="3"]').click()
+                expect(page.locator('#advExact')).to_contain_text('Sin encaje entero')
+                page.locator('#nextStep').click()
+                expect(page.locator('#inverseRows tr')).to_have_count(3)
+                page.locator('#nextStep').click()
+                for selector, value in (('#modN', 7),('#modLimit',32),('#modK',6)):
+                    page.locator(selector).evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}',value)
+                expect(page.locator('#modSummary')).to_contain_text('0 supervivientes')
+                page.locator('#nextStep').click()
+                expect(page.locator('#normResult')).to_contain_text('incremento')
+                self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
+
     def test_step_navigation(self):
         for mobile in (False, True):
             for url, final in (
                     ('research/observed-data.html', 4),
                     ('analysis/', 4),
                     ('demo/', 6),
-                    ('fermat/', 3)):
+                    ('fermat/', 7)):
                 with self.subTest(mobile=mobile, url=url):
                     page = self.open(url, mobile)
                     nav = page.locator('.lab-step-nav').first

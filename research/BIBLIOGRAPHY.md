@@ -290,6 +290,14 @@ Jarek Duda (2025). [Fuente](https://arxiv.org/abs/2512.20692). Consulta: 2026-12
 - Ámbito: research/solar-outward.html; lib/solar-audit.js
 - Nota: Preprint exploratorio sobre la estimación de asimetrías entre emisión y recepción de ondas gravitacionales.
 
+
+## Fermat y transformaciones aritméticas
+
+Consulta: 2026-12-24. Ámbito: [Fermat](../fermat/). Referencias originales verificadas mediante el índice editorial; no se ha importado su código ni se pretende reproducir la demostración.
+
+- Andrew Wiles (1995). [Modular elliptic curves and Fermat’s Last Theorem](https://doi.org/10.2307/2118559). Annals of Mathematics 141(3), 443–551.
+- Richard Taylor y Andrew Wiles (1995). [Ring-theoretic properties of certain Hecke algebras](https://doi.org/10.2307/2118560). Annals of Mathematics 141(3), 553–572.
+
 ## Propagación y representación
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.

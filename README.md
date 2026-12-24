@@ -101,3 +101,8 @@ python tools/build_knowledge.py
 python tools/build_knowledge.py --check
 ```
 El generador utiliza una lista explícita de publicaciones; no añadir borradores, datos sin permisos ni materiales de derechos pendientes. Los resúmenes deben distinguir resultados, hipótesis y autocrítica y conservar las referencias originales. Consulta el alcance de las licencias y las fuentes originales.
+
+### Fermat y cambios de representación
+
+- [Fermat y los cuadrados de colores](https://jiriartem.github.io/Galaxiaplanism-lab/fermat/): Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica. Búsqueda modular acotada y comprobación exacta; no es una nueva demostración del teorema.
+- [Más allá del espacio-tiempo](https://jiriartem.github.io/Galaxiaplanism-lab/dimensions/): Fourier y frecuencia como ejemplo complementario de cambio de representación.

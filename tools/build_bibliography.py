@@ -25,7 +25,7 @@ def render():
         name=("Desarrollo, algoritmos y modelos" if n<=9 else
               "Geometría, aproximaciones y cálculo" if n<=17 else
               "Cosmología, redshift y distancias" if n<=21 else
-              "Sistema solar, observación y gravitación" if n<=40 else "Datos observacionales")
+              "Sistema solar, observación y gravitación" if n<=40 else "Datos observacionales" if n<=43 else "Fermat y transformaciones aritméticas")
         group(name).append((r["id"],[link(r["url"],r["title"])],r["author"],
                           " · ".join(filter(None,[r.get("relation"),r.get("scope"),r.get("note"),"Consulta: "+r["accessed"] if r.get("accessed") else ""]))))
     # Additional references are published in topical lists in the source Markdown.

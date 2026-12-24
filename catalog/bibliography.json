@@ -471,5 +471,27 @@
     "note": "Ocho volúmenes de datos de conjunción solar; requiere decodificación y datos auxiliares",
     "accessed": "2026-12-22",
     "reuseLicense": null
+  },
+  {
+    "id": "BIB-044",
+    "author": "Andrew Wiles (1995)",
+    "title": "Modular elliptic curves and Fermat’s Last Theorem",
+    "url": "https://doi.org/10.2307/2118559",
+    "relation": "fundamento matemático",
+    "scope": "fermat/",
+    "note": "Annals of Mathematics 141(3), 443–551. Demostración mediante modularidad.",
+    "accessed": "2026-12-24",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-045",
+    "author": "Richard Taylor y Andrew Wiles (1995)",
+    "title": "Ring-theoretic properties of certain Hecke algebras",
+    "url": "https://doi.org/10.2307/2118560",
+    "relation": "fundamento matemático",
+    "scope": "fermat/",
+    "note": "Annals of Mathematics 141(3), 553–572. Trabajo complementario de la demostración.",
+    "accessed": "2026-12-24",
+    "reuseLicense": null
   }
 ]

@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fermat · Galaxiaplanismo Lab</title>
+<meta name="description" content="Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica."><link rel="canonical" href="https://jiriartem.github.io/Galaxiaplanism-lab/fermat/">
+<meta property="og:title" content="Fermat y los cuadrados de colores"><meta property="og:description" content="Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica."><meta property="og:url" content="https://jiriartem.github.io/Galaxiaplanism-lab/fermat/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fermat y los cuadrados de colores","description":"Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica.","url":"https://jiriartem.github.io/Galaxiaplanism-lab/fermat/","inLanguage":"es","author":{"@type":"Person","name":"José Luis Iriarte Madurga"}}</script>
 <link rel="stylesheet" href="../style/navigation.css?v=categories1"><link rel="stylesheet" href="../style/wizard.css?v=2">
 <style>
 .lab-links .lab-icon{width:21px;height:21px}
@@ -81,13 +84,14 @@ figure svg.linear{width:100%;aspect-ratio:6}
 #smash span{display:inline-block;transition:transform .16s ease}
 #smash:hover span{transform:rotate(-12deg) scale(1.13)}
 #smash:active{transform:translateY(2px);box-shadow:none}
+.advanced-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.advanced-pair>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px;overflow-wrap:anywhere}.advanced-pair h3{margin:0;font-size:1rem}.advanced-pair svg,.mod-surface{width:100%;display:block}.advanced-pair svg text,.mod-surface text{font:12px system-ui}.mod-surface{max-width:380px;margin:auto}.advanced-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem;overflow-wrap:anywhere}.advanced-table th,.advanced-table td{padding:5px;border-bottom:1px solid var(--line);text-align:left}.advanced-table [aria-current]{background:var(--panel);font-weight:bold}.advanced-table caption{text-align:left}.advanced-note{font-weight:600}details{margin:10px 0}summary{cursor:pointer;padding:8px 0}#advPresets button{min-height:44px;padding:6px 12px}@media(max-width:480px){.advanced-pair{grid-template-columns:1fr}.advanced-pair svg{max-height:210px}.advanced-table{font-size:.78rem}}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
 <nav class="steps lab-step-nav" aria-label="Pasos de Fermat">
 <button type="button" id="prevStep" class="lab-step-prev" aria-label="Anterior" disabled>← Anterior</button>
-<strong id="stepName" class="lab-step-progress" aria-live="polite" aria-atomic="true">1 / 3 · Recta</strong>
-<button type="button" id="nextStep" class="lab-step-next" aria-label="Siguiente">Siguiente →</button>
+<strong id="stepName" class="lab-step-progress" aria-live="polite" aria-atomic="true">1 / 7 · Recta</strong>
+<button type="button" id="nextStep" disabled class="lab-step-next" aria-label="Siguiente">Siguiente →</button>
 </nav>
 <section id="elegant" aria-labelledby="elegantTitle">
 <h2 id="elegantTitle" lang="en">you're simply elegant</h2>
@@ -154,171 +158,51 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <h2>¿Y si cambiamos el exponente?</h2>
 <p>Con cuadrados, a veces encaja. El último teorema de Fermat afirma que para cualquier entero <i>n</i> mayor que 2, la igualdad <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> no tiene soluciones en enteros positivos.</p>
 </section>
-</main><script type="module">
-import {powerGrouping,powerDiagram,powerComparison} from "../lib/fermat-powers.js";
-(()=>{
- const by=id=>document.getElementById(id),bar=by('powerN'),track=by('powerTrack'),fmt=v=>v.toLocaleString('es-ES');
- const triples=[],slider=by('pySlider');
- function gcd(a,b){return b?gcd(b,a%b):a}
- for(let x=1;x<200;x++)for(let y=x+1;y<=200;y++){
-  const z=Math.sqrt(x*x+y*y);
-  if(Number.isInteger(z)&&gcd(x,y)===1)triples.push([x,y,z]);
- }
- triples.sort(([a,b],[c,d])=>a*d-b*c);
- slider.max=triples.length;
- slider.value=1+triples.findIndex(([x,y])=>x===3&&y===4);
- function showTriple(){
-  const [x,y,z]=triples[slider.value-1];
-  const values=[x,y,z];
-  values.forEach((v,i)=>by('pyLine').children[i].style.width=50*v*v/(z*z)+'%');
-  by('pyKey').innerHTML=values.map(v=>'<span>'+v+'² = '+fmt(v*v)+'</span>').join('');
-  by('pyResult').textContent=x+'² + '+y+'² = '+z+'²';
- }
- slider.addEventListener('input',showTriple);showTriple();
- const cube=by('cube345');
- let angle=.72,tilt=.53,drag=null,parts=[],currentN=3;
- const namesByDimension=['','fila','cuadrícula','cubo'];
- const countLabel=(v,base,exp)=>v<=999999n?fmt(v):base+'<sup>'+exp+'</sup>';
- function showGroups(x,y,z,n){
-  const descriptions=[x,y,z].map(v=>powerGrouping(v,n));
-  const levels=descriptions[2].layers;
-  by('powerLayers').innerHTML=levels.map((d,i)=>'<span class="power-layer">'+(i===levels.length-1?(d===2?'Cuadrado':d===3?'Cubo':'Fila'):namesByDimension[d]+' de grupos')+' · '+d+'</span>').join('<span aria-hidden="true">→</span>');
-  by('powerLayers').setAttribute('aria-label','Exponente '+n+' = '+levels.join(' + ')+'. Cada nivel multiplica por la base elevada a su dimensión.');
-  by('powerShapes').innerHTML=descriptions.map((q,i)=>{
-   const label=n===2?'Cuadrado de '+q.base+' por '+q.base:n===3?'Cubo de '+q.base+' por '+q.base+' por '+q.base:fmt(q.units)+' cubos de '+fmt(q.unitValue)+' unidades agrupados en '+q.layers.join(' + ')+' niveles de agrupación';
-   const detail=n===2||n===3?fmt(q.total)+' unidades':countLabel(q.units,q.base,n-3)+' cubos × '+fmt(q.unitValue);
-   return '<div class="power-shape" data-base="'+q.base+'" data-exponent="'+n+'" data-units="'+q.units+'" data-total="'+q.total+'"><h4>'+['Azul','Amarillo','Referencia'][i]+' · '+q.base+'<sup>'+n+'</sup></h4><svg viewBox="0 0 140 100" role="img" aria-label="'+label+'">'+powerDiagram(q)+'</svg><p title="'+fmt(q.total)+' unidades en total">'+detail+'</p></div>';
-  }).join('');
-  const description=n===2?'Una cuadrícula de unidades; el exponente 2 corresponde al área.':n===3?'Un cubo de unidades; el exponente 3 corresponde al volumen.':n<=6?'Cada cubo representa la base al cubo; se agrupan en '+namesByDimension[levels[0]]+(levels[0]===3?' (un cubo de cubos).':'.'):'Cada nivel agrupa los del nivel interior. '+n+' = '+levels.join(' + ')+'; la forma de fuera es '+namesByDimension[levels[0]]+'.';
-  by('powerGroupingNote').textContent=description+' Esquema con hasta 5 elementos por eje; los recuentos son exactos.'+(n>3?' Es una agrupación, no una geometría espacial de '+n+' dimensiones.':'');
- }
- // Preserve the first square's reference base for every exponent.
- function showFringes(x,y,n){
-  const first=powerComparison(x,y,2);
-  by('fringeReference').textContent='Referencia '+x+' – '+y+' – '+first.z+' · '+(first.gap===0n?'encaje pitagórico con n = 2.':'ya hay hueco con n = 2.');
-  const exponents=n<=5?[2,3,4,5]:[2,3,4,5,n];
-  by('fringeExamples').innerHTML=exponents.map(exp=>{
-   const q=powerComparison(x,y,exp), blue=92*q.blueEdge, total=92*q.filledEdge, gapPct=q.parts[2]*100;
-   const percentage=q.gap===0n?'0 %':gapPct<.1?'menos de 0,1 %':gapPct.toLocaleString('es-ES',{maximumFractionDigits:1})+' %';
-   const label=q.gap===0n?'Encaje exacto':q.gap<=99999999n?'Hueco: '+fmt(q.gap):'Hueco: '+percentage;
-   return '<button type="button" class="fringe-card" data-n="'+exp+'" data-gap="'+q.gap+'" data-capacity="'+q.capacity+'" aria-pressed="'+(exp===n)+'" aria-label="Exponente '+exp+'. Hueco '+fmt(q.gap)+' de '+fmt(q.capacity)+' unidades. '+percentage+'" title="'+fmt(q.a)+' + '+fmt(q.b)+' de '+fmt(q.capacity)+'; hueco '+fmt(q.gap)+'">'+
-    '<strong>n = '+exp+'</strong><svg viewBox="0 0 100 100" aria-hidden="true">'+
-    '<rect x="4" y="4" width="92" height="92" fill="var(--c)" fill-opacity=".48"/>'+
-    '<defs><pattern id="fringeHatch'+exp+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="var(--ink)" stroke-opacity=".27" stroke-width="1"/></pattern></defs>'+
-    '<rect x="4" y="4" width="92" height="92" fill="url(#fringeHatch'+exp+')"/>'+
-    '<rect x="4" y="4" width="'+total+'" height="'+total+'" fill="var(--b)"/>'+
-    '<rect x="4" y="4" width="'+blue+'" height="'+blue+'" fill="var(--a)"/>'+
-    '<rect x="4" y="4" width="92" height="92" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width=".8"/></svg>'+
-    '<small>'+label+'</small>'+(q.gap!==0n&&q.gap<=99999999n?'<small>'+percentage+'</small>':'')+'</button>';
-  }).join('');
- }
- by('fringeExamples').addEventListener('click',e=>{
-  const card=e.target.closest('button[data-n]');
-  if(!card)return;
-  bar.value=card.dataset.n;
-  bar.dispatchEvent(new Event('input',{bubbles:true}));
-  by('fringeExamples').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
- });
- function powers(){
-  const x=+by('blueSide').value,y=+by('side').value,n=+bar.value;
-  currentN=n;
-  const q=powerComparison(x,y,n),z=q.z,a=q.a,b=q.b,c=q.capacity,d=q.gap;
-  parts=q.parts;
-  showFringes(x,y,n);
-  parts.forEach((v,i)=>track.children[i].style.width=100*v+'%');
-  track.lastElementChild.style.left='100%';
-  by('powerKey').innerHTML=[a,b,d].map((v,i)=>'<span>'+(i===2?'Faltan ':[x,y][i]+'<sup>'+n+'</sup> = ')+fmt(v)+'</span>').join('');
-  by('powerResult').textContent=fmt(a+b)+' de '+fmt(c)+(d===0n?' · Encaje exacto':'');
-  by('cubeEquation').innerHTML=x+'<sup>'+n+'</sup> + '+y+'<sup>'+n+'</sup> '+(d===0n?'=':'≠')+' '+z+'<sup>'+n+'</sup>';
-  by('cubePhrase').textContent=d===0n?"you're simply elegant":"why can't I be you";
-  showGroups(x,y,z,n);
-  cube.setAttribute('aria-label',(n===2?'Proporciones en el cuadrado. ':'Proporciones en el cubo. ')+by('powerResult').textContent+(n===2?'':'. Gira con las flechas.'));
-  cube.tabIndex=n===2?-1:0;
-  by('cubeMeaning').textContent=n===2?'El área coloreada conserva las proporciones de la barra.':'Este cubo compara las proporciones de la barra, no la cantidad literal de cubos. Arrástralo para girarlo.';
-  render();
- }
- function render(){
-  if(currentN===2){
-   let start=-75;
-   cube.innerHTML=parts.map((v,i)=>{const w=150*v;const rect='<rect x="'+start+'" y="-75" width="'+w+'" height="150" fill="var(--'+['a','b','c'][i]+')" fill-opacity="'+(i===2?.22:1)+'" stroke="var(--ink)" stroke-opacity=".3"/>';start+=w;return rect}).join('');
-   return;
-  }
-  const co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
-  const depth=[co*ct,si*ct,st];
-  const project=([x,y,z])=>[140*(si*x-co*y),140*(st*(co*x+si*y)-ct*z)].join(',');
-  const bands=[];
-  let start=-.5;
-  parts.forEach((h,i)=>{
-   if(h>0)bands.push({lo:start,hi:start+h,i});
-   start+=h;
-  });
-  if(st<0)bands.reverse();
-  let html='';
-  for(const {lo,hi,i} of bands){
-   const limits=[[-.5,.5],[-.5,.5],[lo,hi]];
-   for(let axis=0;axis<3;axis++){
-    if(axis===2&&i===(st>0?0:1))continue;
-    const points=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>{
-     const t=[],j=(axis+1)%3,k=(axis+2)%3;
-     t[axis]=limits[axis][depth[axis]>0?1:0];t[j]=limits[j][u];t[k]=limits[k][v];return project(t);
-    }).join(' ');
-    html+='<polygon points="'+points+'" fill="var(--'+['a','b','c'][i]+')" fill-opacity="'+(i===2?.22:1)+'" stroke="var(--ink)" stroke-opacity=".32" stroke-width=".65" style="filter:brightness('+[.84,.96,1.08][axis]+')"/>';
-   }
-  }
-  cube.innerHTML=html;
- }
- bar.addEventListener('input',powers);
- for(const id of ['blueSide','side'])by(id).addEventListener('input',()=>{if(page===2)powers()});
- cube.onpointerdown=e=>{if(currentN===2)return;cube.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
- cube.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.012));render()}};
- cube.onlostpointercapture=()=>drag=null;
- cube.onkeydown=e=>{if(currentN===2)return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.key==='ArrowUp'?.2:e.key==='ArrowDown'?-.2:0)));render()}};
- const pages=['elegant','squares','more3'],names=['Recta','Cuadrado','3D y más'];
- let page=0;
- function go(to){
-  if(to<0||to>2)return;
-  if(page===0&&to===1){
-   by('square').click();
-   {
-    const [x,y]=triples[slider.value-1];
-    by('blueSide').value=x;by('side').value=y;
-    for(const id of ['blueSide','side'])by(id).dispatchEvent(new Event('input',{bubbles:true}));
-   }
-  }
-  if(to===2)by('square').click();
-  by(to===2?'cubeControls':'squareControls').append(by('sharedSides'));
-  page=to;
-  pages.forEach((id,i)=>by(id).hidden=i!==page);
-  by('stepName').textContent=(page+1)+' / 3 · '+names[page];
-  by('prevStep').disabled=page===0;
-  by('nextStep').disabled=page===2;
-  if(page===2)powers();
-  const heading=by(pages[page]).querySelector('h2,h3')||by(pages[page]);
-  heading.tabIndex=-1;heading.focus({preventScroll:true});
- }
- // The positive-integer equality is possible at n=2, never at n>2.
- by('validCase').onclick=()=>{
-  const blue=by('blueSide'), yellow=by('side');
-  const oldX=+blue.value, oldY=+yellow.value;
-  const keep=page===2&&+bar.value>2&&powerComparison(oldX,oldY,2).gap===0n;
-  // Preserve a valid reference when returning from higher powers; otherwise
-  // select a different Pythagorean pair within both sliders' bounds.
-  if(!keep){
-   const candidates=triples.flatMap(([x,y])=>{
-    const limit=Math.min(Math.floor(+blue.max/x),Math.floor(+yellow.max/y));
-    return Array.from({length:limit},(_,i)=>[x*(i+1),y*(i+1)]);
-   }).filter(([x,y])=>x!==oldX||y!==oldY);
-   const [x,y]=candidates[Math.floor(Math.random()*candidates.length)];
-   blue.value=x;yellow.value=y;
-  }
-  bar.value=2;
-  by('square').click();
-  for(const control of [blue,yellow])control.dispatchEvent(new Event('input',{bubbles:true}));
- };
- by('prevStep').onclick=()=>go(page-1);
- by('nextStep').onclick=()=>go(page+1);
-})();
-</script>
+<section id="advanced" hidden aria-labelledby="advancedTitle">
+<h2 id="advancedTitle">De la superficie a una única recta</h2>
+<p>Varía n: la superficie pasa del plano al cono circular y después a conos de sección generalizada. A la derecha, x, y y z conservan su apariencia; solo se desplaza z cuando cambia n.</p>
+<div id="advancedControls"><div id="advShared">
+<div class="controls"><div><label for="advX">Longitud x (1–200)</label><input id="advX" type="range" min="1" max="200" value="3"></div><div><label for="advY">Longitud y (1–200)</label><input id="advY" type="range" min="1" max="200" value="4"></div><div><label for="advN">Exponente n (1–20)</label><input id="advN" type="range" min="1" max="20" step=".1" value="2"></div></div>
+<output id="advValues"></output><div class="modes" id="advPresets"><button type="button" data-n="1">n = 1</button><button type="button" data-n="2">n = 2</button><button type="button" data-n="3">n = 3</button><button type="button" data-n="4">n = 4</button></div>
+</div></div>
+<div class="advanced-pair">
+<div><h3>Complejizar</h3><svg id="advSurface" viewBox="0 0 320 265" role="img"></svg></div>
+<div><h3>Volver a lo básico</h3><svg id="advLine" viewBox="0 0 320 265" role="img"></svg></div>
+</div>
+<output id="advResult" aria-live="polite"></output><p id="advExact" class="advanced-note"></p>
+<p>z = (x<sup>n</sup> + y<sup>n</sup>)<sup>1/n</sup>. Cada superficie es bidimensional en el espacio de tres coordenadas; n selecciona un corte de una familia en cuatro coordenadas, no una cuarta dimensión física. Al crecer n, z tiende al mayor de x e y.</p>
+</section>
+<section id="inverse" hidden aria-labelledby="inverseTitle">
+<h2 id="inverseTitle">Anotar el viaje inverso</h2>
+<p>La ida multiplica por x o y en cada paso. La vuelta divide por la arista resultante z, recuperada mediante una raíz. No buscamos que los dos caminos sean iguales, sino que la vuelta conserve la condición entera.</p>
+<div id="inverseControls"></div>
+<table class="advanced-table"><caption>Ida: x<sup>k</sup> + y<sup>k</sup> · Vuelta: (x<sup>n</sup> + y<sup>n</sup>)<sup>k/n</sup></caption><thead><tr><th scope="col">k</th><th scope="col">Ida ↑</th><th scope="col">Vuelta ↓</th></tr></thead><tbody id="inverseRows"></tbody></table>
+<output id="inverseExact" aria-live="polite"></output><p>Las longitudes aproximadas se distinguen de los enteros exactos. La búsqueda binaria entre max(x,y) y x+y comprueba la raíz entera sin depender de tolerancias decimales.</p>
+</section>
+<section id="residues" hidden aria-labelledby="residuesTitle">
+<h2 id="residuesTitle">Retícula 4D: paridad y residuos recursivos</h2>
+<p>Selecciona n entero y aumenta la resolución aritmética. Los puntos morados son candidatos modulares; los verdes son igualdades verificadas exactamente.</p>
+<div class="controls"><div><label for="modN">Exponente n (1–20)</label><input id="modN" type="range" min="1" max="20" value="3"></div><div><label for="modLimit">Límite z (2–32)</label><input id="modLimit" type="range" min="2" max="32" value="16"></div><div><label for="modK">Nivel recursivo k (0–16)</label><input id="modK" type="range" min="0" max="16" value="3"></div></div>
+<output id="modValues"></output>
+<div class="modes"><button type="button" id="modPrev">← Módulo anterior</button><button type="button" id="modNext">Duplicar módulo →</button></div>
+<svg id="modSurface" class="mod-surface" viewBox="0 0 320 265" role="img"></svg>
+<output id="modSummary" aria-live="polite"></output><p id="modEfficiency"></p><p id="modPoints"></p>
+<details><summary>Contadores por iteración</summary><table class="advanced-table"><thead><tr><th scope="col">k</th><th scope="col">Módulo</th><th scope="col">Vivos</th><th scope="col">Eliminados</th></tr></thead><tbody id="modRows"></tbody></table></details>
+<details><summary>Paridad de x, y, z y n</summary><p>P = par; I = impar. Hay 16 clases al contar ambas paridades de n. Módulo 2, a<sup>n</sup> ≡ a para n ≥ 1. Para n par, los residuos de las potencias módulo 4 son 0 y 1. Para n impar, el módulo 4 puede distinguir residuos adicionales dentro de una clase de paridad; la tabla solo aplica restricciones de clase y muestra ambas paridades de n. Se excluye la clase todos pares para ternas primitivas.</p><table class="advanced-table"><thead><tr><th scope="col">x / y / z</th><th scope="col">Módulo 2</th><th scope="col">n par</th><th scope="col">n impar</th></tr></thead><tbody id="parityRows"></tbody></table></details>
+<p>Se recorren ternas positivas primitivas x ≤ y &lt; z, hasta el límite elegido. Cada nivel conserva las que cumplen x<sup>n</sup> + y<sup>n</sup> ≡ z<sup>n</sup> (mod 2<sup>k</sup>) mediante exponenciación modular. Un residuo entero no nulo falla en algún nivel; la búsqueda finita no demuestra el teorema para rangos ilimitados.</p>
+</section>
+<section id="normalization" hidden aria-labelledby="normalTitle">
+<h2 id="normalTitle">Cambiar de representación para calcular</h2>
+<p>Complejizar para descubrir relaciones y simplificar para operar. Si M = max(x,y) y m = min(x,y), entonces z = M · (1 + (m/M)<sup>n</sup>)<sup>1/n</sup>.</p>
+<div id="normControls"></div><label for="normScale">Escala común 10<sup>p</sup> (p entre 0 y 250)</label><input id="normScale" type="range" min="0" max="250" value="0"><output id="normScaleValue"></output>
+<div class="advanced-pair"><div><h3>Potencias originales</h3><p id="normOriginal"></p></div><div><h3>Escala normalizada</h3><p id="normValues"></p></div></div>
+<output id="normResult" aria-live="polite"></output>
+<p>La normalización mantiene las bases en [0,1] y evita desbordamientos de las potencias. log1p y expm1 ayudan a conservar incrementos pequeños; el redondeo o subdesbordamiento siguen siendo posibles. Las coincidencias enteras se verifican aparte con aritmética exacta. La transformación no convierte automáticamente toda operación en una operación simple.</p>
+<p><a href="../dimensions/#fourier">Continuar hacia Más allá del espacio-tiempo: Fourier y frecuencia →</a></p>
+<p><a href="../research/number-representations.html">Comparar también fracciones frente a decimales →</a></p>
+<h3>Referencias y alcance</h3><p>El último teorema de Fermat excluye soluciones enteras positivas para n entero mayor que 2. La demostración publicada usa resultados sobre curvas elípticas y modularidad, no este recorrido gráfico. Andrew Wiles y Richard Taylor, <a href="https://annals.math.princeton.edu/1995/141-3">Annals of Mathematics 141(3), 1995</a>. <a href="../research/bibliography.html">Bibliografía del laboratorio</a>.</p>
+</section>
+</main><script src="../lib/model-loader.js" data-entry="fermat/main.js"></script>
 <script>
 (()=>{
 const root=document.querySelector('main figure'),q=s=>root.querySelector(s)||document.getElementById('sharedSides').querySelector(s),blue=q('#blueSide'),bar=q('#side'),svg=q('svg');
