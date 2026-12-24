@@ -9,3 +9,5 @@ button{min-height:44px;justify-content:center;line-height:1.35;white-space:norma
 #demo-intro nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #demo-intro nav button{min-width:0;width:100%;padding:8px}
 #demo-intro .intro-art svg{max-height:34dvh}
+
+.demo-model-name{font-size:.92rem;margin:0 0 8px;color:var(--ink)}

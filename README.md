@@ -30,6 +30,12 @@ Aplicación estática (HTML/CSS y módulos ES de JavaScript, sin dependencias de
 
 La lista autoritativa de versiones y archivos está en el catálogo. Los 16 modelos están implementados como demostraciones computacionales. El catálogo distingue su estado técnico de su estado de contraste físico, actualmente pendiente.
 
+## Imagen inicial de la demostración guiada
+
+La portada del recorrido utiliza M025, «El observador en movimiento», a 320 × 320 muestras. El zoom, la ganancia y la granularidad modifican el encuadre y la representación de la imagen; el realce de granularidad multiplica ambos campos por el mismo contraste local y no crea emisores ni modifica los campos utilizados para las métricas. El valor cero conserva la representación sin realce. Se registra la resolución y el realce en la exportación JSON; la versión del modelo no cambia por este ajuste de presentación.
+
+Antecedentes visuales de José Luis Iriarte Madurga: [emulador de perspectiva en C#](https://github.com/jiriartem/C_sharpGalaxiaPlanism_emulator/blob/b5aafb98655c48616de4e2a345a26a3f593f7feb/Program.cs) y [FormGalaxiaPre (Galaxiaplanismo)](https://github.com/jiriartem/Galaxiaplanismo/blob/d1659a39aeffbd7d65e311341340d77a8969e92b/Test-Helicoidal/FormGalaxiaPre.cs), con estrellas de tamaños, brillos y transparencias variables. El realce usa los campos del propio modelo web, no una textura ni una imagen astronómica externa.
+
 ## Desarrollo y pruebas
 
 Requisitos: Node.js 22 y Python 3.12. Para abrir las vistas localmente, desde la raíz:

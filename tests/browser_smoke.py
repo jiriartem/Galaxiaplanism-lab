@@ -195,6 +195,9 @@ class BrowserSmoke(unittest.TestCase):
                 expect(page.locator('#title')).to_have_text('Una imagen, varias historias')
                 expect(intro).to_be_hidden()
                 expect(page.locator('#visual')).to_be_visible()
+                expect(page.locator('#modelName')).to_contain_text('M025')
+                expect(page.locator('#param-grain')).to_have_value('0.65')
+                self.assertEqual(page.locator('#raw').evaluate('c=>c.width'), 320)
                 raw = page.locator('#raw')
                 color = page.locator('#color')
                 before = raw.evaluate('c=>c.toDataURL()')
@@ -203,6 +206,10 @@ class BrowserSmoke(unittest.TestCase):
                     "el=>{el.value=0;el.dispatchEvent(new Event('input',{bubbles:true}))}")
                 self.assertEqual(before, raw.evaluate('c=>c.toDataURL()'))
                 self.assertEqual(before, color.evaluate('c=>c.toDataURL()'))
+                page.locator('#param-grain').evaluate(
+                    "el=>{el.value=0;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                self.assertNotEqual(before, raw.evaluate('c=>c.toDataURL()'))
+                self.assertEqual(raw.evaluate('c=>c.toDataURL()'), color.evaluate('c=>c.toDataURL()'))
                 page.locator('#back').click()
                 expect(intro).to_be_visible()
                 expect(intro.locator('h3')).to_contain_text('Del prisma a los anillos')
@@ -214,8 +221,10 @@ class BrowserSmoke(unittest.TestCase):
                 with page.expect_download() as downloaded:
                     page.locator('#export').click()
                 record = json.loads(downloaded.value.path().read_text())
-                self.assertEqual(record['model'], 'M001')
+                self.assertEqual(record['model'], 'M025')
                 self.assertEqual(record['presentation']['palette'], 'nebula-v1')
+                self.assertEqual(record['presentation']['resolution'], [320,320])
+                self.assertEqual(record['presentation']['grain'], .65)
 
     def test_analyzer(self):
         page = self.open('analysis/index.html', mobile=True)

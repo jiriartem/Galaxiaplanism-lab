@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compare} from '../lib/comparison.js';
 import {displayPeak, distance, features, normalize} from '../lib/image-metrics.js';
-import {paintChannels,render} from '../lib/filters.js';
+import {paintChannels,render,stellarDetail} from '../lib/filters.js';
 
 test('RMSE symmetric, identical zero, same implementation for feature distances', () => {
   assert.equal(compare([1, 2], [1, 2]), 0);
@@ -84,4 +84,20 @@ test('nebula palette adds continuous hues without changing the model or grayscal
   assert.deepEqual(im.data,original.data);
   paintChannels(im,a,b,0,false,1,'nebula');
   assert.ok([...im.data].every((v,i)=>v===(i%4===3?255:0)));
+});
+
+test('stellar granularity enhances local detail without adding emitters or changing channel ratios', () => {
+  const a=new Float32Array([0,.25,0,.25,2,.25,0,.25,0]);
+  const b=Float32Array.from(a,v=>v*.5);
+  const oldA=a.slice(),oldB=b.slice();
+  assert.deepEqual(stellarDetail(a,b,3,3,0),[a,b]);
+  const [detailA,detailB]=stellarDetail(a,b,3,3,.65);
+  assert.ok(detailA[4]>a[4]);
+  assert.equal(detailA[0],0);
+  assert.equal(detailB[0],0);
+  assert.ok(detailA.every((v,i)=>Math.abs(v*.5-detailB[i])<1e-6));
+  assert.deepEqual(stellarDetail(a,b,3,3,.65),[detailA,detailB]);
+  assert.deepEqual(a,oldA);
+  assert.deepEqual(b,oldB);
+  assert.throws(()=>stellarDetail(a,b,3,3,1.1));
 });
