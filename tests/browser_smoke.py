@@ -119,6 +119,34 @@ class BrowserSmoke(unittest.TestCase):
                 page.get_by_role('link', name='Volver a Galaxiaplanismo Lab').click()
                 expect(page).to_have_url(self.base + 'index.html')
 
+    def test_fermat_power_grouping(self):
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('fermat/', mobile)
+                page.locator('#nextStep').click()
+                page.locator('#nextStep').click()
+                for n in (2, 3, 4, 5, 6, 7, 9, 20):
+                    page.locator('#powerN').evaluate(
+                        '(el,n) => {el.value=n;el.dispatchEvent(new Event("input",{bubbles:true}))}', n)
+                    target = page.locator('.power-shape').last
+                    expect(target).to_have_attribute('data-base', '5')
+                    expect(target).to_have_attribute('data-total', str(5**n))
+                    expect(target).to_have_attribute('data-units', str(5**max(0,n-3)))
+                    expect(page.locator('.power-shape')).to_have_count(3)
+                    self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
+                page.locator('#blueSide').evaluate(
+                    'el => {el.value=6;el.dispatchEvent(new Event("input",{bubbles:true}))}')
+                expect(page.locator('.power-shape').first).to_have_attribute('data-total', str(6**20))
+                expect(page.locator('#powerGroupingNote')).to_contain_text('recuentos son exactos')
+                page.locator('#powerN').evaluate(
+                    'el => {el.value=3;el.dispatchEvent(new Event("input",{bubbles:true}))}')
+                cube = page.locator('#cube345')
+                expect(cube).to_have_attribute('tabindex', '0')
+                before = cube.inner_html()
+                cube.focus()
+                page.keyboard.press('ArrowRight')
+                self.assertNotEqual(cube.inner_html(), before)
+
     def test_step_navigation(self):
         for mobile in (False, True):
             for url, final in (

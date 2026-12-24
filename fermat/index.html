@@ -41,6 +41,20 @@ figure svg.linear{width:100%;aspect-ratio:6}
 #powerKey span,#powerResult{overflow-wrap:anywhere;min-width:0}
 #cubeEquation{font-size:1.35rem}
 #cubeControls{margin-bottom:14px}
+.power-hierarchy{margin:10px 0 16px}
+.power-hierarchy h3{margin:0 0 4px;font-size:1rem}
+#powerLayers{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.81rem;margin-bottom:8px;line-height:1.35}
+.power-layer{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);white-space:nowrap}
+.power-shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.power-shape{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 6px;text-align:center;min-width:0}
+.power-shape:nth-child(1){--shape-color:var(--a)}.power-shape:nth-child(2){--shape-color:var(--b)}.power-shape:nth-child(3){--shape-color:var(--c)}
+.power-shape h4{margin:0;font:600 clamp(.85rem,2.4vw,1.1rem) system-ui;overflow-wrap:anywhere}
+.power-shape svg{color:var(--shape-color);display:block;width:100%;height:auto;max-height:112px;margin:2px auto}
+.power-shape p{margin:0;font-size:clamp(.65rem,1.9vw,.86rem);line-height:1.35;overflow-wrap:anywhere}
+#powerGroupingNote{font-size:.77rem;line-height:1.4;margin:8px 0 0;opacity:.85}
+#cubeMeaning{font-weight:500;margin-top:8px}
+@media(max-width:400px){.power-shape{padding:6px 3px}.power-shapes{gap:4px}.power-layer{padding:3px 5px}}
+
 #smash{background:var(--panel);box-shadow:0 2px 0 var(--line)}
 #smash span{display:inline-block;transition:transform .16s ease}
 #smash:hover span{transform:rotate(-12deg) scale(1.13)}
@@ -95,6 +109,12 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <div id="cubeControls"></div>
 <label for="powerN">Exponente n</label>
 <input type="range" min="2" max="20" step="1" value="3" id="powerN">
+<section class="power-hierarchy" aria-labelledby="powerHierarchyTitle">
+<h3 id="powerHierarchyTitle">De cuadrados a cubos agrupados</h3>
+<div id="powerLayers" aria-label="Niveles de agrupación"></div>
+<div class="power-shapes" id="powerShapes"></div>
+<p id="powerGroupingNote" aria-live="polite"></p>
+</section>
 <div class="cubeRow">
 <svg id="cube345" viewBox="-130 -130 260 260" role="img" aria-label="Cubo de 5 por 5 por 5. Arrastra para girar o usa las flechas." tabindex="0"></svg>
 <div><h3 id="cubeEquation"></h3>
@@ -102,11 +122,12 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <div class="powerKey" id="powerKey"></div>
 <output id="powerResult" for="powerN blueSide side" aria-live="polite"></output>
 </div></div>
-<small>Arrastra el cubo para girarlo. Cada capa ocupa la misma proporción que su tramo en la recta.</small>
+<small id="cubeMeaning">Arrastra el cubo para girarlo. Cada capa ocupa la misma proporción que su tramo en la recta.</small>
 <h2>¿Y si cambiamos el exponente?</h2>
 <p>Con cuadrados, a veces encaja. El último teorema de Fermat afirma que para cualquier entero <i>n</i> mayor que 2, la igualdad <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> no tiene soluciones en enteros positivos.</p>
 </section>
-</main><script>
+</main><script type="module">
+import {powerGrouping,powerDiagram} from "../lib/fermat-powers.js";
 (()=>{
  const by=id=>document.getElementById(id),bar=by('powerN'),track=by('powerTrack'),fmt=v=>v.toLocaleString('es-ES');
  const triples=[],slider=by('pySlider');
@@ -127,9 +148,25 @@ figure svg.linear{width:100%;aspect-ratio:6}
  }
  slider.addEventListener('input',showTriple);showTriple();
  const cube=by('cube345');
- let angle=.72,tilt=.53,drag=null,parts=[];
+ let angle=.72,tilt=.53,drag=null,parts=[],currentN=3;
+ const namesByDimension=['','fila','cuadrícula','cubo'];
+ const countLabel=(v,base,exp)=>v<=999999n?fmt(v):base+'<sup>'+exp+'</sup>';
+ function showGroups(x,y,z,n){
+  const descriptions=[x,y,z].map(v=>powerGrouping(v,n));
+  const levels=descriptions[2].layers;
+  by('powerLayers').innerHTML=levels.map((d,i)=>'<span class="power-layer">'+(i===levels.length-1?(d===2?'Cuadrado':d===3?'Cubo':'Fila'):namesByDimension[d]+' de grupos')+' · '+d+'</span>').join('<span aria-hidden="true">→</span>');
+  by('powerLayers').setAttribute('aria-label','Exponente '+n+' = '+levels.join(' + ')+'. Cada nivel multiplica por la base elevada a su dimensión.');
+  by('powerShapes').innerHTML=descriptions.map((q,i)=>{
+   const label=n===2?'Cuadrado de '+q.base+' por '+q.base:n===3?'Cubo de '+q.base+' por '+q.base+' por '+q.base:fmt(q.units)+' cubos de '+fmt(q.unitValue)+' unidades agrupados en '+q.layers.join(' + ')+' niveles de agrupación';
+   const detail=n===2||n===3?fmt(q.total)+' unidades':countLabel(q.units,q.base,n-3)+' cubos × '+fmt(q.unitValue);
+   return '<div class="power-shape" data-base="'+q.base+'" data-exponent="'+n+'" data-units="'+q.units+'" data-total="'+q.total+'"><h4>'+['Azul','Amarillo','Referencia'][i]+' · '+q.base+'<sup>'+n+'</sup></h4><svg viewBox="0 0 140 100" role="img" aria-label="'+label+'">'+powerDiagram(q)+'</svg><p title="'+fmt(q.total)+' unidades en total">'+detail+'</p></div>';
+  }).join('');
+  const description=n===2?'Una cuadrícula de unidades; el exponente 2 corresponde al área.':n===3?'Un cubo de unidades; el exponente 3 corresponde al volumen.':n<=6?'Cada cubo representa la base al cubo; se agrupan en '+namesByDimension[levels[0]]+(levels[0]===3?' (un cubo de cubos).':'.'):'Cada nivel agrupa los del nivel interior. '+n+' = '+levels.join(' + ')+'; la forma de fuera es '+namesByDimension[levels[0]]+'.';
+  by('powerGroupingNote').textContent=description+' Esquema con hasta 5 elementos por eje; los recuentos son exactos.'+(n>3?' Es una agrupación, no una geometría espacial de '+n+' dimensiones.':'');
+ }
  function powers(){
   const x=+by('blueSide').value,y=+by('side').value,z=Math.ceil(Math.sqrt(x*x+y*y)),n=+bar.value;
+  currentN=n;
   const pow=v=>BigInt(v)**BigInt(n);
   const a=pow(x),b=pow(y),c=pow(z),d=c-a-b;
   parts=[a,b,d].map(v=>Number(v)/Number(c));
@@ -139,10 +176,18 @@ figure svg.linear{width:100%;aspect-ratio:6}
   by('powerResult').textContent=fmt(a+b)+' de '+fmt(c)+(d===0n?' · Encaje exacto':'');
   by('cubeEquation').innerHTML=x+'<sup>'+n+'</sup> + '+y+'<sup>'+n+'</sup> '+(d===0n?'=':'≠')+' '+z+'<sup>'+n+'</sup>';
   by('cubePhrase').textContent=d===0n?"you're simply elegant":"why can't I be you";
-  cube.setAttribute('aria-label','Proporciones en el cubo. '+by('powerResult').textContent+'. Gira con las flechas.');
+  showGroups(x,y,z,n);
+  cube.setAttribute('aria-label',(n===2?'Proporciones en el cuadrado. ':'Proporciones en el cubo. ')+by('powerResult').textContent+(n===2?'':'. Gira con las flechas.'));
+  cube.tabIndex=n===2?-1:0;
+  by('cubeMeaning').textContent=n===2?'El área coloreada conserva las proporciones de la barra.':'Este cubo compara las proporciones de la barra, no la cantidad literal de cubos. Arrástralo para girarlo.';
   render();
  }
  function render(){
+  if(currentN===2){
+   let start=-75;
+   cube.innerHTML=parts.map((v,i)=>{const w=150*v;const rect='<rect x="'+start+'" y="-75" width="'+w+'" height="150" fill="var(--'+['a','b','c'][i]+')" fill-opacity="'+(i===2?.22:1)+'" stroke="var(--ink)" stroke-opacity=".3"/>';start+=w;return rect}).join('');
+   return;
+  }
   const co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
   const depth=[co*ct,si*ct,st];
   const project=([x,y,z])=>[140*(si*x-co*y),140*(st*(co*x+si*y)-ct*z)].join(',');
@@ -169,10 +214,10 @@ figure svg.linear{width:100%;aspect-ratio:6}
  }
  bar.addEventListener('input',powers);
  for(const id of ['blueSide','side'])by(id).addEventListener('input',()=>{if(page===2)powers()});
- cube.onpointerdown=e=>{cube.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
+ cube.onpointerdown=e=>{if(currentN===2)return;cube.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
  cube.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.012));render()}};
  cube.onlostpointercapture=()=>drag=null;
- cube.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.key==='ArrowUp'?.2:e.key==='ArrowDown'?-.2:0)));render()}};
+ cube.onkeydown=e=>{if(currentN===2)return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.key==='ArrowUp'?.2:e.key==='ArrowDown'?-.2:0)));render()}};
  const pages=['elegant','squares','more3'],names=['Recta','Cuadrado','3D y más'];
  let page=0;
  function go(to){
