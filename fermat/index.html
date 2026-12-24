@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fermat · Galaxiaplanismo Lab</title>
-<link rel="stylesheet" href="../style/navigation.css?v=categories1">
+<link rel="stylesheet" href="../style/navigation.css?v=categories1"><link rel="stylesheet" href="../style/wizard.css?v=2">
 <style>
 .lab-links .lab-icon{width:21px;height:21px}
 :root{--ink:CanvasText} @media(prefers-color-scheme:light){body{--panel:#f6f7f9}} @media(prefers-color-scheme:dark){body{--panel:#25282e}}
@@ -34,11 +34,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 #cube345:active{cursor:grabbing}
 @media(max-width:590px){.cubeRow{grid-template-columns:1fr;gap:0}#cube345{max-width:230px}}
 #more3{margin-top:16px}
-.steps{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:18px 0}
-.steps button{font:inherit;font-weight:600;background:transparent;color:inherit;border:1px solid var(--line);border-radius:24px;padding:8px 14px;cursor:pointer}
-.steps button:disabled{opacity:.42;cursor:default}
-#nextStep:not(:disabled){background:CanvasText;color:Canvas}
-@media(max-width:480px){#stepName{order:-1;width:100%;text-align:center}}
+
 #pyLine i:nth-child(3),#pyKey span:nth-child(3):before{background:#20aa92}
 #pyResult{font-weight:600}
 .songLine{font:italic 500 clamp(1.7rem,5vw,2.4rem) Georgia,serif;text-align:center;margin:14px 0 20px}
@@ -52,11 +48,11 @@ figure svg.linear{width:100%;aspect-ratio:6}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
-<div class="steps" role="group" aria-label="Pasos">
-<button type="button" id="prevStep" disabled>← Anterior</button>
-<strong id="stepName" aria-live="polite">1 de 3 · Recta</strong>
-<button type="button" id="nextStep">Siguiente →</button>
-</div>
+<nav class="steps lab-step-nav" aria-label="Pasos de Fermat">
+<button type="button" id="prevStep" class="lab-step-prev" aria-label="Anterior" disabled>← Anterior</button>
+<strong id="stepName" class="lab-step-progress" aria-live="polite" aria-atomic="true">1 / 3 · Recta</strong>
+<button type="button" id="nextStep" class="lab-step-next" aria-label="Siguiente">Siguiente →</button>
+</nav>
 <section id="elegant" aria-labelledby="elegantTitle">
 <h2 id="elegantTitle" lang="en">you're simply elegant</h2>
 <p style="text-align:center;font-size:.9rem;margin:-10px 0 24px">Robert Smith (The Cure) · <cite lang="en"><a href="https://www.allmusic.com/song/why-cant-i-be-you-mt0007516608">Why Can’t I Be You?</a></cite> (1987)</p>
@@ -193,10 +189,12 @@ figure svg.linear{width:100%;aspect-ratio:6}
   by(to===2?'cubeControls':'squareControls').append(by('sharedSides'));
   page=to;
   pages.forEach((id,i)=>by(id).hidden=i!==page);
-  by('stepName').textContent=(page+1)+' de 3 · '+names[page];
+  by('stepName').textContent=(page+1)+' / 3 · '+names[page];
   by('prevStep').disabled=page===0;
   by('nextStep').disabled=page===2;
   if(page===2)powers();
+  const heading=by(pages[page]).querySelector('h2,h3')||by(pages[page]);
+  heading.tabIndex=-1;heading.focus({preventScroll:true});
  }
  by('prevStep').onclick=()=>go(page-1);
  by('nextStep').onclick=()=>go(page+1);

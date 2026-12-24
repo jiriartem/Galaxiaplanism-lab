@@ -98,6 +98,62 @@ class BrowserSmoke(unittest.TestCase):
                 nav.get_by_role('link', name='Inicio', exact=True).click()
                 expect(page).to_have_url(self.base + 'index.html')
 
+    def test_step_navigation(self):
+        for mobile in (False, True):
+            for url, final in (
+                    ('research/observed-data.html', 4),
+                    ('analysis/', 3),
+                    ('demo/', 5),
+                    ('fermat/', 3)):
+                with self.subTest(mobile=mobile, url=url):
+                    page = self.open(url, mobile)
+                    nav = page.locator('.lab-step-nav').first
+                    previous = nav.locator('.lab-step-prev')
+                    next_step = nav.locator('.lab-step-next')
+                    progress = nav.locator('.lab-step-progress')
+                    expect(progress).to_contain_text('1 /')
+                    expect(previous).to_be_disabled()
+                    expect(next_step).to_be_enabled()
+                    nav.scroll_into_view_if_needed()
+                    self.assertTrue(nav.evaluate("""el => {
+                        const [a,b]=el.querySelectorAll('button');
+                        const ar=a.getBoundingClientRect(), br=b.getBoundingClientRect();
+                        const r=el.getBoundingClientRect();
+                        return ar.height>=44 && br.height>=44 &&
+                            Math.abs(ar.width-br.width)<1 &&
+                            r.left>=0 && r.right<=innerWidth+1 &&
+                            ar.right<br.left &&
+                            getComputedStyle(el).position==='sticky';
+                    }"""))
+                    next_step.click()
+                    expect(progress).to_contain_text('2 /')
+                    expect(previous).to_be_enabled()
+                    previous.click()
+                    expect(progress).to_contain_text('1 /')
+                    expect(previous).to_be_disabled()
+                    for i in range(2, final+1):
+                        next_step.click()
+                        expect(progress).to_contain_text(f'{i} /')
+                    if url == 'demo/':
+                        # The demo intentionally allows a new phenomenon after the last step.
+                        expect(next_step).to_contain_text('Elegir otro fenómeno')
+                        next_step.click()
+                        expect(progress).to_contain_text('2 /')
+                    else:
+                        expect(next_step).to_be_disabled()
+
+    def test_mission_step_navigation(self):
+        page = self.open('pi/', mobile=True)
+        page.locator('.lab-wizard-nav .lab-step-next').click()
+        nav = page.get_by_role('navigation', name='Pantallas de la misión')
+        progress = nav.locator('.lab-step-progress')
+        expect(progress).to_have_text('1 / 6')
+        expect(nav.locator('#missionPrev')).to_be_disabled()
+        nav.locator('#missionNext').click()
+        expect(progress).to_have_text('2 / 6')
+        nav.locator('#missionPrev').click()
+        expect(progress).to_have_text('1 / 6')
+
     def test_catalog_compare_reload_and_export(self):
         for mobile in (False, True):
             with self.subTest(mobile=mobile):
