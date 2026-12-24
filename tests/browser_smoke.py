@@ -125,6 +125,11 @@ class BrowserSmoke(unittest.TestCase):
                 page = self.open('fermat/', mobile)
                 page.locator('#nextStep').click()
                 page.locator('#nextStep').click()
+                for exp, gap in ((2,0),(3,34),(4,288),(5,1858)):
+                    expect(page.locator(f'.fringe-card[data-n="{exp}"]')).to_have_attribute('data-gap', str(gap))
+                page.locator('.fringe-card[data-n="5"]').click()
+                expect(page.locator('#powerN')).to_have_value('5')
+                expect(page.locator('.fringe-card[data-n="5"]')).to_have_attribute('aria-pressed', 'true')
                 for n in (2, 3, 4, 5, 6, 7, 9, 20):
                     page.locator('#powerN').evaluate(
                         '(el,n) => {el.value=n;el.dispatchEvent(new Event("input",{bubbles:true}))}', n)
@@ -133,6 +138,9 @@ class BrowserSmoke(unittest.TestCase):
                     expect(target).to_have_attribute('data-total', str(5**n))
                     expect(target).to_have_attribute('data-units', str(5**max(0,n-3)))
                     expect(page.locator('.power-shape')).to_have_count(3)
+                    expect(page.locator(f'.fringe-card[data-n="{n}"]')).to_have_attribute(
+                        'data-gap', str(5**n-3**n-4**n))
+                    expect(page.locator(f'.fringe-card[data-n="{n}"]')).to_have_attribute('aria-pressed', 'true')
                     self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
                 page.locator('#blueSide').evaluate(
                     'el => {el.value=6;el.dispatchEvent(new Event("input",{bubbles:true}))}')

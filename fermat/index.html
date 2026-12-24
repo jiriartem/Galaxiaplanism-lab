@@ -4,6 +4,13 @@
 <link rel="stylesheet" href="../style/navigation.css?v=categories1"><link rel="stylesheet" href="../style/wizard.css?v=2">
 <style>
 .lab-links .lab-icon{width:21px;height:21px}
+*,*::before,*::after{box-sizing:border-box}
+main,.cubeRow>*,#more3{min-width:0;max-width:100%}
+input[type=range]{display:block;margin:0;max-width:100%}
+#powerTrack b{transform:translateX(-100%);pointer-events:none}
+#cubeEquation{overflow-wrap:anywhere}
+.fringe-card{overflow-wrap:anywhere}
+
 :root{--ink:CanvasText} @media(prefers-color-scheme:light){body{--panel:#f6f7f9}} @media(prefers-color-scheme:dark){body{--panel:#25282e}}
 :root{color-scheme:light dark;--line:#8885;--panel:#8881}body{max-width:820px;margin:auto;padding:clamp(16px,4vw,36px);font:16px/1.55 system-ui}a{color:inherit}nav{font-size:.9rem}h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.04em;margin:.65em 0 .2em}p{margin:.5em 0 1em}figure{margin:1.3em 0;padding:clamp(12px,3vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:16px}figure svg{display:block;width:100%;margin:1em auto}text{fill:currentColor;font:600 19px system-ui}label{display:block;font-weight:600}input{width:100%;min-width:0;height:32px;accent-color:#ce9116;cursor:pointer}output{display:block;text-align:center}main p strong{font-size:1.14em}h2{font-size:1.15em;margin-bottom:0}small{display:block;text-align:center}
 figure{--blue:#3484df;--orange:#ef7925;--yellow:#f6cb38;--muted:#92979d55;--background:var(--panel);font-variant-numeric:tabular-nums}
@@ -53,6 +60,19 @@ figure svg.linear{width:100%;aspect-ratio:6}
 .power-shape p{margin:0;font-size:clamp(.65rem,1.9vw,.86rem);line-height:1.35;overflow-wrap:anywhere}
 #powerGroupingNote{font-size:.77rem;line-height:1.4;margin:8px 0 0;opacity:.85}
 #cubeMeaning{font-weight:500;margin-top:8px}
+.fringe-panel{margin:12px 0 18px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.fringe-panel h3{margin:0 0 4px;font-size:1.04rem}
+.fringe-panel p{font-size:.84rem;margin:5px 0 9px;line-height:1.4}
+.fringe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,62px),1fr));gap:7px}
+.fringe-card{font:inherit;min-width:0;color:inherit;background:Canvas;border:1px solid var(--line);border-radius:10px;padding:6px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center}
+.fringe-card[aria-pressed=true]{border:2px solid currentColor;padding:5px 2px}
+.fringe-card:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.fringe-card svg{display:block;width:100%;max-width:100px;height:auto;margin:2px 0}
+.fringe-card strong{font-size:.88rem}
+.fringe-card small{font-size:clamp(.65rem,1.8vw,.83rem);line-height:1.35;overflow-wrap:anywhere;max-width:100%}
+.fringe-note{opacity:.85}
+@media(min-width:650px){.fringe-grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}}
+
 @media(max-width:400px){.power-shape{padding:6px 3px}.power-shapes{gap:4px}.power-layer{padding:3px 5px}}
 
 #smash{background:var(--panel);box-shadow:0 2px 0 var(--line)}
@@ -109,6 +129,12 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <div id="cubeControls"></div>
 <label for="powerN">Exponente n</label>
 <input type="range" min="2" max="20" step="1" value="3" id="powerN">
+<section class="fringe-panel" aria-labelledby="fringeTitle">
+<h3 id="fringeTitle">¿Cómo aparece la franja al subir la potencia?</h3>
+<p id="fringeReference"></p>
+<div class="fringe-grid" id="fringeExamples" role="group" aria-label="Comparar exponentes"></div>
+<p class="fringe-note" id="fringeNote">La franja gris indica el hueco. Los cuadrados son proporcionales a las cantidades, no una construcción literal de dimensiones superiores. Selecciona un exponente para explorarlo.</p>
+</section>
 <section class="power-hierarchy" aria-labelledby="powerHierarchyTitle">
 <h3 id="powerHierarchyTitle">De cuadrados a cubos agrupados</h3>
 <div id="powerLayers" aria-label="Niveles de agrupación"></div>
@@ -127,7 +153,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <p>Con cuadrados, a veces encaja. El último teorema de Fermat afirma que para cualquier entero <i>n</i> mayor que 2, la igualdad <i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup> no tiene soluciones en enteros positivos.</p>
 </section>
 </main><script type="module">
-import {powerGrouping,powerDiagram} from "../lib/fermat-powers.js";
+import {powerGrouping,powerDiagram,powerComparison} from "../lib/fermat-powers.js";
 (()=>{
  const by=id=>document.getElementById(id),bar=by('powerN'),track=by('powerTrack'),fmt=v=>v.toLocaleString('es-ES');
  const triples=[],slider=by('pySlider');
@@ -164,12 +190,39 @@ import {powerGrouping,powerDiagram} from "../lib/fermat-powers.js";
   const description=n===2?'Una cuadrícula de unidades; el exponente 2 corresponde al área.':n===3?'Un cubo de unidades; el exponente 3 corresponde al volumen.':n<=6?'Cada cubo representa la base al cubo; se agrupan en '+namesByDimension[levels[0]]+(levels[0]===3?' (un cubo de cubos).':'.'):'Cada nivel agrupa los del nivel interior. '+n+' = '+levels.join(' + ')+'; la forma de fuera es '+namesByDimension[levels[0]]+'.';
   by('powerGroupingNote').textContent=description+' Esquema con hasta 5 elementos por eje; los recuentos son exactos.'+(n>3?' Es una agrupación, no una geometría espacial de '+n+' dimensiones.':'');
  }
+ // Preserve the first square's reference base for every exponent.
+ function showFringes(x,y,n){
+  const first=powerComparison(x,y,2);
+  by('fringeReference').textContent='Referencia '+x+' – '+y+' – '+first.z+' · '+(first.gap===0n?'encaje pitagórico con n = 2.':'ya hay hueco con n = 2.');
+  const exponents=n<=5?[2,3,4,5]:[2,3,4,5,n];
+  by('fringeExamples').innerHTML=exponents.map(exp=>{
+   const q=powerComparison(x,y,exp), blue=92*q.blueEdge, total=92*q.filledEdge, gapPct=q.parts[2]*100;
+   const percentage=q.gap===0n?'0 %':gapPct<.1?'menos de 0,1 %':gapPct.toLocaleString('es-ES',{maximumFractionDigits:1})+' %';
+   const label=q.gap===0n?'Encaje exacto':q.gap<=99999999n?'Hueco: '+fmt(q.gap):'Hueco: '+percentage;
+   return '<button type="button" class="fringe-card" data-n="'+exp+'" data-gap="'+q.gap+'" data-capacity="'+q.capacity+'" aria-pressed="'+(exp===n)+'" aria-label="Exponente '+exp+'. Hueco '+fmt(q.gap)+' de '+fmt(q.capacity)+' unidades. '+percentage+'" title="'+fmt(q.a)+' + '+fmt(q.b)+' de '+fmt(q.capacity)+'; hueco '+fmt(q.gap)+'">'+
+    '<strong>n = '+exp+'</strong><svg viewBox="0 0 100 100" aria-hidden="true">'+
+    '<rect x="4" y="4" width="92" height="92" fill="var(--c)" fill-opacity=".48"/>'+
+    '<defs><pattern id="fringeHatch'+exp+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="var(--ink)" stroke-opacity=".27" stroke-width="1"/></pattern></defs>'+
+    '<rect x="4" y="4" width="92" height="92" fill="url(#fringeHatch'+exp+')"/>'+
+    '<rect x="4" y="4" width="'+total+'" height="'+total+'" fill="var(--b)"/>'+
+    '<rect x="4" y="4" width="'+blue+'" height="'+blue+'" fill="var(--a)"/>'+
+    '<rect x="4" y="4" width="92" height="92" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width=".8"/></svg>'+
+    '<small>'+label+'</small>'+(q.gap!==0n&&q.gap<=99999999n?'<small>'+percentage+'</small>':'')+'</button>';
+  }).join('');
+ }
+ by('fringeExamples').addEventListener('click',e=>{
+  const card=e.target.closest('button[data-n]');
+  if(!card)return;
+  bar.value=card.dataset.n;
+  bar.dispatchEvent(new Event('input',{bubbles:true}));
+  by('fringeExamples').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+ });
  function powers(){
-  const x=+by('blueSide').value,y=+by('side').value,z=Math.ceil(Math.sqrt(x*x+y*y)),n=+bar.value;
+  const x=+by('blueSide').value,y=+by('side').value,n=+bar.value;
   currentN=n;
-  const pow=v=>BigInt(v)**BigInt(n);
-  const a=pow(x),b=pow(y),c=pow(z),d=c-a-b;
-  parts=[a,b,d].map(v=>Number(v)/Number(c));
+  const q=powerComparison(x,y,n),z=q.z,a=q.a,b=q.b,c=q.capacity,d=q.gap;
+  parts=q.parts;
+  showFringes(x,y,n);
   parts.forEach((v,i)=>track.children[i].style.width=100*v+'%');
   track.lastElementChild.style.left='100%';
   by('powerKey').innerHTML=[a,b,d].map((v,i)=>'<span>'+(i===2?'Faltan ':[x,y][i]+'<sup>'+n+'</sup> = ')+fmt(v)+'</span>').join('');
