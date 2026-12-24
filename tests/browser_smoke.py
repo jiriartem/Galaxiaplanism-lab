@@ -98,6 +98,22 @@ class BrowserSmoke(unittest.TestCase):
                 nav.get_by_role('link', name='Inicio', exact=True).click()
                 expect(page).to_have_url(self.base + 'index.html')
 
+    def test_related_repositories(self):
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('index.html', mobile)
+                link = page.get_by_role('link', name='Otros repositorios', exact=True)
+                expect(link).to_have_count(1)
+                expect(page.locator('footer').get_by_role('link', name='Otros repositorios')).to_be_visible()
+                expect(page.locator('.lab-submenu').get_by_role('link', name='Otros repositorios')).to_have_count(0)
+                link.click()
+                expect(page).to_have_url(self.base + 'repositorios.html')
+                expect(page.get_by_role('heading', name='Otros repositorios')).to_be_visible()
+                expect(page.locator('.repo-link')).to_have_count(12)
+                self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
+                page.get_by_role('link', name='Volver a Galaxiaplanismo Lab').click()
+                expect(page).to_have_url(self.base + 'index.html')
+
     def test_step_navigation(self):
         for mobile in (False, True):
             for url, final in (

@@ -89,5 +89,19 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn("knowledge/", hrefs)
         self.assertIn("knowledge/", [i["url"] for i in groups[-1]["items"]])
 
+    def test_related_repositories_footer_only(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        footer = re.search(r"<footer>.*?</footer>", home, re.S).group()
+        self.assertEqual(home.count('href="repositorios.html"'), 1)
+        self.assertIn('href="repositorios.html"', footer)
+        self.assertNotIn("repositorios.html", (ROOT / "lib/navigation.js").read_text(encoding="utf-8"))
+        page = Tags(ROOT / "repositorios.html").tags
+        links = [a["href"] for t, a in page if t == "a" and a.get("class") == "repo-link"]
+        self.assertEqual(len(links), 12)
+        self.assertEqual(len(set(links)), 12)
+        self.assertTrue(all(x.startswith("https://github.com/jiriartem/") for x in links))
+        self.assertTrue(any(t == "a" and a.get("href") == "index.html" for t, a in page))
+        self.assertTrue(any(t == "link" and a.get("href") == BASE + "repositorios.html" for t, a in page))
+
 if __name__ == "__main__":
     unittest.main()
