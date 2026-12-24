@@ -155,6 +155,37 @@ class BrowserSmoke(unittest.TestCase):
                 page.keyboard.press('ArrowRight')
                 self.assertNotEqual(cube.inner_html(), before)
 
+    def test_fermat_valid_case(self):
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('fermat/', mobile)
+                page.locator('#nextStep').click()
+                page.locator('#smash').click()
+                expect(page.locator('#squarePhrase')).to_have_text("why can't I be you")
+                page.locator('#validCase').click()
+                expect(page.locator('#squarePhrase')).to_have_text("you're simply elegant")
+                page.locator('#nextStep').click()
+                for n in (2, 3, 5, 10, 20):
+                    page.locator('#powerN').evaluate(
+                        '(el,n) => {el.value=n;el.dispatchEvent(new Event("input",{bubbles:true}))}', n)
+                    if n > 2:
+                        expect(page.locator('#cubePhrase')).to_have_text("why can't I be you")
+                    page.locator('#smash').click()
+                    expect(page.locator('#cubePhrase')).to_have_text("why can't I be you")
+                    page.locator('#validCase').click()
+                    expect(page.locator('#powerN')).to_have_value('2')
+                    expect(page.locator('#cubePhrase')).to_have_text("you're simply elegant")
+                    expect(page.locator('.fringe-card[data-n="2"]')).to_have_attribute('data-gap', '0')
+                    expect(page.locator('.fringe-card[data-n="2"]')).to_have_attribute('aria-pressed', 'true')
+                    expect(page.locator('#powerResult')).to_contain_text('Encaje exacto')
+                    self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
+                sides = [page.locator('#'+id).input_value() for id in ('blueSide','side')]
+                page.locator('#powerN').evaluate(
+                    'el => {el.value=20;el.dispatchEvent(new Event("input",{bubbles:true}))}')
+                page.locator('#validCase').click()
+                self.assertEqual(sides, [page.locator('#'+id).input_value() for id in ('blueSide','side')])
+                expect(page.locator('#cubePhrase')).to_have_text("you're simply elegant")
+
     def test_step_navigation(self):
         for mobile in (False, True):
             for url, final in (

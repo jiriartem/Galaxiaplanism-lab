@@ -75,7 +75,9 @@ figure svg.linear{width:100%;aspect-ratio:6}
 
 @media(max-width:400px){.power-shape{padding:6px 3px}.power-shapes{gap:4px}.power-layer{padding:3px 5px}}
 
-#smash{background:var(--panel);box-shadow:0 2px 0 var(--line)}
+#smash,#validCase{background:var(--panel);box-shadow:0 2px 0 var(--line)}
+#validCase{border-color:#158975}
+#validCase:active{transform:translateY(2px);box-shadow:none}
 #smash span{display:inline-block;transition:transform .16s ease}
 #smash:hover span{transform:rotate(-12deg) scale(1.13)}
 #smash:active{transform:translateY(2px);box-shadow:none}
@@ -105,7 +107,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 <button type="button" id="linear" aria-pressed="false">n &lt; 2</button>
 <button type="button" id="example60" aria-controls="explain60">36² + 48² = 60²</button>
 </div>
-<div id="squareControls"><div id="sharedSides"><div class="modes"><button type="button" id="smash"><span aria-hidden="true">🎲💥</span> random smash</button></div><div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
+<div id="squareControls"><div id="sharedSides"><div class="modes"><button type="button" id="smash"><span aria-hidden="true">🎲💥</span> random smash</button><button type="button" id="validCase" title="Elige una terna pitagórica y vuelve a n = 2"><span aria-hidden="true">✓</span> Encaje exacto · n = 2</button></div><div class="controls"><div><label for="blueSide">Lado azul</label><input id="blueSide" type="range" min="1" max="200" value="3" step="1"></div><div><label for="side">Lado amarillo</label><input id="side" type="range" min="1" max="200" value="4" step="1"></div></div>
 <div id="family">
 <label for="factor345">Proporción 3-4-5 · multiplicador k</label>
 <input id="factor345" type="range" min="1" max="50" value="1" step="1">
@@ -294,6 +296,25 @@ import {powerGrouping,powerDiagram,powerComparison} from "../lib/fermat-powers.j
   const heading=by(pages[page]).querySelector('h2,h3')||by(pages[page]);
   heading.tabIndex=-1;heading.focus({preventScroll:true});
  }
+ // The positive-integer equality is possible at n=2, never at n>2.
+ by('validCase').onclick=()=>{
+  const blue=by('blueSide'), yellow=by('side');
+  const oldX=+blue.value, oldY=+yellow.value;
+  const keep=page===2&&+bar.value>2&&powerComparison(oldX,oldY,2).gap===0n;
+  // Preserve a valid reference when returning from higher powers; otherwise
+  // select a different Pythagorean pair within both sliders' bounds.
+  if(!keep){
+   const candidates=triples.flatMap(([x,y])=>{
+    const limit=Math.min(Math.floor(+blue.max/x),Math.floor(+yellow.max/y));
+    return Array.from({length:limit},(_,i)=>[x*(i+1),y*(i+1)]);
+   }).filter(([x,y])=>x!==oldX||y!==oldY);
+   const [x,y]=candidates[Math.floor(Math.random()*candidates.length)];
+   blue.value=x;yellow.value=y;
+  }
+  bar.value=2;
+  by('square').click();
+  for(const control of [blue,yellow])control.dispatchEvent(new Event('input',{bubbles:true}));
+ };
  by('prevStep').onclick=()=>go(page-1);
  by('nextStep').onclick=()=>go(page+1);
 })();
