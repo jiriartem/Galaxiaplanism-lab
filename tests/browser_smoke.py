@@ -110,6 +110,11 @@ class BrowserSmoke(unittest.TestCase):
                 expect(page).to_have_url(self.base + 'repositorios.html')
                 expect(page.get_by_role('heading', name='Otros repositorios')).to_be_visible()
                 expect(page.locator('.repo-link')).to_have_count(12)
+                expect(page.locator('.repo-link[href^="https://jiriartem.github.io/"]')).to_have_count(3)
+                expect(page.locator('.repo-web')).to_have_count(4)
+                expect(page.locator('.repo-code')).to_have_count(3)
+                expect(page.get_by_role('link', name='Casio Live', exact=True)).to_have_attribute(
+                    'href', 'https://jiriartem.github.io/MidiToZoomMs/casio-live.html')
                 self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
                 page.get_by_role('link', name='Volver a Galaxiaplanismo Lab').click()
                 expect(page).to_have_url(self.base + 'index.html')

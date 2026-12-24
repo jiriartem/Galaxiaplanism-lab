@@ -99,7 +99,24 @@ class KnowledgeTests(unittest.TestCase):
         links = [a["href"] for t, a in page if t == "a" and a.get("class") == "repo-link"]
         self.assertEqual(len(links), 12)
         self.assertEqual(len(set(links)), 12)
-        self.assertTrue(all(x.startswith("https://github.com/jiriartem/") for x in links))
+        published = {
+            "https://jiriartem.github.io/html/bresenham.html",
+            "https://jiriartem.github.io/FermatEvenOdds/",
+            "https://jiriartem.github.io/MidiToZoomMs/",
+        }
+        self.assertEqual({x for x in links if x.startswith("https://jiriartem.github.io/")}, published)
+        self.assertTrue(all(x.startswith("https://github.com/jiriartem/") for x in links if x not in published))
+        code = {a["href"] for t, a in page if t == "a" and a.get("class") == "repo-code"}
+        self.assertEqual(code, {"https://github.com/jiriartem/html",
+                                "https://github.com/jiriartem/FermatEvenOdds",
+                                "https://github.com/jiriartem/MidiToZoomMs"})
+        additional_pages = {a["href"] for t, a in page if t == "a" and a.get("class") == "repo-web"}
+        self.assertEqual(additional_pages, {
+            "https://jiriartem.github.io/html/Transformada%20de%20Fourier/Fourier.html",
+            "https://jiriartem.github.io/MidiToZoomMs/casio.html",
+            "https://jiriartem.github.io/MidiToZoomMs/casio-live.html",
+            "https://jiriartem.github.io/MidiToZoomMs/casio-evolve.html",
+        })
         self.assertTrue(any(t == "a" and a.get("href") == "index.html" for t, a in page))
         self.assertTrue(any(t == "link" and a.get("href") == BASE + "repositorios.html" for t, a in page))
 
