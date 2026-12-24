@@ -1,35 +1,72 @@
-import {normalizedRoot,inverseSteps,parityClasses,sieve,exactResidual} from '../lib/fermat-exploration.js';
+import {normalizedRoot,inverseSteps,parityClasses,sieve,exactResidual,geometryLattice,lineProjection} from '../lib/fermat-exploration.js';
 const $=id=>document.getElementById(id);
 const fmt=x=>typeof x==='bigint'?x.toLocaleString('es-ES'):x.toLocaleString('es-ES',{maximumSignificantDigits:9});
 const path=points=>points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(3)+' '+y.toFixed(3)).join(' ');
 const colors=['#3484df','#ce9116','#a276d1'];
-function surface(n,L,points=[]){
-  const P=(x,y,z)=>[160+125*(x-y)/L,205+(42*(x+y)-150*z)/L];
+function surface(n,L,points=[],grid=null){
+  const P=(x,y,z)=>[160+125*(x-y)/L,180+(34*(x+y)-138*z)/L];
   let h='';
   const line=(a,b,color='currentColor',opacity=.28)=>'<path d="'+path([a,b])+'" fill="none" stroke="'+color+'" opacity="'+opacity+'"/>';
   for(let i=0;i<=5;i++){
     const a=L*i/5;h+=line(P(a,0,0),P(a,L,0))+line(P(0,a,0),P(L,a,0));
   }
   const section=(t,a)=>P(t* Math.cos(a)**(2/n),t*Math.sin(a)**(2/n),t);
-  for(let j=1;j<=6;j++)h+='<path d="'+path(Array.from({length:101},(_,i)=>section(L*j/6,i*Math.PI/200)))+'" fill="none" stroke="#159c88" stroke-width="1.6"/>';
+  const levels=grid?grid.axis:Array.from({length:6},(_,i)=>L*(i+1)/6);
+  for(const z of levels)h+='<path d="'+path(Array.from({length:101},(_,i)=>section(z,i*Math.PI/200)))+'" fill="none" stroke="#159c88" stroke-width="1.3"/>';
+  if(grid)h+='<path d="'+path(Array.from({length:101},(_,i)=>section(grid.selectedZ,i*Math.PI/200)))+'" fill="none" stroke="'+colors[2]+'" stroke-width="2.1"/>';
   for(let i=0;i<=12;i++)h+=line(P(0,0,0),section(L,i*Math.PI/24),'#159c88',.55);
   h+=line(P(0,0,0),P(L,0,0),'currentColor',1)+line(P(0,0,0),P(0,L,0),'currentColor',1)+line(P(0,0,0),P(0,0,L),'currentColor',1);
-  h+='<text x="290" y="252">x</text><text x="20" y="252">y</text><text x="166" y="50">z</text>';
+  h+='<text x="290" y="228">x</text><text x="20" y="228">y</text><text x="166" y="39">z</text>';
+  if(grid){
+    for(const t of grid.axis){
+      for(const [a,b,c,dx,dy] of [[t,0,0,4,10],[0,t,0,-12,10],[0,0,t,5,0]]){
+        const [px,py]=P(a,b,c);
+        h+='<path d="M'+(px-2)+' '+py+'h4" stroke="currentColor"/>';
+        if(t===grid.axis.at(-1)||t===grid.step||t%(2*grid.step)===0)h+='<text x="'+(px+dx)+'" y="'+(py+dy)+'" style="font-size:9px">'+t+'</text>';
+      }
+    }
+    for(const p of grid.points.filter(p=>!p.exact)){
+      const [cx,cy]=P(p.x,p.y,p.z);
+      h+='<circle class="lattice-point" cx="'+cx+'" cy="'+cy+'" r="1.25" fill="currentColor" opacity=".27"/>';
+    }
+    for(const p of grid.exact){
+      const [cx,cy]=P(p.x,p.y,p.z);
+      h+='<circle class="lattice-hit" data-triple="'+p.x+','+p.y+','+p.z+'" cx="'+cx+'" cy="'+cy+'" r="4.3" fill="#168f63" stroke="Canvas" stroke-width="1.2"><title>('+p.x+', '+p.y+', '+p.z+') · exacto</title></circle>';
+    }
+  }
   for(const p of points){
     const [cx,cy]=P(p.x,p.y,p.z);
     h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(p.exact?4:points.length>500?1.2:2.4)+'" fill="'+(p.exact?'#168f63':colors[2])+'" opacity="'+(points.length>500?.35:.85)+'"/>';
   }
   return {h,P};
 }
-function rootLine(x,y,z,L){
-  const pos=v=>24+272*v/L;
-  let h='<path d="M24 110H296" stroke="currentColor"/>';
-  const step=Math.max(1,Math.ceil(L/12));
-  for(let i=0;i<=L;i+=step)h+='<path d="M'+pos(i)+' 104v12" stroke="currentColor"/><text x="'+pos(i)+'" y="131" text-anchor="middle">'+i+'</text>';
-  [x,y,z].forEach((v,i)=>{
-    const end=[40,75,165][i],px=pos(v);
-    h+='<path d="M'+px+' 110V'+end+'" stroke="'+colors[i]+'" stroke-dasharray="3 2"/><circle cx="'+px+'" cy="110" r="5" fill="'+colors[i]+'"/><text text-anchor="middle" x="'+Math.max(46,Math.min(274,px))+'" y="'+(end+(i===2?15:-8))+'" fill="'+colors[i]+'">'+['x','y','z'][i]+' = '+fmt(v)+'</text>';
+function rootLine(x,y,z,L,q){
+  const pos=v=>lineProjection(v,0,L);
+  let h='<path d="M24 96H296" stroke="currentColor" stroke-width="1.5"/>';
+  // Every integer receives a tick at small scales; at large scales use a readable stride.
+  const step=Math.max(1,Math.ceil(L/48)), major=Math.max(1,Math.ceil(L/8/step))*step;
+  for(let i=0;i<=L;i+=step){
+    const labelled=i%major===0;
+    h+='<path d="M'+pos(i)+' '+(labelled?89:92)+'v'+(labelled?14:8)+'" stroke="currentColor" opacity="'+(labelled?.85:.45)+'"/>';
+    if(labelled)h+='<text x="'+pos(i)+'" y="119" text-anchor="middle" style="font-size:10px">'+i+'</text>';
+  }
+  if(L%major!==0)h+='<text x="296" y="119" text-anchor="end" style="font-size:10px">'+L+'</text>';
+  const labels=[['x',x,48,20],['y',y,160,20],['z',z,272,20]];
+  labels.forEach(([name,v,tx,ty],i)=>{
+    const px=pos(v);
+    h+='<path d="M'+px+' 96V'+(54+i*9)+'L'+tx+' 35" stroke="'+colors[i]+'" stroke-dasharray="3 2" fill="none"/>';
+    h+='<text text-anchor="middle" x="'+tx+'" y="'+ty+'" style="fill:'+colors[i]+';font-weight:600">'+name+'</text><text text-anchor="middle" x="'+tx+'" y="'+(ty+13)+'" style="fill:'+colors[i]+';font-size:11px">'+fmt(v)+'</text>';
   });
+  labels.forEach(([name,v],i)=>{
+    h+='<circle class="line-marker" data-name="'+name+'" data-value="'+v+'" cx="'+pos(v)+'" cy="96" r="4.5" fill="'+colors[i]+'" stroke="Canvas" stroke-width=".8"/>';
+  });
+  const sum=x+y;
+  h+='<path d="M'+pos(sum)+' 104v21" stroke="currentColor" stroke-dasharray="2 2"/><text x="'+Math.min(280,Math.max(46,pos(sum)))+'" y="139" text-anchor="middle" style="font-size:10px">x+y = '+sum+'</text>';
+  const floor=q?Number(q.lo):Math.floor(z), min=q?.exact?Math.max(0,floor-1):floor, max=floor+1;
+  const zoom=v=>lineProjection(v,min,max,45,275);
+  h+='<text x="160" y="173" text-anchor="middle" style="font-size:11px;font-weight:600">Ampliación de la misma recta</text><path d="M45 211H275" stroke="currentColor" stroke-width="1.5"/>';
+  for(let t=min;t<=max;t++)h+='<path d="M'+zoom(t)+' 203v16" stroke="currentColor"/><text x="'+zoom(t)+'" y="235" text-anchor="middle">'+t+'</text>';
+  h+='<circle class="zoom-z" cx="'+zoom(z)+'" cy="211" r="4.5" fill="'+colors[2]+'" stroke="Canvas" stroke-width=".8"/><text x="'+Math.min(250,Math.max(70,zoom(z)))+'" y="198" text-anchor="middle" style="fill:'+colors[2]+';font-size:11px">z</text>';
   return h;
 }
 export function initAdvanced(){
@@ -37,17 +74,24 @@ export function initAdvanced(){
   function geometry(){
     const x=+$('advX').value,y=+$('advY').value,n=+$('advN').value;
     $('advValues').textContent='x = '+x+' · y = '+y+' · n = '+n;
-    const {z}=normalizedRoot(x,y,n), L=x+y+1;
-    const {h,P}=surface(n,L);
+    const root=normalizedRoot(x,y,n), q=Number.isInteger(n)?inverseSteps(x,y,n):null;
+    const z=q?.exact?Number(q.lo):root.z, L=Math.max(8,x+y+1);
+    const lattice=geometryLattice(n,L);
+    const {h,P}=surface(n,L,[],{...lattice,selectedZ:z});
     const p=P(x,y,z);
-    $('advSurface').innerHTML=h+'<path d="'+path([P(0,0,0),P(x,0,0),P(x,y,0),p])+'" stroke="currentColor" stroke-dasharray="3 3" fill="none"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+colors[2]+'"/>';
-    const msg='x = '+x+', y = '+y+', z ≈ '+fmt(z);
-    $('advSurface').setAttribute('aria-label','Superficie para n = '+n+'. '+msg);
-    $('advLine').innerHTML=rootLine(x,y,z,L);
-    $('advLine').setAttribute('aria-label','Una recta: '+msg);
-    $('advResult').textContent=msg+' · distancia numérica al entero: '+fmt(Math.abs(z-Math.round(z)));
-    if(Number.isInteger(n)){
-      const q=inverseSteps(x,y,n);
+    const ring=q?.exact?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="none" stroke="#168f63" stroke-width="2"/>':'';
+    $('advSurface').innerHTML=h+'<path d="'+path([P(0,0,0),P(x,0,0),P(x,y,0),p])+'" stroke="currentColor" stroke-dasharray="3 3" fill="none"/>'+ring+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+colors[2]+'" stroke="Canvas" stroke-width=".8"/>';
+    const msg='x = '+x+', y = '+y+', z '+(q?.exact?'= ':'≈ ')+fmt(z);
+    const sampled=lattice.step===1?'Retícula entera de 1 a '+L:'Retícula muestreada: múltiplos de '+lattice.step+' hasta '+L;
+    $('advGridInfo').textContent=sampled+' · '+lattice.points.length+' ternas con x,y < z. '+(q?lattice.exact.length+' encajes exactos en la retícula.':'Exponente no entero; encajes no clasificados.');
+    $('advGridHits').textContent=q&&lattice.exact.length?lattice.exact.slice(0,6).map(p=>'('+p.x+', '+p.y+', '+p.z+')').join(' · ')+(lattice.exact.length>6?' · …':''):'';
+    $('advSurface').setAttribute('aria-label','Superficie para n = '+n+'. '+msg+'. '+$('advGridInfo').textContent);
+    $('advLine').innerHTML=rootLine(x,y,z,L,q);
+    $('advLine').setAttribute('aria-label','Una recta: '+msg+'. Escala común desde 0 hasta '+L);
+    const distance=Math.abs(z-Math.round(z));
+    const distanceText=q&&!q.exact&&distance===0?'inferior a la resolución decimal; la igualdad es falsa':fmt(distance);
+    $('advResult').textContent=msg+' · distancia al entero: '+distanceText;
+    if(q){
       $('advExact').textContent=q.exact?'Encaje entero exacto: z = '+q.lo:'Sin encaje entero: '+q.lo+' < z < '+q.hi+' (comprobación exacta BigInt).';
       $('inverseRows').innerHTML=q.steps.map(s=>'<tr><th scope="row">'+s.k+'</th><td>'+fmt(s.forward)+'</td><td>'+(typeof s.back==='number'?'≈ ':'')+fmt(s.back)+'</td></tr>').join('');
     }else{

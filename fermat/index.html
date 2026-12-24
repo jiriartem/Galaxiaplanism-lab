@@ -85,6 +85,7 @@ figure svg.linear{width:100%;aspect-ratio:6}
 #smash:hover span{transform:rotate(-12deg) scale(1.13)}
 #smash:active{transform:translateY(2px);box-shadow:none}
 .advanced-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.advanced-pair>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px;overflow-wrap:anywhere}.advanced-pair h3{margin:0;font-size:1rem}.advanced-pair svg,.mod-surface{width:100%;display:block}.advanced-pair svg text,.mod-surface text{font:12px system-ui}.mod-surface{max-width:380px;margin:auto}.advanced-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem;overflow-wrap:anywhere}.advanced-table th,.advanced-table td{padding:5px;border-bottom:1px solid var(--line);text-align:left}.advanced-table [aria-current]{background:var(--panel);font-weight:bold}.advanced-table caption{text-align:left}.advanced-note{font-weight:600}details{margin:10px 0}summary{cursor:pointer;padding:8px 0}#advPresets button{min-height:44px;padding:6px 12px}@media(max-width:480px){.advanced-pair{grid-template-columns:1fr}.advanced-pair svg{max-height:210px}.advanced-table{font-size:.78rem}}
+.adv-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.78rem;line-height:1.35}.adv-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-right:3px}.adv-grid-info{font-size:.8rem;margin:6px 0;line-height:1.4}#advSurface,#advLine{max-height:none}.adv-legend span{white-space:nowrap}
 </style>
 
 <main><h1>Fermat y los cuadrados de colores</h1>
@@ -160,14 +161,16 @@ figure svg.linear{width:100%;aspect-ratio:6}
 </section>
 <section id="advanced" hidden aria-labelledby="advancedTitle">
 <h2 id="advancedTitle">De la superficie a una única recta</h2>
-<p>Varía n: la superficie pasa del plano al cono circular y después a conos de sección generalizada. A la derecha, x, y y z conservan su apariencia; solo se desplaza z cuando cambia n.</p>
+<p>Varía n: la superficie pasa del plano al cono circular y después a conos de sección generalizada. Los puntos verdes son coincidencias enteras comprobadas; el punto morado es el resultado seleccionado. En la recta, x, y y z conservan su apariencia: solo se desplaza z cuando cambia n.</p>
 <div id="advancedControls"><div id="advShared">
 <div class="controls"><div><label for="advX">Longitud x (1–200)</label><input id="advX" type="range" min="1" max="200" value="3"></div><div><label for="advY">Longitud y (1–200)</label><input id="advY" type="range" min="1" max="200" value="4"></div><div><label for="advN">Exponente n (1–20)</label><input id="advN" type="range" min="1" max="20" step=".1" value="2"></div></div>
 <output id="advValues"></output><div class="modes" id="advPresets"><button type="button" data-n="1">n = 1</button><button type="button" data-n="2">n = 2</button><button type="button" data-n="3">n = 3</button><button type="button" data-n="4">n = 4</button></div>
 </div></div>
 <div class="advanced-pair">
-<div><h3>Complejizar</h3><svg id="advSurface" viewBox="0 0 320 265" role="img"></svg></div>
-<div><h3>Volver a lo básico</h3><svg id="advLine" viewBox="0 0 320 265" role="img"></svg></div>
+<div><h3>Superficie y retícula entera</h3><svg id="advSurface" viewBox="0 0 320 265" role="img"></svg>
+<div class="adv-legend"><span><i class="adv-dot" style="--dot:#999"></i> Candidato</span><span><i class="adv-dot" style="--dot:#168f63"></i> Encaje exacto</span><span><i class="adv-dot" style="--dot:#a276d1"></i> Punto elegido</span></div>
+<p id="advGridInfo" class="adv-grid-info"></p><p id="advGridHits" class="adv-grid-info"></p></div>
+<div><h3>Las tres longitudes en una recta</h3><svg id="advLine" viewBox="0 0 320 265" role="img"></svg><p class="adv-grid-info">Misma escala para x, y y z, desde cero. El detalle inferior amplía el intervalo entero que contiene a z; no redondea su posición.</p></div>
 </div>
 <output id="advResult" aria-live="polite"></output><p id="advExact" class="advanced-note"></p>
 <p>z = (x<sup>n</sup> + y<sup>n</sup>)<sup>1/n</sup>. Cada superficie es bidimensional en el espacio de tres coordenadas; n selecciona un corte de una familia en cuatro coordenadas, no una cuarta dimensión física. Al crecer n, z tiende al mayor de x e y.</p>
