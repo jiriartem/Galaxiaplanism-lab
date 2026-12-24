@@ -410,3 +410,13 @@ Consulta: 2026-12-22. Ámbito: [Del sistema solar hacia fuera](solar-outward.htm
 - NASA Cassini: https://science.nasa.gov/saturn/moons/epimetheus/ — intercambio de órbitas de Jano y Epimeteo, resonancia 1:1, mecanismo gravitatorio de referencia. No hay evidencia aquí de un rebote de ondas.
 
 - Navarro, T., Schubert, G. y Lebonnois, S. (2018). *Atmospheric mountain wave generation on Venus and its influence on the solid planet’s rotation rate*. Nature Geoscience 11, 487–491. https://doi.org/10.1038/s41561-018-0157-x — ondas observadas por Akatsuki, simulaciones de circulación e intercambio con el sólido; estimación de variación del período de ~2 min por día solar de Venus. No confundir ondas de gravedad atmosféricas con ondas gravitacionales del espacio-tiempo.
+
+## Lentes gravitacionales: del objeto a la apariencia
+
+Referencias observacionales de la [introducción del analizador](../analysis/). Las imágenes compuestas de telescopios no son reproducciones del color visible a simple vista. Las reconstrucciones de la fuente dependen del modelo de lente utilizado.
+
+- ESA/Webb (2025). [Einstein ring in SMACSJ0028.2-7537](https://esawebb.org/images/potm2503a/). Imagen y filtros de la observación: una galaxia espiral de fondo aparece como un anillo alrededor de una galaxia elíptica delantera.
+- ESA/Hubble (2022). [A mirrored galaxy](https://esahubble.org/images/potw2229a/). SGAS J143845+145407: imágenes múltiples por lente gravitacional. Crédito: ESA/Hubble & NASA, J. Rigby.
+- ESA/Hubble (2019). [Sunburst Arc](https://esahubble.org/images/heic1920a/). Al menos doce imágenes de una galaxia de fondo distribuidas en cuatro arcos. Crédito: ESA/Hubble, NASA, Rivera-Thorsen et al.
+- ESA/Hubble (2017). [MACS2129-1](https://esahubble.org/images/opo1726a/). Observación y reconstrucción estimada de la fuente, diferenciadas en los recuadros.
+- NASA (2017). [Hubble pushed beyond limits to spot clumps of new stars in distant galaxy](https://science.nasa.gov/missions/hubble/hubble-pushed-beyond-limits-to-spot-clumps-of-new-stars-in-distant-galaxy/). Trabajo de Traci Johnson, Jane Rigby y sus equipos sobre SGAS J1110 y la reconstrucción de estructuras amplificadas por lente.

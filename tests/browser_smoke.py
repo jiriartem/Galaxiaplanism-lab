@@ -102,7 +102,7 @@ class BrowserSmoke(unittest.TestCase):
         for mobile in (False, True):
             for url, final in (
                     ('research/observed-data.html', 4),
-                    ('analysis/', 3),
+                    ('analysis/', 4),
                     ('demo/', 6),
                     ('fermat/', 3)):
                 with self.subTest(mobile=mobile, url=url):
@@ -226,8 +226,38 @@ class BrowserSmoke(unittest.TestCase):
                 self.assertEqual(record['presentation']['resolution'], [320,320])
                 self.assertEqual(record['presentation']['grain'], .65)
 
+    def test_analyzer_observations(self):
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('analysis/', mobile)
+                intro = page.locator('#observationIntro')
+                gallery = page.locator('#lensGallery')
+                expect(intro).to_be_visible()
+                expect(gallery).not_to_have_attribute('open', '')
+                visible_image = intro.locator('img').first
+                visible_image.scroll_into_view_if_needed()
+                visible_image.evaluate("img => img.decode()")
+                self.assertGreater(visible_image.evaluate('img => img.naturalWidth'), 0)
+                gallery.locator('summary').click()
+                expect(gallery.locator('article')).to_have_count(3)
+                for image in gallery.locator('img').all():
+                    image.scroll_into_view_if_needed()
+                    image.evaluate("img => img.decode()")
+                    self.assertGreater(image.evaluate('img => img.naturalWidth'), 0)
+                page.locator('#startTests').click()
+                expect(page.locator('#pruebas')).to_be_visible()
+                expect(intro).to_be_hidden()
+                expect(page.locator('#wizardStep')).to_contain_text('2 / 4')
+                page.locator('#wizardPrev').click()
+                expect(gallery).to_have_attribute('open', '')
+                page.goto(self.base + 'analysis/?source=M025')
+                expect(page.locator('#pruebas')).to_be_visible()
+                page.goto(self.base + 'analysis/#pruebas')
+                expect(page.locator('#pruebas')).to_be_visible()
+
     def test_analyzer(self):
         page = self.open('analysis/index.html', mobile=True)
+        page.locator('#startTests').click()
         page.locator('#sample').click()
         # Fix the seed so the check can be reproduced.
         page.locator('#syntheticSeed').fill('42')

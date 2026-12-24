@@ -32,3 +32,39 @@ body .wizard-body #results{display:block;--hot:#b31c59;--glow:#ff5795}
   #results .chasers .shot{width:35px}
   #results .runner,#results .stats{font-size:.79rem}
 }
+
+/* Observaciones verificadas: ejemplo compacto y galería opcional. */
+.lab-skip{position:absolute;left:8px;top:-100px;z-index:1000;background:var(--surface);padding:12px}
+.lab-skip:focus{top:8px}
+.lens-intro h2{font-size:clamp(1.05rem,3.8vw,1.35rem)}
+.lens-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
+.lens-photo{min-width:0;margin:0}
+.lens-photo a{display:block}
+.lens-photo img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;background:#0c1322;border-radius:12px}
+.lens-photo figcaption{font-size:.72rem;line-height:1.35;margin-top:5px;color:var(--muted);overflow-wrap:anywhere}
+.lens-intro h3{font-size:1rem;margin:0 0 6px}
+.lens-intro p{font-size:.86rem;line-height:1.45;margin:0 0 8px}
+.lens-sequence{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;text-align:center;font-size:.7rem;line-height:1.3}
+.lens-sequence span:nth-child(odd){background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 3px;overflow-wrap:anywhere}
+.lens-sequence b{font-size:.73rem}
+.lens-intro .lens-source{font-size:.79rem;margin-top:8px;overflow-wrap:anywhere}
+.lens-intro .lens-takeaway{margin:12px 0;font-weight:600}
+.lens-intro .lens-skip{justify-content:center;min-height:44px;width:100%;border:1px solid var(--accent);background:var(--accent);color:var(--surface);margin:0 0 12px}
+.lens-gallery{border-top:1px solid var(--line);padding-top:8px}
+.lens-gallery summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}
+.lens-cards{display:grid;gap:10px}
+.lens-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:10px;background:var(--surface);border-radius:12px;border:1px solid var(--line);align-items:start}
+.lens-case .lens-photo img{max-height:180px}
+.lens-intro .lens-note{margin-top:12px;color:var(--muted)}
+@media(max-width:480px){
+ .lens-feature,.lens-case{grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px}
+ .lens-sequence{grid-template-columns:1fr;font-size:.73rem;gap:2px}
+ .lens-sequence span:nth-child(even){display:none}
+ .lens-sequence span:nth-child(odd){padding:3px}
+ .lens-sequence br{display:none}
+ body .wizard-body{max-height:none!important}
+ .lens-photo figcaption{font-size:.7rem}
+}
+@media(max-width:340px){.lens-feature,.lens-case{grid-template-columns:1fr}.lens-photo img{max-height:180px}}
+
+main button,main select{min-height:44px}

@@ -1,10 +1,107 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analizador · Galaxiaplanismo Lab</title><meta name="description" content="Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."><meta name="author" content="José Luis Iriarte Madurga"><link rel="canonical" href="https://jiriartem.github.io/Galaxiaplanism-lab/analysis/"><meta property="og:title" content="Analizador de imágenes"><meta property="og:description" content="Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."><meta property="og:url" content="https://jiriartem.github.io/Galaxiaplanism-lab/analysis/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Analizador de imágenes", "description": "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales.", "url": "https://jiriartem.github.io/Galaxiaplanism-lab/analysis/", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "Galaxiaplanismo Lab", "url": "https://jiriartem.github.io/Galaxiaplanism-lab/"}, "creator": {"@type": "Person", "name": "José Luis Iriarte Madurga"}}</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="../style/lab.css?v=1"><link rel="stylesheet" href="../style/navigation.css?v=categories1"><link rel="stylesheet" href="./style.css?v=2"><link rel="stylesheet" href="../style/wizard.css?v=2"><style>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analizador · Galaxiaplanismo Lab</title><meta name="description" content="Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."><meta name="author" content="José Luis Iriarte Madurga"><link rel="canonical" href="https://jiriartem.github.io/Galaxiaplanism-lab/analysis/"><meta property="og:title" content="Analizador de imágenes"><meta property="og:description" content="Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."><meta property="og:url" content="https://jiriartem.github.io/Galaxiaplanism-lab/analysis/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Analizador de imágenes", "description": "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales.", "url": "https://jiriartem.github.io/Galaxiaplanism-lab/analysis/", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "Galaxiaplanismo Lab", "url": "https://jiriartem.github.io/Galaxiaplanism-lab/"}, "creator": {"@type": "Person", "name": "José Luis Iriarte Madurga"}}</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="../style/lab.css?v=1"><link rel="stylesheet" href="../style/navigation.css?v=categories1"><link rel="stylesheet" href="./style.css?v=3"><link rel="stylesheet" href="../style/wizard.css?v=2"><style>
 body main{max-width:760px;margin:auto;padding:12px 16px}main header h1{font-size:clamp(1.3rem,4vw,2rem)}main header p{margin-bottom:8px}.wizard-shell{border:1px solid #d5d9df;border-radius:12px;padding:12px;display:flex;flex-direction:column;min-height:0;background:var(--panel,#fff)}.wizard-body{min-height:0;overflow:auto;max-height:calc(100dvh - 220px)}.wizard-body .panel{margin:0;border:0;padding:8px;box-shadow:none}.wizard-body #target{max-width:150px;max-height:150px;display:block;margin:8px auto}.wizard-body #syntheticStages{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wizard-body #syntheticStages figure{margin:0;text-align:center;font-size:.75rem}.wizard-body #syntheticStages canvas{max-width:80px!important}.wizard-body #results{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.wizard-body #results section{padding:8px}.wizard-body #results h2{font-size:1rem}.wizard-body #results canvas{width:100%}.wizard-body #results p{font-size:.8rem}[hidden]{display:none!important}@media(max-height:500px){main header p,main header small{display:none}.wizard-body{max-height:calc(100dvh - 150px)}}
-</style><script defer src="../lib/visual-intro.js?v=4" data-intro="analysis"></script></head>
-<body><main><a class="back" href="../index.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg> Inicio</a><header><small>GALAXIAPLANISMO LAB</small><h1>Analizador de imágenes</h1><details style="margin:12px 0"><summary>Referencias de esta sección</summary><ul><li><a href="https://docs.astropy.org/projects/photutils/en/stable/user_guide/morphology.html">Photutils · Morfología</a> — Referencia técnica para comparar descriptores.</li><li><a href="https://scikit-image.org/docs/stable/api/skimage.metrics.html">scikit-image · Métricas</a> — Herramientas y métricas para la comparación de imágenes.</li><li><a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md">Bibliografía general</a></li></ul></details><p class="muted">Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias.</p></header>
-<section class="panel"><h2><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg> Imagen de referencia</h2><label for="file">Selecciona una imagen recortada, sin texto ni barras negras.</label><input id="file" type="file" accept="image/*" disabled><button id="sample" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg> Probar imagen sintética</button><canvas id="target" width="64" height="64" aria-label="Imagen de referencia"></canvas></section>
+</style></head>
+<body><a class="lab-skip" href="#lab-main-content">Saltar al contenido principal</a><main id="lab-main-content" tabindex="-1"><a class="back" href="../index.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg> Inicio</a><header><small>GALAXIAPLANISMO LAB</small><h1>Analizador de imágenes</h1><details style="margin:12px 0"><summary>Referencias de esta sección</summary><ul><li><a href="https://docs.astropy.org/projects/photutils/en/stable/user_guide/morphology.html">Photutils · Morfología</a> — Referencia técnica para comparar descriptores.</li><li><a href="https://scikit-image.org/docs/stable/api/skimage.metrics.html">scikit-image · Métricas</a> — Herramientas y métricas para la comparación de imágenes.</li><li><a href="https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/BIBLIOGRAPHY.md">Bibliografía general</a></li></ul></details><p class="muted">Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias.</p></header>
+<section id="observationIntro" class="panel lens-intro" aria-labelledby="observationTitle">
+  <h2 id="observationTitle">Del objeto a la apariencia</h2>
+  <div class="lens-feature">
+    <figure class="lens-photo">
+      <a href="https://esawebb.org/images/potm2503a/" aria-label="Fuente y fotografía original del anillo de Einstein">
+        <img src="assets/einstein-ring.jpg" width="1000" height="1000" alt="Una banda luminosa azul rodea el núcleo de una galaxia elíptica en la imagen del anillo de Einstein">
+      </a>
+      <figcaption>ESA/Webb, NASA &amp; CSA, G. Mahler<br>Acknowledgement: M. A. McDonald</figcaption>
+    </figure>
+    <div class="lens-explanation">
+      <h3>¿Una galaxia con forma de anillo?</h3>
+      <p>En SMACSJ0028.2-7537 (Webb y Hubble, 2025) vemos dos galaxias a distinta distancia. La luz de la espiral del fondo se desvía por la lente gravitacional de la galaxia delantera.</p>
+      <div class="lens-sequence" aria-label="Fuente, transformación, apariencia">
+        <span>Fuente <br><b>Espiral</b></span><span aria-hidden="true">→</span>
+        <span>Lente <br><b>Desviación</b></span><span aria-hidden="true">→</span>
+        <span>Imagen <br><b>Anillo</b></span>
+      </div>
+      <p class="lens-source"><a href="https://esawebb.org/images/potm2503a/">Observación original y filtros</a></p>
+    </div>
+  </div>
+  <p class="lens-takeaway">Antes de clasificar una imagen, exploremos cómo se ha formado.</p>
+  <button type="button" class="lens-skip" id="startTests">Ir a las pruebas de imágenes →</button>
+  <details id="lensGallery" class="lens-gallery">
+    <summary>Más ejemplos observados y reconstrucciones</summary>
+    <div class="lens-cards">
+      <article class="lens-case">
+        <figure class="lens-photo">
+          <a href="https://esahubble.org/images/potw2229a/"><img src="assets/mirrored-galaxy.jpg" width="1000" height="990" loading="lazy" alt="Galaxia SGAS J143845+145407 y su imagen especular, con un arco entre ambas"></a>
+          <figcaption>ESA/Hubble &amp; NASA, J. Rigby</figcaption>
+        </figure>
+        <div><h3>Repetición especular</h3><p>Una galaxia aparece en tres imágenes, dos de ellas aproximadamente especulares y la tercera como puente deformado.</p>
+        <p class="lens-source"><a href="https://esahubble.org/images/potw2229a/">SGAS J143845+145407 (Hubble, 2022)</a> · <a href="https://science.nasa.gov/missions/hubble/hubble-captures-a-mirrored-galaxy/">Explicación NASA</a></p></div>
+      </article>
+      <article class="lens-case">
+        <figure class="lens-photo">
+          <a href="https://esahubble.org/images/heic1920a/"><img src="assets/sunburst-arc.jpg" width="1000" height="893" loading="lazy" alt="Cúmulo de galaxias con arcos luminosos repetidos hacia la parte superior derecha y la inferior izquierda"></a>
+          <figcaption>ESA/Hubble, NASA, Rivera-Thorsen et al.</figcaption>
+        </figure>
+        <div><h3>Una galaxia, al menos 12 imágenes</h3><p>La lente de un cúmulo multiplica y deforma la imagen de Sunburst Arc en cuatro grandes arcos.</p>
+        <p class="lens-source"><a href="https://esahubble.org/images/heic1920a/">Sunburst Arc (Hubble, 2019)</a></p></div>
+      </article>
+      <article class="lens-case">
+        <figure class="lens-photo">
+          <a href="https://esahubble.org/images/opo1726a/"><img src="assets/macs2129.jpg" width="768" height="614" loading="lazy" alt="Cúmulo MACS J2129-0741 y recuadros que comparan una galaxia distorsionada con una reconstrucción de su fuente"></a>
+          <figcaption>NASA, ESA, STScI, and Sune Toft (Dark Cosmology Centre at the Niels Bohr Inst., Univ. of Copenhagen)</figcaption>
+        </figure>
+        <div><h3>Reconstruir la fuente</h3><p>El recuadro inferior estima cómo se vería MACS2129-1 sin la lente. No es una fotografía directa de la fuente sin deformar.</p>
+        <p class="lens-source"><a href="https://esahubble.org/images/opo1726a/">MACS2129-1 (Hubble, 2017)</a></p></div>
+      </article>
+    </div>
+    <p class="lens-note">Traci Johnson y Jane Rigby estudiaron la reconstrucción de SGAS J1110: <a href="https://science.nasa.gov/missions/hubble/hubble-pushed-beyond-limits-to-spot-clumps-of-new-stars-in-distant-galaxy/">observación, modelo de lente y detalles recuperados</a>. Las imágenes de esta galería proceden de observaciones publicadas; los modelos del analizador exploran semejanzas, no identifican por sí solos el mecanismo físico.</p>
+    <p class="lens-source">Imágenes: <a href="https://esahubble.org/copyright/">ESA/Hubble</a> y <a href="https://esawebb.org/copyright/">ESA/Webb</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Copias reducidas para la web.</p>
+  </details>
+</section>
+<section class="panel" id="pruebas"><h2><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg> Imagen de referencia</h2><label for="file">Selecciona una imagen recortada, sin texto ni barras negras.</label><input id="file" type="file" accept="image/*" disabled><button id="sample" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg> Probar imagen sintética</button><canvas id="target" width="64" height="64" aria-label="Imagen de referencia"></canvas></section>
 <section class="panel"><h2><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--panel)"/><circle cx="15" cy="17" r="2" fill="var(--panel)"/></svg> Configuración</h2><label for="count">Ensayos por modelo</label><select id="count" disabled><option>8</option><option>20</option><option>50</option></select><div class="actions"><button id="run" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 12 7-12 7z"/></svg> Buscar modelos 🏁</button><button id="stop" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Detener</button><button id="save" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Exportar JSON</button></div><p id="status" role="status" aria-live="polite">Cargando motor de análisis…</p></section><h2 class="results-title">✨ Clasificación galáctica</h2><div id="results"></div></main>
 <script>
-(()=>{const main=document.querySelector('main'),panels=[...main.querySelectorAll(':scope > section.panel')],heading=main.querySelector('.results-title'),results=document.getElementById('results');const shell=document.createElement('div');shell.className='wizard-shell';const body=document.createElement('div');body.className='wizard-body';const resultPage=document.createElement('section');resultPage.append(heading,results);const pages=[...panels,resultPage];pages.forEach(p=>body.append(p));const nav=document.createElement('nav');nav.className='wizard-nav lab-step-nav';nav.setAttribute('aria-label','Pasos del analizador');nav.innerHTML='<button type="button" id="wizardPrev" class="lab-step-prev" aria-label="Anterior">← Anterior</button><span id="wizardStep" class="lab-step-progress" aria-live="polite" aria-atomic="true"></span><button type="button" id="wizardNext" class="lab-step-next" aria-label="Siguiente">Siguiente →</button>';shell.append(nav,body);main.append(shell);let step=0;const names=['Imagen','Configuración','Resultados'];const prev=nav.querySelector('#wizardPrev'),next=nav.querySelector('#wizardNext'),run=document.getElementById('run');function show(i,focus=false){step=Math.max(0,Math.min(2,i));pages.forEach((p,j)=>p.hidden=j!==step);nav.querySelector('#wizardStep').textContent=(step+1)+' / 3 · '+names[step];prev.disabled=step===0;next.disabled=step===2;body.scrollTop=0;if(focus){const h=pages[step].querySelector("h2")||pages[step];h.tabIndex=-1;h.focus({preventScroll:true})}}prev.onclick=()=>show(step-1,true);next.onclick=()=>show(step+1,true);run.addEventListener('click',()=>{if(!run.disabled)show(2)},true);const status=document.getElementById('status'),stop=document.getElementById('stop'),save=document.getElementById('save');const actions=document.createElement('div');actions.className='actions';const stopCopy=document.createElement('button'),saveCopy=document.createElement('button'),live=document.createElement('p');stopCopy.textContent='Detener';saveCopy.textContent='Exportar JSON';stopCopy.onclick=()=>stop.click();saveCopy.onclick=()=>save.click();live.setAttribute('role','status');actions.append(stopCopy,saveCopy);resultPage.prepend(actions,live);function sync(){live.textContent=status.textContent;stopCopy.disabled=stop.disabled;saveCopy.disabled=save.disabled}new MutationObserver(sync).observe(status,{childList:true,subtree:true,attributes:true,characterData:true});for(const b of [stop,save])new MutationObserver(sync).observe(b,{attributes:true});sync();show(0)})();
+(()=>{
+  const main=document.querySelector('main'),panels=[...main.querySelectorAll(':scope > section.panel')];
+  const heading=main.querySelector('.results-title'),results=document.getElementById('results');
+  const shell=document.createElement('div');shell.className='wizard-shell';
+  const body=document.createElement('div');body.className='wizard-body';
+  const resultPage=document.createElement('section');resultPage.append(heading,results);
+  const pages=[...panels,resultPage];pages.forEach(p=>body.append(p));
+  const names=['Del objeto a la apariencia','Imagen','Configuración','Resultados'];
+  const nav=document.createElement('nav');nav.className='wizard-nav lab-step-nav';
+  nav.setAttribute('aria-label','Pasos del analizador');
+  nav.innerHTML='<button type="button" id="wizardPrev" class="lab-step-prev" aria-label="Anterior">← Anterior</button><span id="wizardStep" class="lab-step-progress" aria-live="polite" aria-atomic="true"></span><button type="button" id="wizardNext" class="lab-step-next" aria-label="Siguiente">Siguiente →</button>';
+  shell.append(nav,body);main.append(shell);
+  let step=0;
+  const prev=nav.querySelector('#wizardPrev'),next=nav.querySelector('#wizardNext'),run=document.getElementById('run');
+  function show(i,focus=false){
+    step=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach((p,j)=>p.hidden=j!==step);
+    nav.querySelector('#wizardStep').textContent=(step+1)+' / '+pages.length+' · '+names[step];
+    prev.disabled=step===0;next.disabled=step===pages.length-1;
+    body.scrollTop=0;
+    if(focus){
+      const h=pages[step].querySelector('h2')||pages[step];
+      h.tabIndex=-1;h.focus({preventScroll:true});
+      if(nav.getBoundingClientRect().bottom>=innerHeight)nav.scrollIntoView({block:'start'});
+    }
+  }
+  prev.onclick=()=>show(step-1,true);next.onclick=()=>show(step+1,true);
+  document.getElementById('startTests').onclick=()=>show(1,true);
+  run.addEventListener('click',()=>{if(!run.disabled)show(pages.length-1)},true);
+  const status=document.getElementById('status'),stop=document.getElementById('stop'),save=document.getElementById('save');
+  const actions=document.createElement('div');actions.className='actions';
+  const stopCopy=document.createElement('button'),saveCopy=document.createElement('button'),live=document.createElement('p');
+  stopCopy.textContent='Detener';saveCopy.textContent='Exportar JSON';
+  stopCopy.onclick=()=>stop.click();saveCopy.onclick=()=>save.click();
+  live.setAttribute('role','status');actions.append(stopCopy,saveCopy);resultPage.prepend(actions,live);
+  function sync(){live.textContent=status.textContent;stopCopy.disabled=stop.disabled;saveCopy.disabled=save.disabled}
+  new MutationObserver(sync).observe(status,{childList:true,subtree:true,attributes:true,characterData:true});
+  for(const b of [stop,save])new MutationObserver(sync).observe(b,{attributes:true});
+  sync();
+  const capture=new URLSearchParams(location.search).get('source');
+  function openTests(){if(location.hash==='#pruebas')show(1)}
+  window.addEventListener('hashchange',openTests);
+  show(['M025','M026'].includes(capture)||location.hash==='#pruebas'?1:0);
+})();
 </script><script>window.addEventListener('error',e=>{document.getElementById('status').textContent='Error: '+(e.message||'No se pudo cargar un módulo')});window.addEventListener('unhandledrejection',e=>{document.getElementById('status').textContent='Error: '+e.reason});</script><script src="../lib/model-loader.js" data-entry="analysis/search.js" defer></script></body><script defer src="../lib/navigation.js?v=knowledge1"></script></html>
