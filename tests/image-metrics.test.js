@@ -65,3 +65,23 @@ test('single-channel canvas rendering preserves gray and false color', () => {
   assert.throws(() => render(canvas,[0,1,2],'gray',NaN));
   assert.throws(() => render(canvas,[0,1]));
 });
+
+test('nebula palette adds continuous hues without changing the model or grayscale', () => {
+  const values = [0,.15,.3,.5,.75,1,3], a = [...values,1,0], b = [...values,0,1];
+  const im=image(a.length,1);
+  paintChannels(im,a,b,2,false,1,'nebula');
+  const pixels=Array.from({length:a.length},(_,i)=>[...im.data.slice(i*4,i*4+4)]);
+  assert.deepEqual(pixels[0],[0,0,0,255]);
+  assert.equal(new Set(pixels.map(p=>p.join(','))).size,a.length);
+  assert.ok(pixels[7][0]>pixels[7][2], 'warm channel');
+  assert.ok(pixels[8][1]>pixels[8][0], 'cool channel');
+  assert.ok(pixels.every(p=>p[3]===255));
+  assert.deepEqual(a,[...values,1,0]);
+  assert.deepEqual(b,[...values,0,1]);
+  const original=image(a.length,1);
+  paintChannels(original,a,b,2,true);
+  paintChannels(im,a,b,2,true,1,'nebula');
+  assert.deepEqual(im.data,original.data);
+  paintChannels(im,a,b,0,false,1,'nebula');
+  assert.ok([...im.data].every((v,i)=>v===(i%4===3?255:0)));
+});

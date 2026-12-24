@@ -103,7 +103,7 @@ class BrowserSmoke(unittest.TestCase):
             for url, final in (
                     ('research/observed-data.html', 4),
                     ('analysis/', 3),
-                    ('demo/', 5),
+                    ('demo/', 6),
                     ('fermat/', 3)):
                 with self.subTest(mobile=mobile, url=url):
                     page = self.open(url, mobile)
@@ -138,7 +138,7 @@ class BrowserSmoke(unittest.TestCase):
                         # The demo intentionally allows a new phenomenon after the last step.
                         expect(next_step).to_contain_text('Elegir otro fenómeno')
                         next_step.click()
-                        expect(progress).to_contain_text('2 /')
+                        expect(progress).to_contain_text('3 /')
                     else:
                         expect(next_step).to_be_disabled()
 
@@ -177,20 +177,45 @@ class BrowserSmoke(unittest.TestCase):
                 expect(page.locator('.twins .panel').nth(1).locator('.status')).to_contain_text('Simulación lista')
 
     def test_guided_demo(self):
-        page = self.open('demo/index.html')
-        expect(page.locator('#progress')).to_have_text('1 / 5')
-        page.locator('#next').click()
-        expect(page.locator('#progress')).to_have_text('2 / 5')
-        page.locator('#next').click()
-        expect(page.locator('#progress')).to_have_text('3 / 5')
-        page.locator('#next').click()
-        expect(page.locator('#progress')).to_have_text('4 / 5')
-        page.locator('#next').click()
-        expect(page.locator('#progress')).to_have_text('5 / 5')
-        with page.expect_download() as downloaded:
-            page.locator('#export').click()
-        record = json.loads(downloaded.value.path().read_text())
-        self.assertEqual(record['model'], 'M001')
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('demo/index.html', mobile)
+                intro = page.locator('#demo-intro')
+                expect(page.locator('#progress')).to_have_text('1 / 6')
+                expect(intro).to_be_visible()
+                expect(intro.locator('svg')).to_be_visible()
+                expect(page.locator('.lab-intro-open')).to_have_count(0)
+                expect(page.locator('#visual')).to_be_hidden()
+                intro.locator('[data-play]').evaluate(
+                    "el=>{if(el.textContent==='Pausar')el.click()}")
+                intro.locator('[data-next]').click()
+                expect(intro.locator('h3')).to_contain_text('Una fuente en movimiento')
+                page.locator('#next').click()
+                expect(page.locator('#progress')).to_have_text('2 / 6')
+                expect(page.locator('#title')).to_have_text('Una imagen, varias historias')
+                expect(intro).to_be_hidden()
+                expect(page.locator('#visual')).to_be_visible()
+                raw = page.locator('#raw')
+                color = page.locator('#color')
+                before = raw.evaluate('c=>c.toDataURL()')
+                self.assertNotEqual(before, color.evaluate('c=>c.toDataURL()'))
+                page.locator('#param-palette').evaluate(
+                    "el=>{el.value=0;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                self.assertEqual(before, raw.evaluate('c=>c.toDataURL()'))
+                self.assertEqual(before, color.evaluate('c=>c.toDataURL()'))
+                page.locator('#back').click()
+                expect(intro).to_be_visible()
+                expect(intro.locator('h3')).to_contain_text('Del prisma a los anillos')
+                for i in range(2,7):
+                    page.locator('#next').click()
+                    expect(page.locator('#progress')).to_have_text(f'{i} / 6')
+                page.locator('#param-palette').evaluate(
+                    "el=>{el.value=1;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                with page.expect_download() as downloaded:
+                    page.locator('#export').click()
+                record = json.loads(downloaded.value.path().read_text())
+                self.assertEqual(record['model'], 'M001')
+                self.assertEqual(record['presentation']['palette'], 'nebula-v1')
 
     def test_analyzer(self):
         page = self.open('analysis/index.html', mobile=True)
