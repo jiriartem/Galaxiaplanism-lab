@@ -154,5 +154,15 @@
     "status": "implemented",
     "validation": "pending",
     "reference": null
+  },
+  {
+    "id": "M027",
+    "name": "Órbitas aparentes y halos",
+    "hypothesis": "Órbitas circulares coplanares para comparar el movimiento relativo; halo de partículas mult plano como visualización conceptual.",
+    "module": "models/orbital-observer.js",
+    "version": "0.1.0",
+    "status": "implemented",
+    "validation": "pending",
+    "reference": null
   }
 ]
