@@ -18,7 +18,7 @@ const imagined=[
 let obj=known[5],p={distance:obj.distance,inclination:24,arms:3,planes:3,starSize:1.6,window:1,phase:0},clock=0;
 const fields=[['distance','Distancia (UA)',.38,200,.1],['inclination','Inclinación compartida',0,180,1],['arms','Brazos',1,8,1],['planes','Planos',1,8,1],['starSize','Tamaño de partículas',.5,4,.1],['window','Ventana temporal',.1,3,.1]];
 for(const [id,title,min,max,step] of fields){const label=document.createElement('label');label.textContent=title;const out=document.createElement('output'),input=document.createElement('input');Object.assign(input,{type:'range',id,min,max,step});label.append(out,input);$('controls').append(label);input.oninput=()=>{p[id]=+input.value;if(id==='distance')obj={...obj,distance:p.distance,name:'Objeto hipotético'};draw()};}
-function select(o){obj={...o};p.distance=o.distance;if(o.arms)p.arms=o.arms;if(o.planes)p.planes=o.planes;if(o.inclination)p.inclination=o.inclination;draw();}
+function select(o){$('note').textContent='';obj={...o};p.distance=o.distance;if(o.arms)p.arms=o.arms;if(o.planes)p.planes=o.planes;if(o.inclination)p.inclination=o.inclination;draw();}
 for(const o of known){const b=document.createElement('button');b.textContent=o.name;b.onclick=()=>select(o);$('favorites').append(b);}
 function random(){const o=imagined[Math.floor(Math.random()*imagined.length)];select(o);$('note').textContent=o.name+' · objeto inventado: sus parámetros son una propuesta de exploración, no un candidato observado.'}
 $('random').onclick=random;
