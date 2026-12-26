@@ -37,6 +37,15 @@
       "reference": "Iriarte Madurga, J. L. (s. f.). Analizador de imágenes. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/analysis/"
     },
     {
+      "id": "orbita",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html",
+      "title": "La órbita que parece dar marcha atrás",
+      "category": "Observación",
+      "kind": "Visualización exploratoria",
+      "summary": "Compara órbitas circulares coplanares y el movimiento aparente desde la Tierra; incluye planetas conocidos, objetos hipotéticos y un halo conceptual de partículas en varios planos.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). La órbita que parece dar marcha atrás. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html"
+    },
+    {
       "id": "guia",
       "url": "https://jiriartem.github.io/Galaxiaplanism-lab/demo/",
       "title": "Demostración guiada",
@@ -450,6 +459,20 @@
       "source": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/observer-halo.js",
       "reference_text": "Iriarte Madurga, J. L. (s. f.). M026: La estela de una esfera fija (versión 0.1.0). Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M026",
       "summary": "Modelo computacional M026: La estela de una esfera fija. Explora perspectiva, exposición acumulada y estructuras visuales."
+    },
+    {
+      "id": "M027",
+      "version": "0.1.0",
+      "module": "models/orbital-observer.js",
+      "status": "implemented",
+      "validation": "pending",
+      "name": "Órbitas aparentes y halos",
+      "reference": null,
+      "citation_url": "https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M027",
+      "simulator": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html",
+      "source": "https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/orbital-observer.js",
+      "reference_text": "Iriarte Madurga, J. L. (s. f.). M027: Órbitas aparentes y halos (versión 0.1.0). Galaxiaplanism Lab. https://jiriartem.github.io/Galaxiaplanism-lab/knowledge/#M027",
+      "summary": "Modelo computacional M027: Órbitas aparentes y halos. Explora movimiento relativo e ilustraciones conceptuales de partículas."
     }
   ]
 }
