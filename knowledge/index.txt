@@ -121,6 +121,12 @@ Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuent
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
 Cita: Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
 
+### La órbita que parece dar marcha atrás (Visualización exploratoria)
+Compara órbitas circulares coplanares y el movimiento aparente desde la Tierra; incluye planetas conocidos, objetos hipotéticos y un halo conceptual de partículas en varios planos.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html
+Cita: Iriarte Madurga, J. L. (s. f.). La órbita que parece dar marcha atrás. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html
+
+
 ## Modelos
 ### M001 — Esfera móvil · 0.2.0
 Modelo computacional M001: Esfera móvil. Explora la ocultación de un fondo sintético y compara geometría e intensidad de imágenes.
@@ -257,3 +263,9 @@ Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/observ
 - observational_data_provenance: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md
 - model_catalog: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json
 - citation_file: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/CITATION.cff
+
+### M027 · Órbitas aparentes y halos
+Versión 0.1.0 · Estado técnico: implemented · Validación física: pending
+Modelo computacional M027: Órbitas aparentes y halos. Explora movimiento relativo e ilustraciones conceptuales de partículas.
+Simulador: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html
+Código fuente: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/orbital-observer.js
