@@ -29,6 +29,8 @@ SECTIONS = [
   "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."),
  ("guia", "demo/", "Demostración guiada", "Observación", "Demostración conceptual",
   "Recorrido interactivo por diferentes mecanismos de formación de imágenes. Experimenta con algoritmos, parámetros y representaciones."),
+ ("orbita", "experiments/orbital-observer.html", "La órbita que parece dar marcha atrás", "Observación", "Visualización exploratoria",
+  "Compara órbitas circulares coplanares y el movimiento aparente desde la Tierra; incluye planetas conocidos, objetos hipotéticos y un halo conceptual de partículas en varios planos."),
  ("pi", "pi/", "De la derivada a la deriva", "Fundamentos", "Demostración numérica e hipótesis",
   "Explora las aproximaciones de π, la discretización, Bresenham y la acumulación de errores angulares y de propagación en la reconstrucción de trayectorias."),
  ("sombra", "experiments/shadow.html", "Sombra que tanto me asombra", "Fundamentos", "Demostración e hipótesis abierta",
@@ -69,9 +71,9 @@ SECTIONS = [
   "Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
-        "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html"}
+        "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html", "M027": "experiments/orbital-observer.html"}
 
-MODEL_DESCRIPTIONS = {'M001': 'Modelo computacional M001: Esfera móvil. Explora la ocultación de un fondo sintético y compara geometría e intensidad de imágenes.', 'M007': 'Modelo computacional M007: Memoria del medio. Explora transporte, difusión, decaimiento y distintos tiempos de respuesta.', 'M025': 'Modelo computacional M025: El observador en movimiento. Explora la geometría y los cambios de perspectiva mediante movimientos relativos.', 'M026': 'Modelo computacional M026: La estela de una esfera fija. Explora perspectiva, exposición acumulada y estructuras visuales.'}
+MODEL_DESCRIPTIONS = {'M001': 'Modelo computacional M001: Esfera móvil. Explora la ocultación de un fondo sintético y compara geometría e intensidad de imágenes.', 'M007': 'Modelo computacional M007: Memoria del medio. Explora transporte, difusión, decaimiento y distintos tiempos de respuesta.', 'M025': 'Modelo computacional M025: El observador en movimiento. Explora la geometría y los cambios de perspectiva mediante movimientos relativos.', 'M026': 'Modelo computacional M026: La estela de una esfera fija. Explora perspectiva, exposición acumulada y estructuras visuales.', 'M027': 'Modelo computacional M027: Órbitas aparentes y halos. Explora movimiento relativo e ilustraciones conceptuales de partículas.'}
 
 def url(path):
     return path if path.startswith("https://") else BASE + path
