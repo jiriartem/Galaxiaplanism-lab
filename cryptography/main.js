@@ -5,6 +5,18 @@ function buildSynthetic(seed){
  const {rgba}=createSyntheticImage(seed,{size:N,modelId:'M025'});
  return Uint8Array.from({length:N*N*3},(_,i)=>rgba[Math.floor(i/3)*4+i%3]);
 }
+// Ilustración sintética dirigida: planeta y anillos, sin utilizar fotografías.
+function saturnTarget(){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=N;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#10152e';ctx.fillRect(0,0,N,N);
+ ctx.save();ctx.translate(32,32);ctx.rotate(-.27);
+ ctx.strokeStyle='#b9a784';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(0,0,29,9,0,0,Math.PI*2);ctx.stroke();
+ const g=ctx.createRadialGradient(-5,-6,1,0,0,17);g.addColorStop(0,'#f8e4ae');g.addColorStop(1,'#a8784f');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#d5bc8d';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,29,9,0,0,Math.PI);ctx.stroke();ctx.restore();
+ const rgba=ctx.getImageData(0,0,N,N).data;
+ return Uint8Array.from({length:N*N*3},(_,i)=>rgba[Math.floor(i/3)*4+i%3]);
+}
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 let imageSeed=17263,image=buildSynthetic(imageSeed),recipe={odd:10,even:20,nonPrime:30,seed:2026},active=null,recovered=null,step=0;
 let planetMode=false;
@@ -33,7 +45,7 @@ function blank(c){c.width=c.height=N;c.getContext('2d').clearRect(0,0,N,N);c.cla
 function diff(a,b){let n=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++;return n;}
 function makeActive(){
  const bytes=encoder.encode($('word').value);
- return {bytes,word:encrypt(bytes,recipe,bytes.length,planetMode?planetAlias:null),image:encrypt(image,recipe,7),planetMode};
+ return {bytes,word:encrypt(bytes,recipe,bytes.length,planetMode?planetAlias:null),image:encrypt(image,recipe,7,planetMode?saturnTarget():null),planetMode};
 }
 function updateRecipe(){
  const name=$('word').value,enabled=!!name;
@@ -53,11 +65,11 @@ function runEncrypt(){
  $('recovered').textContent='—';
  const bytes=active.word.cipher;$('cipher').textContent=hx(bytes.slice(0,90))+(bytes.length>90?' …':'');
  $('cipherInfo').textContent=fmt(bytes.length)+' bytes = '+active.bytes.length+' de información modificada + '+(bytes.length-active.bytes.length)+' de ruido'+(bytes.length>90?' · primeros 90 visibles':'');
- const s=draw($('encryptedImg'),active.image.cipher,true);
+ const s=active.planetMode?draw($('encryptedImg'),active.image.values):draw($('encryptedImg'),active.image.cipher,true);
  $('sizeImg').textContent='('+s+' × '+s+')';
  blank($('recoveredImg'));
  $('status').textContent='🪩 ¡Que empiece la fiesta! Receta: impar '+recipe.odd+' · par '+recipe.even+' · no primo '+recipe.nonPrime;
- if(active.planetMode)$('status').textContent='🪐 Operación Planeta: ¡una galaxia con carnet de planeta! Alias dirigido de la palabra; Purple Haze sigue activo.';
+ if(active.planetMode)$('status').textContent='🪐 Operación Planeta: ¡una galaxia con carnet de planeta! Alias dirigidos de la palabra y la imagen; Purple Haze sigue activo.';
  $('dec').disabled=false;
  renderStep();
 }
@@ -125,11 +137,11 @@ function renderStep(){
   explain='Primero intentamos sumar. Si el resultado queda fuera de 65–122, intentamos restar. Cuando tampoco cabe, elegimos un valor aleatorio dentro del rango y guardamos la diferencia exacta.';
   visual=table(['Dato','Operación real','Resultado'],r.map(x=>[ascii(x.x),x.choice==='alternativa aleatoria'?x.x+' → '+x.value+' (azar)':x.x+plusSigned(x.delta)+' = '+x.value,ascii(x.value)]));
   if(active.planetMode){
-   explain='Aplicamos primero la regla original. Como queremos que el alias diga Planeta, calculamos una corrección por posición hasta obtener la letra deseada. Guardamos el desplazamiento total para poder invertirlo; la imagen no usa este ajuste.';
+   explain='Aplicamos primero la regla original. Como queremos que el alias diga Planeta, calculamos una corrección por posición hasta obtener la letra deseada. Guardamos el desplazamiento total para poder invertirlo; la imagen aplica una corrección equivalente para formar Saturno.';
    formula='Corrección = objetivo − propuesta; desplazamiento total = propuesta − original + corrección';
    visual=table(['Dato','Propuesta original','Ajuste dirigido','Alias'],r.map(x=>[ascii(x.x),x.x+plusSigned(x.beforeFit-x.x)+' = '+x.beforeFit,x.beforeFit+plusSigned(x.correction)+' = '+x.value,ascii(x.value)]));
   }
-  img=im.values;detail='RGB transformado: '+Array.from(img.slice(center,center+3)).join(', ');break;
+  img=im.values;detail=(active.planetMode?'Saturno sintético · RGB transformado: ':'RGB transformado: ')+Array.from(img.slice(center,center+3)).join(', ');break;
  case 4:
   title='🪩 Purple Haze · Se llena la pista';
   explain='Se barajan las cantidades de ruido por posición. Si h es mayor que cero, se añaden h + 4 bytes aleatorios antes del dato transformado. El dato útil aparece al final de cada grupo.';

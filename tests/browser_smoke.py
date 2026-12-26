@@ -105,6 +105,7 @@ class BrowserSmoke(unittest.TestCase):
         expect(page.locator('[data-el="changed"]')).to_have_text('Q`lbzXe')
         page.get_by_role('button', name='GALAXIA → Planeta').click()
         expect(page.locator('[data-el="changed"]')).to_have_text('Planeta')
+        self.assertNotEqual(page.locator('[data-el="sourceImg"]').evaluate('(c)=>c.toDataURL()'), page.locator('[data-el="encryptedImg"]').evaluate('(c)=>c.toDataURL()'))
         expect(page.locator('[data-el="planet"]')).to_have_attribute('aria-pressed', 'true')
         for _ in range(3):
             page.get_by_role('button', name='Siguiente', exact=True).click()
