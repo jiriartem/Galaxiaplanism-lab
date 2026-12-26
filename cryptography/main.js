@@ -19,7 +19,7 @@ function saturnTarget(){
 }
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 let imageSeed=17263,image=buildSynthetic(imageSeed),recipe={odd:10,even:20,nonPrime:30,seed:2026},active=null,recovered=null,step=0;
-let planetMode=false;
+let planetMode=true;
 const planetAlias=encoder.encode('Planeta');
 function setPlanetMode(enabled){
  planetMode=enabled;
@@ -41,6 +41,14 @@ function draw(canvas,bytes,packed=false){
  ctx.putImageData(im,0,0);canvas.classList.remove('empty');
  return size;
 }
+function sunglasses(canvas){
+ const ctx=canvas.getContext('2d');
+ ctx.save();ctx.translate(32,32);ctx.rotate(-.08);
+ ctx.lineWidth=2;ctx.strokeStyle='#e7e9f5';ctx.fillStyle='#111727';
+ for(const x of [-16,2]){ctx.beginPath();ctx.roundRect(x,-5,14,10,3);ctx.fill();ctx.stroke();}
+ ctx.beginPath();ctx.moveTo(-2,-2);ctx.lineTo(2,-2);ctx.moveTo(-16,-3);ctx.lineTo(-20,-6);ctx.moveTo(16,-3);ctx.lineTo(20,-6);ctx.stroke();
+ ctx.strokeStyle='#9cdfff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-13,-3);ctx.lineTo(-9,-3);ctx.moveTo(5,-3);ctx.lineTo(9,-3);ctx.stroke();ctx.restore();
+}
 function blank(c){c.width=c.height=N;c.getContext('2d').clearRect(0,0,N,N);c.classList.add('empty');}
 function diff(a,b){let n=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++;return n;}
 function makeActive(){
@@ -53,7 +61,7 @@ function updateRecipe(){
  $('original').textContent=name||'—';
  $('enc').disabled=!enabled;
  $('imageInfo').textContent='M025 · semilla '+imageSeed+' · 64 × 64 px';
- draw($('sourceImg'),image);
+ draw($('sourceImg'),image);sunglasses($('sourceImg'));
  if(enabled)runEncrypt();else{
   active=null;recovered=null;step=0;$('changed').textContent=$('recovered').textContent='—';$('cipher').textContent='—';$('cipherInfo').textContent='';$('sizeImg').textContent='';
   blank($('encryptedImg'));blank($('recoveredImg'));$('dec').disabled=true;$('status').textContent='¡Falta la invitada de honor! Escribe una palabra.';renderStep();
@@ -66,7 +74,7 @@ function runEncrypt(){
  const bytes=active.word.cipher;$('cipher').textContent=hx(bytes.slice(0,90))+(bytes.length>90?' …':'');
  $('cipherInfo').textContent=fmt(bytes.length)+' bytes = '+active.bytes.length+' de información modificada + '+(bytes.length-active.bytes.length)+' de ruido'+(bytes.length>90?' · primeros 90 visibles':'');
  const s=active.planetMode?draw($('encryptedImg'),active.image.values):draw($('encryptedImg'),active.image.cipher,true);
- $('sizeImg').textContent='('+s+' × '+s+')';
+ $('sizeImg').textContent=(active.planetMode?'Saturno sintético · ':'')+'('+s+' × '+s+')';
  blank($('recoveredImg'));
  $('status').textContent='🪩 ¡Que empiece la fiesta! Receta: impar '+recipe.odd+' · par '+recipe.even+' · no primo '+recipe.nonPrime;
  if(active.planetMode)$('status').textContent='🪐 Operación Planeta: ¡una galaxia con carnet de planeta! Alias dirigidos de la palabra y la imagen; Purple Haze sigue activo.';
@@ -77,7 +85,7 @@ function runDecrypt(){
  if(!active)return;
  recovered={word:decrypt(active.word),image:decrypt(active.image)};
  $('recovered').textContent=decoder.decode(recovered.word.plain);
- draw($('recoveredImg'),recovered.image.plain);
+ draw($('recoveredImg'),recovered.image.plain);sunglasses($('recoveredImg'));
  const textErrors=diff(active.bytes,recovered.word.plain),imageErrors=diff(image,recovered.image.plain);
  $('status').textContent=(textErrors===0&&imageErrors===0?'🏆 ¡Reencuentro galáctico! ':'🔎 ¿Quién se ha quedado en la fiesta? ')+textErrors+' bytes de texto y '+imageErrors+' valores RGB distintos del original.';
  step=5;renderStep();
@@ -180,4 +188,5 @@ $('planet').addEventListener('click',()=>{
 $('newImage').addEventListener('click',()=>{imageSeed=freshSeed();image=buildSynthetic(imageSeed);updateRecipe();});
 $('toggle').addEventListener('click',()=>{const show=$('steps').hidden;$('steps').hidden=!show;$('toggle').setAttribute('aria-expanded',String(show));$('toggle').textContent=show?'Mostrar pasos':'Ocultar pasos';});
 $('prev').addEventListener('click',()=>{step--;renderStep();});$('next').addEventListener('click',()=>{step++;renderStep();});
+setPlanetMode(true);
 updateRecipe();
