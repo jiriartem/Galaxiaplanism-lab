@@ -30,17 +30,29 @@ function sphere(c,x,y,r,color,kind){
  if(kind==='saturn'){c.strokeStyle='rgba(232,208,156,.72)';c.lineWidth=Math.max(2,r*.18);c.beginPath();c.ellipse(x,y,r*1.72,r*.47,-.22,0,Math.PI*2);c.stroke();}
 }
 function drawSky(){
- const c=clear('ecliptic'),w=c.canvas.width,h=c.canvas.height,mid=h*.51,range=Math.max(65,920*Math.sqrt(p.window));c.strokeStyle='#263a56';c.lineWidth=1;c.beginPath();c.moveTo(20,mid);c.lineTo(w-20,mid);c.stroke();
- c.fillStyle='#f0c55e';c.fillRect(24,mid-3,18,6);c.fillStyle='#cbd8e9';c.font='15px system-ui';c.fillText('Sol',22,mid-12);
- const count=750,days=365.256*Math.min(3,Math.max(1,p.window)),track=retrogradeTrack(Math.max(.39,obj.distance),days,count,p.phase),angles=track.map(q=>q.longitude),unwrapped=[angles[0]];
+ const c=clear('ecliptic'),w=c.canvas.width,h=c.canvas.height;
+ const count=750,days=365.256*Math.min(3,Math.max(1,p.window));
+ const track=retrogradeTrack(Math.max(.39,obj.distance),days,count,p.phase);
+ const angles=track.map(q=>q.longitude),unwrapped=[angles[0]];
  for(let i=1;i<angles.length;i++){let d=angles[i]-angles[i-1];while(d>Math.PI)d-=2*Math.PI;while(d< -Math.PI)d+=2*Math.PI;unwrapped.push(unwrapped[i-1]+d);}
- const center=w*.52,amp=Math.min(w*.42,Math.max(44,Math.abs(unwrapped.at(-1)-unwrapped[0])*55)),toX=i=>center+(unwrapped[i]-unwrapped[0])/(Math.max(...unwrapped)-Math.min(...unwrapped)||1)*amp*2-amp;
- const tilt=Math.sin(p.inclination*Math.PI/180)*16;
- c.strokeStyle='#60d8cb';c.lineWidth=3;c.beginPath();track.forEach((q,i)=>{const x=toX(i),y=mid+Math.sin(q.longitude)*tilt+(q.distance>20?Math.sin(i/15)*13:0);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
- const reversals=[];for(let i=2;i<count;i++){const a=unwrapped[i-1]-unwrapped[i-2],b=unwrapped[i]-unwrapped[i-1];if(a*b<0)reversals.push(i);}
- for(const i of reversals){const x=toX(i),y=mid+Math.sin(track[i].longitude)*tilt;c.fillStyle='#ff8da8';c.beginPath();c.moveTo(x-9,y-7);c.lineTo(x+9,y);c.lineTo(x-9,y+7);c.fill();c.fillText('↶',x-8,y-12);}
- const q=track[Math.floor((clock%count))],diamArcsec=206265*obj.diameter/(1.496e8*q.distance);
- $('read').textContent=obj.name+' · '+q.distance.toFixed(1)+' UA · '+diamArcsec.toFixed(2)+'″ · zoom ×'+(1+Math.log10(Math.max(1,obj.distance))*2).toFixed(1);
+ const low=Math.min(...unwrapped),high=Math.max(...unwrapped),span=Math.max(.00001,high-low);
+ const baseline=h*.52,verticalScale=h*.64/span;
+ const xAt=i=>30+i/count*(w-60), yAt=i=>baseline-(unwrapped[i]-(low+high)/2)*verticalScale;
+ c.strokeStyle='#263a56';c.lineWidth=1;c.beginPath();c.moveTo(28,baseline);c.lineTo(w-24,baseline);c.stroke();
+ c.fillStyle='#f0c55e';c.beginPath();c.arc(36,baseline,7,0,Math.PI*2);c.fill();
+ c.fillStyle='#cbd8e9';c.font='15px system-ui';c.fillText('Eclíptica · tiempo →',52,baseline+24);
+ c.strokeStyle='#60d8cb';c.lineWidth=3;c.beginPath();
+ track.forEach((q,i)=>{const x=xAt(i),y=yAt(i);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
+ const reversals=[];
+ for(let i=2;i<count;i++){const before=unwrapped[i-1]-unwrapped[i-2],after=unwrapped[i]-unwrapped[i-1];if(before*after<0)reversals.push(i);}
+ for(const i of reversals){
+  const x=xAt(i),y=yAt(i);c.fillStyle='#ff8da8';c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fill();
+  const after=unwrapped[i]-unwrapped[i-1],dir=after>0?1:-1;c.strokeStyle='#ff8da8';c.lineWidth=2;c.beginPath();c.moveTo(x-12,y-dir*11);c.lineTo(x+12,y+dir*11);c.stroke();
+  c.fillStyle='#ffd2dd';c.font='12px system-ui';c.fillText('↶ cambio aparente',Math.min(w-155,x+8),Math.max(18,y-10));
+ }
+ const q=track[Math.floor(clock%count)],diamArcsec=206265*obj.diameter/(1.496e8*q.distance);
+ c.fillStyle='#b9c9df';c.font='13px system-ui';c.fillText('Escala vertical ampliada ×'+Math.max(1,verticalScale/60).toFixed(1),w-220,24);
+ $('read').textContent=obj.name+' · '+q.distance.toFixed(1)+' UA · '+diamArcsec.toFixed(2)+'″ · '+reversals.length+' inversiones';
 }
 function drawLens(){
  const c=clear('lens'),w=c.canvas.width,h=c.canvas.height,x=w*.5,y=h*.49,r=Math.min(w,h)*(obj.distance<2?.205:.145),glow=c.createRadialGradient(x,y,r*.2,x,y,r*2.7);glow.addColorStop(0,obj.color+'bb');glow.addColorStop(1,'transparent');c.fillStyle=glow;c.beginPath();c.arc(x,y,r*2.7,0,Math.PI*2);c.fill();sphere(c,x,y,r,obj.color,obj.kind);
