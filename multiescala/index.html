@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinámica multiescala, ondas y órbitas · Galaxiaplanismo Lab</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --emerald: #059669;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    header.lab-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin: 0 0 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    nav.toc a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    nav.toc a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      margin-bottom: 3.2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 0 0 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 1.6rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      margin: 0.5rem 0 1.2rem;
+      padding-left: 1.3rem;
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.5rem 0;
+    }
+
+    .callout.purple {
+      border-left-color: var(--purple);
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .formula-box {
+      font-family: var(--mono);
+      background: #f4f4f5;
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .lab-widget {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+    }
+
+    .widget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 0.75rem;
+    }
+
+    .widget-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .widget-subtitle {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    .control-group {
+      background: #1e293b;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+    }
+
+    .control-group > label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button.lab-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.lab-btn:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    button.lab-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+    }
+
+    .toggle-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: none;
+      font-family: var(--sans);
+      color: #e2e8f0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .telemetry-bar {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #93c5fd;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    blockquote.motto {
+      margin: 2.5rem 0 1rem;
+      padding: 1.2rem 1.5rem;
+      border-left: 3px solid var(--text);
+      background: var(--surface);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="lab-header">
+      <div class="kicker">Galaxiaplanismo Lab · Experimento conceptual y exploratorio</div>
+      <h1>Dinámica multiescala, ondas y órbitas</h1>
+      <p class="lead">
+        ¿Qué ocurre cuando proyectamos reglas locales ideales sobre un universo vivo en movimiento?
+        Un recorrido por nuestros sesgos históricos, tres herramientas para abrir la mente y un simulador de intercambio orbital.
+      </p>
+      <nav class="toc">
+        <a href="#sesgos">1. Sesgos previos</a>
+        <a href="#herramientas">2. Tres herramientas</a>
+        <a href="#simulador">3. Simulador coorbital</a>
+        <a href="#autocritica">4. Autocrítica y circularidad</a>
+        <a href="#multiescala">5. Marco multiescala</a>
+      </nav>
+    </header>
+
+    <section id="sesgos">
+      <h2>1. El espejo de los sesgos previos · ¿Somos «galaxiaplanistas»?</h2>
+      <p>
+        La historia de la ciencia demuestra que nuestro mayor obstáculo no suele ser la falta de datos, sino los
+        <strong>sesgos desde los que interpretamos esos datos</strong>. Antes de analizar ondas, constantes o trayectorias,
+        conviene mirar atrás para detectar dos trampas recurrentes del pensamiento humano:
+      </p>
+
+      <h3>El sesgo de horizonte local (del terraplanismo al geocentrismo)</h3>
+      <p>
+        Durante siglos creímos que la Tierra era plana y estaba quieta porque nuestro horizonte de observación era minúsculo
+        frente al radio del planeta. Cuando los movimientos de los astros no encajaban con un cosmos centrado en nosotros,
+        no se abandonó la premisa: se inventaron <strong>epiciclos</strong> (círculos dentro de círculos) cada vez más sofisticados
+        para salvar el modelo original.
+      </p>
+      <p>
+        Hoy medimos leyes físicas en un rincón tranquilo de una galaxia mediana, durante un parpadeo de tiempo humano,
+        y asumimos que son idénticas e inmutables a cualquier escala. Cuando las galaxias giran más rápido de lo esperado
+        o el cosmos se expande de forma imprevista, añadimos componentes invisibles para que las ecuaciones cuadren.
+        Preguntarnos si estamos construyendo <em>epiciclos modernos</em> es un ejercicio de higiene científica.
+      </p>
+
+      <h3>El sesgo de proyección humana (androcentrismo y antropocentrismo)</h3>
+      <p>
+        La ciencia se construyó históricamente desde una mirada muy concreta que proyectó jerarquías sociales sobre la naturaleza:
+        la necesidad de buscar siempre un «centro de mando» único que gobierne cada estructura y el deseo de encerrar
+        la complejidad en una ley maestra absoluta.
+      </p>
+      <ul>
+        <li>
+          <strong>El mito del centro rector (agujeros negros supermasivos):</strong> Aunque existen evidencias sólidas de objetos
+          compactos extremadamente masivos en los núcleos galácticos, atribuirles un papel omnipotente o dar por cerrada su física
+          —justo donde nuestras ecuaciones colapsan en singularidades infinitas— conecta con nuestra tendencia psicológica a buscar un «jefe» gravitatorio en el centro del mapa.
+        </li>
+        <li>
+          <strong>La obsesión por una «Teoría del Todo»:</strong> Pretender reducir un universo multiescala, abierto y en evolución
+          a una única ecuación definitiva responde tanto al anhelo humano de control y cierre narrativo como a una garantía de que la naturaleza opere con una sola llave.
+        </li>
+      </ul>
+    </section>
+
+    <section id="herramientas">
+      <h2>2. Tres herramientas sencillas para abrir la mente</h2>
+      <p>
+        Las siguientes tres ideas <strong>no pretenden explicarlo todo</strong> ni sustituir la mecánica celeste o la relatividad general.
+        Son, sencillamente, <strong>tres formas directas de abrir la mente</strong> y detectar dónde nuestras simplificaciones cotidianas
+        empiezan a quedarse cortas frente a sistemas reales en movimiento.
+      </p>
+
+      <h3>Herramienta I · El efecto fotoeléctrico inverso: la materia también responde y emite</h3>
+      <p>
+        Solemos pensar en la radiación como algo que simplemente ilumina los objetos para que podamos verlos. Sabemos por el
+        efecto fotoeléctrico que un fotón puede arrancar un electrón de un material. En el <strong>efecto fotoeléctrico inverso</strong>
+        ocurre el proceso opuesto: electrones u otras partículas cargadas que son frenadas o aceleradas al interactuar con la materia
+        transforman su energía cinética en radiación electromagnética.
+      </p>
+      <p>
+        <strong>Por qué abre la mente:</strong> Los planetas, sus atmósferas y el plasma espacial no son espectadores pasivos.
+        Cuando un cuerpo atraviesa un entorno magnético o de partículas cargadas, responde emitiendo señales en distintas frecuencias.
+        Lo que captamos a distancia es el resultado activo de ese intercambio continuo entre materia y radiación.
+      </p>
+
+      <h3>Herramienta II · La falsa fiabilidad de &pi; en trayectorias vivas</h3>
+      <p>
+        Desde la escuela asociamos &pi; con la exactitud perfecta: el perímetro de una circunferencia es <code>2&pi;r</code>.
+        El problema aparece cuando trasladamos esa precisión geométrica a un sistema orbital real dando por hecho que las trayectorias
+        son aros cerrados y estáticos.
+      </p>
+      <p>
+        <strong>Por qué abre la mente:</strong> En el cosmos, ningún cuerpo vuelve exactamente al mismo punto. Dos satélites
+        coorbitales pueden intercambiar posiciones mediante trayectorias de herradura, las órbitas precesan y las mareas transfieren
+        momento angular de forma constante. Aplicar &pi; como si un planeta recorriera un círculo rígido ofrece una
+        <strong>falsa sensación de precisión</strong>: la constante es exacta en el papel, pero la curva real está abierta y en evolución.
+      </p>
+
+      <h3>Herramienta III · La falsa fiabilidad de <em>c</em> como regla recta a «años luz»</h3>
+      <p>
+        Medimos la velocidad de la luz en el vacío (<em>c</em>) con extraordinaria precisión en nuestros laboratorios. A partir de ahí,
+        extrapolamos que multiplicar <em>c</em> por un tiempo de llegada nos da la distancia exacta en línea recta hasta cualquier estrella o galaxia.
+      </p>
+      <p>
+        <strong>Por qué abre la mente:</strong> Como vimos en el experimento del espejo, medir <em>c</em> en un solo sentido ya exige
+        convenciones. A escalas de años luz, asumir que la señal viajó por una línea recta perfecta y en un vacío absoluto es una
+        comodidad conceptual. En su camino, la radiación atraviesa pozos gravitatorios que curvan y retardan su paso, nubes de plasma
+        que dispersan frecuencias y un espacio dinámico. Confundir la velocidad local de la luz con una cinta métrica rígida es olvidar
+        todo lo que ocurre entre el emisor y el detector.
+      </p>
+    </section>
+
+    <section id="simulador">
+      <h2>3. Exploración interactiva · Intercambio orbital y escalas</h2>
+      <p>
+        Observa una simplificación dinámica inspirada en <strong>Jano y Epimeteo</strong> (lunas de Saturno): dos satélites que
+        comparten casi la misma órbita. Al acercarse, intercambian momento angular y permutan sus radios orbitales sin chocar.
+        Usa los controles para cambiar de escala física y activar las capas críticas sobre &pi; y <em>c</em>.
+      </p>
+
+      <div class="lab-widget">
+        <div class="widget-header">
+          <span class="widget-title">Laboratorio Coorbital Multiescala</span>
+          <span class="widget-subtitle">Sistema dinámico abierto · Sin órbitas cerradas ideales</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="orbitalCanvas" width="760" height="430"></canvas>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label>1. Escala del fenómeno</label>
+            <div class="btn-row" id="scaleButtons">
+              <button type="button" class="lab-btn active" data-scale="macro">Macro · Gravedad</button>
+              <button type="button" class="lab-btn" data-scale="plasma">Media · Plasma y campos</button>
+              <button type="button" class="lab-btn" data-scale="micro">Micro · Fotoeléctrico inv.</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>2. Cuestionar medidas (&pi; y c)</label>
+            <div class="toggle-list">
+              <label>
+                <input type="checkbox" id="togglePi" checked /> Comparar círculo ideal (&pi;) vs. traza real
+              </label>
+              <label>
+                <input type="checkbox" id="toggleC" checked /> Rayo recto ideal (<em>c</em>) vs. señal curvada/dispersa
+              </label>
+              <label>
+                <input type="checkbox" id="toggleFreq" /> Modo intervalos de frecuencia (<em>f = 1/T</em>)
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>3. Control de simulación</label>
+            <div class="btn-row">
+              <button type="button" class="lab-btn" id="btnPause">Pausar / Reanudar</button>
+              <button type="button" class="lab-btn" id="btnReset">Reiniciar traza</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-bar" id="telemetry">
+          <span>Estado: Intercambio coorbital activo</span>
+          <span>Intercambios observados: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="autocritica">
+      <h2>4. Autocrítica · Salvaguardas y redundancias circulares</h2>
+      <p>
+        Cuestionar el uso ingenuo de &pi; y <em>c</em> no significa que la física ignore estos problemas. De hecho, existen
+        mecanismos establecidos para esquivar estas trampas geométricas:
+      </p>
+
+      <div class="callout amber">
+        <span class="callout-title">Autocrítica · Lo que la física ya hace para no caer en la trampa</span>
+        <ul>
+          <li>
+            <strong>Esquivar &pi; con intervalos de frecuencia:</strong> Si dejamos de medir formas espaciales cerradas y registramos
+            intervalos entre repeticiones, tránsitos o pulsos (<code>f = 1/T</code>), podemos analizar un sistema dinámico sin encerrarlo
+            en un círculo perfecto.
+          </li>
+          <li>
+            <strong>Las salvaguardas de <em>c</em>:</strong> En astrofísica observacional no se usa <em>c</em> como una regla recta en el vacío.
+            Se calculan geodésicas curvas, se corrige el retardo gravitatorio (efecto Shapiro), se mide el desfase entre frecuencias
+            al atravesar plasma y se contrastan distancias mediante paralaje y brillo.
+          </li>
+        </ul>
+      </div>
+
+      <div class="callout purple">
+        <span class="callout-title">La crítica de la autocrítica · El riesgo de las redundancias circulares</span>
+        <p>
+          Incluso esas salvaguardas tienen un punto ciego epistemológico: <strong>para corregir la medición necesitamos asumir un modelo
+          del entorno, y ese modelo se construyó a su vez con mediciones anteriores.</strong>
+        </p>
+        <ul>
+          <li>
+            <strong>El bucle de las correcciones:</strong> Para calcular cuánto se retrasó o curvó la luz
+            al cruzar una galaxia, estimamos cuánta masa y plasma había en el camino; pero esa masa se infirió observando luz que cruzó
+            el mismo entorno. Cuando añadimos componentes invisibles para que las ecuaciones encajen a gran escala, corremos el riesgo
+            de entrar en una <strong>redundancia circular</strong> si faltan pruebas independientes fuera de ese marco.
+          </li>
+          <li>
+            <strong>El reloj dentro del sistema:</strong> Esquivar &pi; midiendo frecuencias nos libera del círculo rígido, pero nos ata
+            a nuestros relojes locales y a herramientas matemáticas (como el análisis de Fourier) construidas sobre ondas sinusoidales ideales.
+          </li>
+        </ul>
+        <p style="margin-bottom:0;">
+          <strong>Pregunta abierta:</strong> Cuando todas nuestras reglas, relojes y modelos forman parte del mismo sistema que intentamos
+          medir, ¿cómo distinguimos una propiedad fundamental del universo de un efecto acumulado de nuestra propia forma de observar?
+        </p>
+      </div>
+    </section>
+
+    <section id="multiescala">
+      <h2>5. Síntesis · Hacia una dinámica multiescala</h2>
+      <p>
+        Unir estas piezas permite reformular el problema sin dogmas: los comportamientos orbitales que observamos a gran escala
+        conviven con múltiples interacciones simultáneas que operan a niveles distintos. La respuesta de cada cuerpo <code>i</code>
+        ante su entorno compartido puede esquematizarse como un mapa de acoplamientos:
+      </p>
+
+      <div class="formula-box">
+        R<sub>i</sub>(t) = F<sub>i</sub>( E<sub>EM</sub>, G, P, M, T, A )
+      </div>
+
+      <p>
+        Donde intervienen el entorno electromagnético (<code>E<sub>EM</sub></code>), la interacción gravitatoria (<code>G</code>),
+        el plasma y las partículas cargadas (<code>P</code>), las propiedades materiales del cuerpo (<code>M</code>),
+        las condiciones térmicas (<code>T</code>) y la atmósfera o entorno inmediato (<code>A</code>). No se trata de sustituir
+        las leyes conocidas, sino de evitar reducir un sistema vivo a una sola variable aislada.
+      </p>
+
+      <blockquote class="motto">
+        «El universo no es solamente lo que vemos, sino cómo nos llega al estar todo en movimiento».
+      </blockquote>
+    </section>
+
+    <footer>
+      <span>Galaxiaplanismo Lab · Archivo de exploración conceptual</span>
+      <a href="../calculo-adimensional/">&larr; Volver a «Más dimensiones, una sola recta»</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('orbitalCanvas');
+      const ctx = canvas.getContext('2d');
+      const telemetry = document.getElementById('telemetry');
+
+      let paused = false;
+      let scaleMode = 'macro';
+      let showPi = true;
+      let showC = true;
+      let showFreq = false;
+
+      const cx = canvas.width * 0.46;
+      const cy = canvas.height * 0.54;
+
+      const baseR = 135;
+      const deltaR = 15;
+      let sat1 = { angle: 0.4, r: baseR - deltaR, targetR: baseR - deltaR, color: '#38bdf8', trail: [], name: 'Satélite A' };
+      let sat2 = { angle: 3.1, r: baseR + deltaR, targetR: baseR + deltaR, color: '#f59e0b', trail: [], name: 'Satélite B' };
+
+      let t = 0;
+      let swapCount = 0;
+      let swapCooldown = 0;
+      let pulseHistory = [];
+      let photons = [];
+
+      function resetSim() {
+        sat1 = { angle: 0.4, r: baseR - deltaR, targetR: baseR - deltaR, color: '#38bdf8', trail: [], name: 'Satélite A' };
+        sat2 = { angle: 3.1, r: baseR + deltaR, targetR: baseR + deltaR, color: '#f59e0b', trail: [], name: 'Satélite B' };
+        t = 0;
+        swapCount = 0;
+        swapCooldown = 0;
+        pulseHistory = [];
+        photons = [];
+      }
+
+      document.querySelectorAll('#scaleButtons .lab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#scaleButtons .lab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          scaleMode = btn.dataset.scale;
+        });
+      });
+
+      document.getElementById('togglePi').addEventListener('change', e => showPi = e.target.checked);
+      document.getElementById('toggleC').addEventListener('change', e => showC = e.target.checked);
+      document.getElementById('toggleFreq').addEventListener('change', e => showFreq = e.target.checked);
+
+      document.getElementById('btnPause').addEventListener('click', () => {
+        paused = !paused;
+      });
+
+      document.getElementById('btnReset').addEventListener('click', resetSim);
+
+      function normalizeAngle(a) {
+        while (a > Math.PI) a -= Math.PI * 2;
+        while (a < -Math.PI) a += Math.PI * 2;
+        return a;
+      }
+
+      function update() {
+        if (paused) return;
+        t += 0.025;
+        if (swapCooldown > 0) swapCooldown--;
+
+        const omega1 = 22 / Math.pow(sat1.r, 1.5) * 18;
+        const omega2 = 22 / Math.pow(sat2.r, 1.5) * 18;
+
+        const prevAngle1 = sat1.angle;
+        sat1.angle += omega1 * 0.025;
+        sat2.angle += omega2 * 0.025;
+
+        if (Math.floor(prevAngle1 / (Math.PI * 2)) < Math.floor(sat1.angle / (Math.PI * 2))) {
+          pulseHistory.push({ time: t, r: sat1.r });
+          if (pulseHistory.length > 14) pulseHistory.shift();
+        }
+
+        const diff = Math.abs(normalizeAngle(sat1.angle - sat2.angle));
+        if (diff < 0.25 && swapCooldown === 0) {
+          const temp = sat1.targetR;
+          sat1.targetR = sat2.targetR;
+          sat2.targetR = temp;
+          swapCount++;
+          swapCooldown = 90;
+        }
+
+        sat1.r += (sat1.targetR - sat1.r) * 0.06;
+        sat2.r += (sat2.targetR - sat2.r) * 0.06;
+
+        const x1 = cx + Math.cos(sat1.angle) * sat1.r;
+        const y1 = cy + Math.sin(sat1.angle) * sat1.r * 0.88;
+        const x2 = cx + Math.cos(sat2.angle) * sat2.r;
+        const y2 = cy + Math.sin(sat2.angle) * sat2.r * 0.88;
+
+        sat1.trail.push({ x: x1, y: y1 });
+        sat2.trail.push({ x: x2, y: y2 });
+        if (sat1.trail.length > 155) sat1.trail.shift();
+        if (sat2.trail.length > 155) sat2.trail.shift();
+
+        if (scaleMode === 'micro' && Math.random() < 0.38) {
+          const src = Math.random() < 0.5 ? { x: x1, y: y1 } : { x: x2, y: y2 };
+          const ang = Math.random() * Math.PI * 2;
+          photons.push({
+            x: src.x,
+            y: src.y,
+            vx: Math.cos(ang) * 2.4,
+            vy: Math.sin(ang) * 2.4,
+            life: 1.0
+          });
+        }
+
+        photons.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 0.022;
+        });
+        photons = photons.filter(p => p.life > 0);
+
+        const freqNow = (omega1 / (Math.PI * 2)).toFixed(3);
+        telemetry.innerHTML = `<span>Escala: ${scaleMode.toUpperCase()} · Intercambios orbitales: ${swapCount}</span> <span>Radio A: ${sat1.r.toFixed(1)} u · Frecuencia paso: ${freqNow} Hz (sim)</span>`;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (scaleMode === 'plasma' || scaleMode === 'micro') {
+          for (let i = 1; i <= 4; i++) {
+            ctx.save();
+            ctx.strokeStyle = scaleMode === 'plasma' ? 'rgba(139, 92, 246, 0.28)' : 'rgba(16, 185, 129, 0.18)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            const rx = 55 + i * 32 + Math.sin(t * 2 + i) * 4;
+            const ry = 42 + i * 25 + Math.cos(t * 2 + i) * 3;
+            ctx.ellipse(cx, cy, rx, ry, Math.sin(t * 0.3) * 0.12, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        if (showPi) {
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, baseR, baseR * 0.88, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px monospace';
+          ctx.fillText('Referencia ideal cerrada: L = 2·π·r (supone órbita rígida)', cx - baseR - 15, cy - baseR * 0.88 - 12);
+          ctx.restore();
+        }
+
+        const grad = ctx.createRadialGradient(cx - 8, cy - 8, 5, cx, cy, 32);
+        grad.addColorStop(0, '#fde68a');
+        grad.addColorStop(0.6, '#d97706');
+        grad.addColorStop(1, '#78350f');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 52, 16, -0.2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        [sat1, sat2].forEach(sat => {
+          if (sat.trail.length > 1) {
+            ctx.strokeStyle = sat.color;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(sat.trail[0].x, sat.trail[0].y);
+            for (let i = 1; i < sat.trail.length; i++) {
+              ctx.lineTo(sat.trail[i].x, sat.trail[i].y);
+            }
+            ctx.stroke();
+          }
+
+          const last = sat.trail[sat.trail.length - 1] || { x: cx, y: cy };
+          ctx.fillStyle = sat.color;
+          ctx.beginPath();
+          ctx.arc(last.x, last.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '11px sans-serif';
+          ctx.fillText(sat.name, last.x + 9, last.y + 4);
+        });
+
+        if (scaleMode === 'micro') {
+          photons.forEach(p => {
+            ctx.fillStyle = `rgba(52, 211, 153, ${p.life})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.fillStyle = '#34d399';
+          ctx.font = '11px monospace';
+          ctx.fillText('Frenado de partículas → emisión de radiación (efecto fotoeléctrico inverso)', 16, 24);
+        }
+
+        if (showC) {
+          const obsX = canvas.width - 42;
+          const obsY = 62;
+          const src = sat1.trail[sat1.trail.length - 1] || { x: cx + baseR, y: cy };
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.7)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(src.x, src.y);
+          ctx.lineTo(obsX, obsY);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          ctx.moveTo(src.x, src.y);
+          const ctrlX = (src.x + obsX) * 0.5 + Math.sin(t * 3) * 14;
+          const ctrlY = (src.y + obsY) * 0.5 + 45;
+          ctx.quadraticCurveTo(ctrlX, ctrlY, obsX, obsY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.arc(obsX, obsY, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '11px monospace';
+          ctx.fillText('Observador', obsX - 58, obsY - 12);
+          ctx.fillStyle = '#fca5a5';
+          ctx.fillText('Recta ideal (d = c·t)', obsX - 185, obsY + 22);
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText('Señal real curvada/dispersa', obsX - 185, obsY + 38);
+          ctx.restore();
+        }
+
+        if (showFreq) {
+          const boxX = 16;
+          const boxY = canvas.height - 78;
+          const boxW = 290;
+          const boxH = 62;
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+          ctx.strokeStyle = '#334155';
+          ctx.fillRect(boxX, boxY, boxW, boxH);
+          ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '10px monospace';
+          ctx.fillText('Pulsos de tránsito (esquivar π con f = 1/T):', boxX + 8, boxY + 15);
+
+          pulseHistory.forEach((p, idx) => {
+            const px = boxX + 14 + idx * 19;
+            const barH = Math.max(10, (165 - p.r) * 0.8);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(px, boxY + boxH - 8 - barH, 8, barH);
+          });
+        }
+      }
+
+      function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      loop();
+    })();
+  </script>
+</body>
+</html>
+
