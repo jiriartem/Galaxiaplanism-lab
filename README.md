@@ -45,7 +45,9 @@ npm run serve
 # http://localhost:8000/
 ```
 
-Pruebas sin dependencias adicionales:
+La vía habitual de validación es [GitHub Actions — Lab tests](https://github.com/jiriartem/Galaxiaplanism-lab/actions/workflows/tests.yml). Se ejecuta automáticamente al subir cambios o crear/actualizar una pull request; también puede iniciarse manualmente con **Run workflow**. Consultar el resultado del commit y sus registros sin repetir las comprobaciones en ChatGPT/Codex, salvo petición expresa.
+
+Pruebas locales opcionales, sin dependencias adicionales:
 
 ```sh
 npm test

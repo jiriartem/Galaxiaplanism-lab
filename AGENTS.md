@@ -33,7 +33,7 @@ Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 - Ante cualquier cambio en un modelo, revisar su simulador, el catálogo, ambas columnas del comparador, la demostración guiada, el analizador, las capturas y las exportaciones. Mantener el cálculo en models/ y compartirlo entre las vistas. Comprobar también las copias locales entregadas y las versiones en otros lenguajes cuando correspondan al cambio.
 - Registrar módulo y versión en catalog/models.json, actualizar la versión si cambia el modelo y mantener demo/models.js sincronizado. Evitar copias de parámetros, versiones o algoritmos en las vistas.
 - Cargar las páginas mediante lib/model-loader.js con data-entry. Importar rutas relativas sin sufijos de versión. Registrar en el cargador las bibliotecas compartidas nuevas y en la prueba las páginas consumidoras nuevas.
-- Ejecutar las pruebas del repositorio. Verificar el despliegue y el funcionamiento de las vistas afectadas en GitHub Pages al recargar, incluida una sesión que ya hubiera visitado la versión anterior. Indicar cualquier vista que no se haya podido comprobar.
+- Delegar las pruebas del repositorio en GitHub Actions según el criterio de revisión automatizada de este archivo. Verificar el despliegue y el funcionamiento de las vistas afectadas en GitHub Pages al recargar, incluida una sesión que ya hubiera visitado la versión anterior. Indicar cualquier vista que no se haya podido comprobar.
 
 ## Un globo sonda de ideas
 
@@ -66,6 +66,12 @@ Evitar el sesgo de desaprobación preventiva. Describir primero qué aporta cada
 ## Conocimiento abierto, reutilización y citación
 
 - Facilitar la consulta por personas, herramientas e IA sin exigir acceder a la web visual. Mantener el índice público en knowledge/ (HTML, JSON y texto), llms.txt, sitemap.xml y CITATION.cff.
-- Tras cambios en las secciones públicas o catálogo, actualizar las descripciones y la lista explícita de publicaciones en tools/build_knowledge.py; ejecutar el generador y test_knowledge.py. No indexar borradores, datos sin permisos ni materiales de derechos pendientes. Los metadatos de cada página deben conservar su URL canónica y descripción.
+- Tras cambios en las secciones públicas o catálogo, actualizar las descripciones y la lista explícita de publicaciones en tools/build_knowledge.py; regenerar los índices si cambia su contenido y delegar la comprobación `test_knowledge.py` en GitHub Actions. No indexar borradores, datos sin permisos ni materiales de derechos pendientes. Los metadatos de cada página deben conservar su URL canónica y descripción.
 - Los textos e ilustraciones originales de José Luis Iriarte Madurga se ofrecen bajo CC BY 4.0 según CONTENT-LICENSE.txt. No extender esta licencia al código ni a materiales ajenos. Citar las fuentes originales, reconocer las contribuciones y no confundir atribución con respaldo científico.
 - Al referenciar un modelo, conservar identificador, versión, parámetros, procedencia, commit o etiqueta y límites de validación. No inventar autores, DOI, resultados ni fechas de publicación.
+
+## Revisión automatizada y uso de recursos
+
+- GitHub Actions (`.github/workflows/tests.yml`, flujo «Lab tests») es el entorno habitual para ejecutar las pruebas JavaScript, las revisiones Python, la cobertura y las pruebas de navegador. Se ejecuta al subir cambios, en pull requests y a petición desde la pestaña Actions.
+- No ejecutar ni repetir estas pruebas, auditorías automatizadas o scripts equivalentes en ChatGPT/Codex ni duplicar allí las comprobaciones que realiza GitHub Actions, salvo petición expresa de Stidiek. Tras subir cambios, consultar el resultado de CI correspondiente al commit; si falla, revisar sus registros y corregir el problema sin reproducir toda la batería localmente. Si CI está pendiente o no se puede consultar, indicarlo sin afirmar que se ha validado.
+- Distinguir las pruebas de los generadores que modifican archivos del repositorio: regenerar únicamente los artefactos afectados cuando sea necesario para completar un cambio solicitado; delegar su verificación en CI. Las revisiones científicas, editoriales y visuales específicas siguen siendo tareas diferenciadas de las pruebas automáticas.
