@@ -1,3 +1,4 @@
+import {simulate as M027,defaults as orbitalDefaults} from '../models/orbital-observer.js';
 import {simulate as M026, defaults as haloDefaults} from '../models/observer-halo.js';
 import {simulate as M025, defaults as cameraDefaults} from '../models/moving-observer.js';
 import {simulate as M018} from '../models/wave-superposition.js';
@@ -37,4 +38,5 @@ models.M026={
   ['advance','Avance',0,20,.5],['progress','Exposición',.01,1,.01],['memory','Memoria (0 = infinita)',0,1,.01],
   ['width','Anchura del halo',.5,2,.1],['track','Seguimiento',0,1,1]],run:M026
 };
+models.M027={name:'Órbitas aparentes y halos',description:'Movimiento aparente desde la Tierra y representación conceptual de partículas distribuidas en varios planos.',ref:null,params:{...orbitalDefaults},controls:[['distance','Distancia (UA)',.38,200,.1],['inclination','Inclinación',0,180,1],['arms','Brazos',1,8,1],['planes','Planos',1,8,1],['starSize','Tamaño de partículas',.5,4,.1]],run:M027};
 export const phenomena=[['Ocultación y ausencia de luz',['M001','M009']],['Halos y estelas',['M007','M026','M008','M001']],['Espirales y rotación',['M010','M026','M025','M007']],['Estructuras superpuestas',['M008','M009']],['Movimiento del observador',['M026','M011','M025','M001']],['Transformación óptica',['M017','M009','M008']],['Ondas y óptica',['M018','M019','M020']],['Ruido y geometría',['M021','M022']],['Fuentes y composición',['M023','M024']],['Todos los fenómenos',Object.keys(models)]];
