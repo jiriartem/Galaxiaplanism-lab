@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M027 · Órbitas aparentes y halos | Galaxiaplanismo Lab</title>
+<meta name="description" content="Explora cómo el movimiento relativo transforma órbitas circulares en trayectorias aparentes con cambios de sentido, y cómo una visualización conceptual de partículas responde a la inclinación y a varios planos.">
+<link rel="canonical" href="https://jiriartem.github.io/Galaxiaplanism-lab/experiments/orbital-observer.html">
+<link rel="stylesheet" href="../style/lab.css"><link rel="stylesheet" href="../style/navigation.css">
+<style>
+*{box-sizing:border-box}html body{max-width:1180px}nav,.bar,.favorites{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{justify-content:space-between;font-size:.88rem}
+h1{margin:.45em 0 0}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:14px 0}
+figure{margin:0;position:relative;background:#050b19;border-radius:14px;overflow:hidden;min-width:0}canvas{display:block;width:100%;height:auto}
+figcaption{position:absolute;top:10px;left:14px;color:#c6def7!important;font-size:.84rem;pointer-events:none}
+#read{position:absolute;bottom:10px;left:14px;color:#7fe8d7;font:13px monospace}
+.halo{grid-row:span 2}.halo canvas{aspect-ratio:1/1}
+button{color:inherit;background:var(--panel);border:1px solid var(--line);font:inherit;font-size:.9rem;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true],#controlsToggle{background:var(--ink);color:var(--surface)}
+.favorites button{border-radius:999px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px;margin:12px 0;border-block:1px solid var(--line)}
+input[type=range]{width:100%;display:block;margin:7px 0}output{float:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.control-help,.note{font-size:.92rem;color:var(--muted)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.layout{grid-template-columns:1fr 1fr}.halo{grid-column:span 2;grid-row:auto}.controls{grid-template-columns:1fr 1fr}figcaption{font-size:.73rem;top:5px;left:8px}}
+@media(max-width:480px){.layout{grid-template-columns:1fr}.halo{grid-column:auto}.controls{grid-template-columns:1fr}}
+</style></head>
+<body><nav><a href="../index.html">← Galaxiaplanismo Lab</a><small>M027 · Órbitas aparentes</small></nav>
+<h1>La órbita que parece dar marcha atrás</h1>
+<p>Desde la Tierra, el movimiento relativo puede hacer que un objeto exterior parezca frenar, invertir el sentido y continuar. Explora esa geometría y una segunda visualización conceptual de partículas.</p>
+<h2 class="h5">Favoritos</h2>
+<div class="favorites" id="favorites" aria-label="Objetos de ejemplo"></div>
+<div class="layout">
+<figure><canvas id="ecliptic" width="920" height="380" aria-label="Movimiento aparente sobre la eclíptica"></canvas><figcaption>01 / Eclíptica · trayectoria aparente</figcaption><span id="read"></span></figure>
+<figure><canvas id="lens" width="540" height="390" aria-label="Lupa ampliada del objeto"></canvas><figcaption>02 / Lupa · disco y apariencia</figcaption></figure>
+<figure class="halo"><canvas id="halo" width="600" height="600" aria-label="Halo conceptual de partículas y planos"></canvas><figcaption>03 / Halo conceptual · partículas en varios planos</figcaption></figure>
+</div>
+<p class="note" id="note" aria-live="polite"></p>
+<div class="bar"><button id="controlsToggle" aria-expanded="false" aria-controls="controls">Mostrar controles</button><button id="random">🎲 Objeto hipotético</button></div>
+<div id="controls" class="controls" hidden></div>
+<p class="control-help">La lupa amplía el dibujo; el diámetro angular calculado se muestra aparte. El halo es un recurso conceptual: no afirma que un planeta produzca brazos o una estructura galáctica.</p>
+<details><summary>Qué representa este experimento</summary>
+<p>La trayectoria eclíptica se calcula con órbitas circulares coplanares para la Tierra y el objeto. Sus velocidades angulares se aproximan mediante la tercera ley de Kepler; la inversión aparente surge al comparar las posiciones relativas. El tramo local se amplía para hacer visibles los puntos de retorno y las flechas indican el cambio de sentido.</p>
+<p>La esfera de la lupa es una ilustración ampliada. El tamaño angular mostrado deriva del diámetro y de la distancia de cada objeto conocido; para objetos hipotéticos se indica el supuesto elegido. El halo de partículas usa brazos y planos configurables, con inclinación compartida con el esquema de observación. Es una visualización exploratoria, no un modelo físico validado de planetas lejanos.</p></details>
+<script src="../lib/model-loader.js" data-entry="experiments/orbital-observer.js" defer></script></body></html>
