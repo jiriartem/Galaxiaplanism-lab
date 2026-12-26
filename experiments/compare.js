@@ -9,9 +9,9 @@ import {simulate as rotation} from '../models/differential-rotation.js';
 
 const $=id=>document.getElementById(id);
 const ids=Object.keys(models).sort();
-const live={M001:'moving-sphere',M007:'medium-memory',M025:'moving-observer',M026:'observer-halo'};
+const live={M001:'moving-sphere',M007:'medium-memory',M025:'moving-observer',M026:'observer-halo',M027:'orbital-observer'};
 const themes={
-  'Movimiento y perspectiva':['M001','M011','M025','M026'],
+  'Movimiento y perspectiva':['M001','M011','M025','M026','M027'],
   'Propagación y absorción':['M007','M008','M009','M010'],
   'Óptica y ondas':['M017','M018','M019','M020'],
   'Geometría y formación de imágenes':['M021','M022','M023','M024']
