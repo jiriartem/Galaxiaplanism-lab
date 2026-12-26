@@ -34,3 +34,16 @@ test('El generador compartido es reproducible y permite cifrar RGB',()=>{
   const rgb=Uint8Array.from({length:64*64*3},(_,i)=>image.rgba[Math.floor(i/3)*4+i%3]);
   assert.deepEqual(decrypt(encrypt(rgb,recipe,7)).plain,rgb);
 });
+
+test('Operación Planeta: ajuste dirigido de la regla original y regreso exacto',()=>{
+  const encoder=new TextEncoder(),text=encoder.encode('GALAXIA'),target=encoder.encode('Planeta');
+  for(const k of [recipe,makeRecipe(42)]){
+    const packet=encrypt(text,k,text.length,target);
+    assert.deepEqual(packet.values,target);
+    assert.equal(packet.cipher.length,52);
+    assert.ok(packet.rows.every(r=>r.beforeFit+r.correction===r.value));
+    assert.deepEqual(packet.rows.map(r=>r.delta),[9,43,21,45,13,43,32]);
+    assert.deepEqual(decrypt({cipher:packet.cipher,rows:packet.rows.map(({i,delta,noiseCount})=>({i,delta,noiseCount}))}).plain,text);
+  }
+  assert.throws(()=>encrypt(text,recipe,text.length,encoder.encode('Sol')),RangeError);
+});

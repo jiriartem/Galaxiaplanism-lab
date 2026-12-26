@@ -7,6 +7,14 @@ function buildSynthetic(seed){
 }
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 let imageSeed=17263,image=buildSynthetic(imageSeed),recipe={odd:10,even:20,nonPrime:30,seed:2026},active=null,recovered=null,step=0;
+let planetMode=false;
+const planetAlias=encoder.encode('Planeta');
+function setPlanetMode(enabled){
+ planetMode=enabled;
+ $('planet').setAttribute('aria-pressed',String(enabled));
+ $('planet').classList.toggle('btn-primary',enabled);
+ document.getElementById('planet-mode').hidden=!enabled;
+}
 const freshSeed=()=>Math.floor(Math.random()*4294967296)>>>0;
 const hex=b=>b.toString(16).padStart(2,'0').toUpperCase();
 const hx=arr=>Array.from(arr,hex).join(' ');
@@ -25,10 +33,11 @@ function blank(c){c.width=c.height=N;c.getContext('2d').clearRect(0,0,N,N);c.cla
 function diff(a,b){let n=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++;return n;}
 function makeActive(){
  const bytes=encoder.encode($('word').value);
- return {bytes,word:encrypt(bytes,recipe),image:encrypt(image,recipe,7)};
+ return {bytes,word:encrypt(bytes,recipe,bytes.length,planetMode?planetAlias:null),image:encrypt(image,recipe,7),planetMode};
 }
 function updateRecipe(){
  const name=$('word').value,enabled=!!name;
+ if(planetMode&&name!=='GALAXIA')setPlanetMode(false);
  $('original').textContent=name||'—';
  $('enc').disabled=!enabled;
  $('imageInfo').textContent='M025 · semilla '+imageSeed+' · 64 × 64 px';
@@ -48,6 +57,7 @@ function runEncrypt(){
  $('sizeImg').textContent='('+s+' × '+s+')';
  blank($('recoveredImg'));
  $('status').textContent='🪩 ¡Que empiece la fiesta! Receta: impar '+recipe.odd+' · par '+recipe.even+' · no primo '+recipe.nonPrime;
+ if(active.planetMode)$('status').textContent='🪐 Operación Planeta: ¡una galaxia con carnet de planeta! Alias dirigido de la palabra; Purple Haze sigue activo.';
  $('dec').disabled=false;
  renderStep();
 }
@@ -114,6 +124,11 @@ function renderStep(){
   title='¡Cambio de look! · Sumar o restar';
   explain='Primero intentamos sumar. Si el resultado queda fuera de 65–122, intentamos restar. Cuando tampoco cabe, elegimos un valor aleatorio dentro del rango y guardamos la diferencia exacta.';
   visual=table(['Dato','Operación real','Resultado'],r.map(x=>[ascii(x.x),x.choice==='alternativa aleatoria'?x.x+' → '+x.value+' (azar)':x.x+plusSigned(x.delta)+' = '+x.value,ascii(x.value)]));
+  if(active.planetMode){
+   explain='Aplicamos primero la regla original. Como queremos que el alias diga Planeta, calculamos una corrección por posición hasta obtener la letra deseada. Guardamos el desplazamiento total para poder invertirlo; la imagen no usa este ajuste.';
+   formula='Corrección = objetivo − propuesta; desplazamiento total = propuesta − original + corrección';
+   visual=table(['Dato','Propuesta original','Ajuste dirigido','Alias'],r.map(x=>[ascii(x.x),x.x+plusSigned(x.beforeFit-x.x)+' = '+x.beforeFit,x.beforeFit+plusSigned(x.correction)+' = '+x.value,ascii(x.value)]));
+  }
   img=im.values;detail='RGB transformado: '+Array.from(img.slice(center,center+3)).join(', ');break;
  case 4:
   title='🪩 Purple Haze · Se llena la pista';
@@ -144,7 +159,12 @@ function renderStep(){
 }
 $('word').addEventListener('input',updateRecipe);
 $('enc').addEventListener('click',runEncrypt);$('dec').addEventListener('click',runDecrypt);
-$('random').addEventListener('click',()=>{recipe=makeRecipe(freshSeed());updateRecipe();});
+$('random').addEventListener('click',()=>{setPlanetMode(false);recipe=makeRecipe(freshSeed());updateRecipe();});
+$('planet').addEventListener('click',()=>{
+ setPlanetMode(!planetMode);
+ if(planetMode)$('word').value='GALAXIA';
+ updateRecipe();
+});
 $('newImage').addEventListener('click',()=>{imageSeed=freshSeed();image=buildSynthetic(imageSeed);updateRecipe();});
 $('toggle').addEventListener('click',()=>{const show=$('steps').hidden;$('steps').hidden=!show;$('toggle').setAttribute('aria-expanded',String(show));$('toggle').textContent=show?'Mostrar pasos':'Ocultar pasos';});
 $('prev').addEventListener('click',()=>{step--;renderStep();});$('next').addEventListener('click',()=>{step++;renderStep();});
