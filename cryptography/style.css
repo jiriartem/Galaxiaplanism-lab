@@ -1,0 +1,41 @@
+
+ #galaxia-incognito{display:grid;gap:12px}
+ #galaxia-incognito .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+ #galaxia-incognito .trio>div,#galaxia-incognito figure{min-width:0;display:grid;gap:5px;margin:0}
+ #galaxia-incognito .word{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;letter-spacing:.04em}
+ #galaxia-incognito .cipher{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+ #galaxia-incognito canvas{display:block;width:100%;max-width:256px;aspect-ratio:1;height:auto;image-rendering:pixelated;background:var(--panel);border-radius:8px}
+ #galaxia-incognito .empty{opacity:.42}
+ #galaxia-incognito .step{display:grid;gap:8px}
+ #galaxia-incognito .stepgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,160px);gap:12px;align-items:start}
+ #galaxia-incognito .tokens{display:flex;gap:5px;flex-wrap:wrap}
+ #galaxia-incognito .token{display:grid;gap:2px;justify-items:center;min-width:34px;padding:5px 7px;background:var(--panel);border-radius:6px;color:var(--ink)}
+ #galaxia-incognito .token small{color:var(--muted)}
+ #galaxia-incognito .chunks{display:flex;gap:8px;flex-wrap:wrap}
+ #galaxia-incognito .chunk{display:grid;gap:4px;max-width:100%}
+ #galaxia-incognito .chunk .vals{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+ #galaxia-incognito .chunk .noise{color:var(--muted);background:var(--panel);padding:3px 4px;border-radius:4px}
+ #galaxia-incognito .chunk .real{color:var(--ink);background:color-mix(in srgb,#5689d8 23%,var(--surface));padding:3px 4px;border-radius:4px}
+ #galaxia-incognito .step-explain{line-height:1.55}
+ #galaxia-incognito .formula{background:var(--panel);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+ #galaxia-incognito .ops-table{width:100%;border-collapse:collapse}
+ #galaxia-incognito .ops-table th,#galaxia-incognito .ops-table td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);font-weight:400}
+ #galaxia-incognito .ops-table th{color:var(--muted)}
+ #galaxia-incognito [hidden]{display:none!important}
+ @media(max-width:480px){#galaxia-incognito .stepgrid{grid-template-columns:1fr}#galaxia-incognito .stepgrid>figure{grid-template-columns:100px 1fr;align-items:center}#galaxia-incognito .trio{gap:5px}}
+
+#galaxia-incognito .viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#galaxia-incognito .viz-row h2{margin:0;margin-right:auto}
+#galaxia-incognito .btn{min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+#galaxia-incognito .btn:disabled{opacity:.5;cursor:default}
+#galaxia-incognito .text-small{font-size:.875rem}
+#galaxia-incognito .text-muted{color:var(--muted)}
+#galaxia-incognito .tabular-nums{font-variant-numeric:tabular-nums}
+#galaxia-incognito .form-control{display:block;width:100%;box-sizing:border-box;font:inherit;min-height:44px;padding:8px;border:1px solid var(--line)}
+#galaxia-incognito .form-label{margin:0}
+#galaxia-incognito .step h3{margin:0;font-size:1.15rem}
+#galaxia-incognito .ops-table{font-size:.875rem;overflow-wrap:anywhere;table-layout:fixed}
+#galaxia-incognito .cipher{font-family:ui-monospace,monospace;font-size:.88rem}
+#galaxia-incognito h1{margin-bottom:0}
+#galaxia-incognito .word{border:1px solid var(--line);border-radius:8px;padding:4px}
+#galaxia-incognito input:focus-visible{outline:2px solid var(--muted);outline-offset:3px}

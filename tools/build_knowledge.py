@@ -37,6 +37,8 @@ SECTIONS = [
   "Series de Fourier, frecuencias, magnitudes, coordenadas y espacio-tiempo. Explora las relaciones entre diferentes lenguajes matemáticos y sus aplicaciones."),
  ("fermat", "fermat/", "Fermat y los cuadrados de colores", "Fundamentos", "Demostración matemática",
   "Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica."),
+ ("criptologia", "cryptography/", "Galaxia de incógnito", "Fundamentos", "Demostración matemática",
+  "Explora cómo transformar texto e imágenes sintéticas en números, aplicar operaciones reversibles, añadir ruido y recuperar los datos con la receta del cifrado."),
  ("euclides", "euclid/", "De Euclides al espacio matemático", "Fundamentos", "Demostración matemática",
   "Compara geometrías esféricas, euclídeas e hiperbólicas mediante π efectivo, curvatura, discretización e ingeniería inversa."),
  ("tiempo", "time/", "Del cielo al reloj atómico", "Fundamentos", "Divulgación y sensibilidades",

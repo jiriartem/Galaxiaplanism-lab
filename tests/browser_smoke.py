@@ -98,6 +98,26 @@ class BrowserSmoke(unittest.TestCase):
                 nav.get_by_role('link', name='Inicio', exact=True).click()
                 expect(page).to_have_url(self.base + 'index.html')
 
+    def test_cryptography_roundtrip(self):
+        page = self.open('cryptography/', mobile=True)
+        status = page.locator('[data-el="status"]')
+        expect(status).to_contain_text('Que empiece la fiesta')
+        expect(page.locator('[data-el="changed"]')).to_have_text('Q`lbzXe')
+        page.get_by_role('button', name='Desencriptar', exact=True).click()
+        expect(page.locator('[data-el="recovered"]')).to_have_text('GALAXIA')
+        expect(status).to_contain_text('0 bytes de texto y 0 valores RGB')
+        page.get_by_role('button', name='Siguiente', exact=True).click()
+        expect(page.locator('[data-el="stepTitle"]')).to_contain_text('Revertir')
+        page.get_by_role('button', name='Modificación aleatoria').click()
+        page.get_by_role('button', name='Desencriptar', exact=True).click()
+        expect(status).to_contain_text('0 bytes de texto y 0 valores RGB')
+        page.locator('[data-el="word"]').fill('Galaxia ñ 🌌')
+        page.get_by_role('button', name='Desencriptar', exact=True).click()
+        expect(page.locator('[data-el="recovered"]')).to_have_text('Galaxia ñ 🌌')
+        page.get_by_role('button', name='Otra galaxia sintética').click()
+        page.get_by_role('button', name='Desencriptar', exact=True).click()
+        expect(status).to_contain_text('0 bytes de texto y 0 valores RGB')
+
     def test_related_repositories(self):
         for mobile in (False, True):
             with self.subTest(mobile=mobile):

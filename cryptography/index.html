@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxia de incógnito</title><meta name="description" content="Explora cómo transformar texto e imágenes sintéticas en números, aplicar operaciones reversibles, añadir ruido y recuperar los datos con la receta del cifrado."><meta name="author" content="José Luis Iriarte Madurga">
+<link rel="canonical" href="https://jiriartem.github.io/Galaxiaplanism-lab/cryptography/"><meta property="og:title" content="Galaxia de incógnito"><meta property="og:description" content="Explora cómo transformar texto e imágenes sintéticas en números, aplicar operaciones reversibles, añadir ruido y recuperar los datos con la receta del cifrado."><meta property="og:url" content="https://jiriartem.github.io/Galaxiaplanism-lab/cryptography/"><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Galaxia de incógnito","description":"Explora cómo transformar texto e imágenes sintéticas en números, aplicar operaciones reversibles, añadir ruido y recuperar los datos con la receta del cifrado.","url":"https://jiriartem.github.io/Galaxiaplanism-lab/cryptography/","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Galaxiaplanismo Lab","url":"https://jiriartem.github.io/Galaxiaplanism-lab/"},"creator":{"@type":"Person","name":"José Luis Iriarte Madurga"}}</script>
+<link rel="stylesheet" href="../style/lab.css?v=1"><link rel="stylesheet" href="../style/navigation.css?v=categories1"><link rel="stylesheet" href="style.css">
+</head><body><main id="galaxia-incognito">
+<h1>🎭 Galaxia de incógnito</h1>
+<p>¿Y si una galaxia se cambiase de identidad para ir a una fiesta? Cifra una palabra y una imagen, descubre las operaciones que las disfrazan y recupera su aspecto original.</p>
+<label class="form-label">Texto de partida
+  <input data-el="word" class="form-control" value="GALAXIA" maxlength="24" autocomplete="off">
+</label>
+<div class="viz-row">
+  <button type="button" class="btn btn-primary" data-el="enc" disabled>Encriptar</button>
+  <button type="button" class="btn" data-el="dec" disabled>Desencriptar</button>
+  <button type="button" class="btn" data-el="random">🎲 Modificación aleatoria</button>
+</div>
+<div class="trio">
+  <div><span class="text-small text-muted">Original</span><div class="word" data-el="original"></div></div>
+  <div><span class="text-small text-muted">Alias secreto</span><div class="word" data-el="changed">—</div></div>
+  <div><span class="text-small text-muted">Recuperado</span><div class="word" data-el="recovered">—</div></div>
+</div>
+<div>
+  <div class="text-small text-muted">Resultado cifrado · ¡cuánta gente en la fiesta! (hexadecimal)</div>
+  <div class="cipher tabular-nums" data-el="cipher"></div>
+  <div class="text-small text-muted" data-el="cipherInfo"></div>
+</div>
+<div class="trio">
+  <figure><canvas data-el="sourceImg" width="64" height="64" role="img" aria-label="Galaxia sintética original del modelo M025"></canvas><figcaption class="text-small">Original · De gala</figcaption></figure>
+  <figure><canvas data-el="encryptedImg" width="64" height="64" role="img" aria-label="Datos cifrados de la imagen"></canvas><figcaption class="text-small">Cifrada · De incógnito <span data-el="sizeImg"></span></figcaption></figure>
+  <figure><canvas data-el="recoveredImg" width="64" height="64" role="img" aria-label="Imagen reconstruida"></canvas><figcaption class="text-small">Recuperada · ¡De vuelta!</figcaption></figure>
+</div>
+<div class="viz-row"><button type="button" class="btn" data-el="newImage">Otra galaxia sintética</button><span class="text-small text-muted" data-el="imageInfo"></span></div>
+<div data-el="status" aria-live="polite"></div>
+<hr>
+<div class="viz-row">
+  <h2>Ver los pasos</h2>
+  <button class="btn btn-ghost" type="button" aria-expanded="true" aria-controls="crypto-steps" data-el="toggle">Ocultar pasos</button>
+</div>
+<div id="crypto-steps" data-el="steps" class="step">
+  <div class="viz-row">
+    <button class="btn" type="button" data-el="prev">Anterior</button>
+    <span class="text-small tabular-nums" data-el="stepCounter"></span>
+    <button class="btn" type="button" data-el="next">Siguiente</button>
+  </div>
+  <h3 data-el="stepTitle"></h3>
+  <div class="step-explain" data-el="explain"></div>
+  <div data-el="formula" class="formula tabular-nums" hidden></div>
+  <div class="stepgrid">
+    <div data-el="stepText"></div>
+    <figure>
+      <canvas data-el="stepImg" width="64" height="64" aria-label="Imagen en la fase seleccionada" role="img"></canvas>
+      <figcaption class="text-small tabular-nums" data-el="pixel"></figcaption>
+    </figure>
+  </div>
+</div>
+<div class="text-small text-muted">CustomCryptography v1.2 · Paridad, primalidad, posición, dirección y Purple Haze. Demostración educativa; la receta y los desplazamientos quedan conocidos. No protege datos reales.</div>
+<section><h2>¿Qué nos cuenta este disfraz?</h2><p>Una galaxia puede representarse como números, píxeles, geometría o frecuencias. Si conocemos las operaciones y conservamos la información necesaria, podemos reconstruir los datos. Eso no significa que hayamos identificado el mecanismo físico que los produjo.</p><p>Antecedente: <em>CustomCryptography v1.2</em>, proyecto C# de 2019 facilitado al laboratorio. Esta adaptación utiliza bytes UTF-8, conserva el desplazamiento con signo y emplea bloques de siete bytes para la imagen. El archivo original no se publica aquí.</p><p>Continúa en <a href="../analysis/">Analizador de imágenes</a>, <a href="../experiments/moving-observer.html">M025: El observador en movimiento</a> o <a href="../dimensions/">Más allá del espacio-tiempo</a>.</p></section></main>
+<noscript>Activa JavaScript para utilizar la demostración interactiva.</noscript>
+<script src="../lib/model-loader.js" data-entry="cryptography/main.js" defer></script><script defer src="../lib/navigation.js?v=cryptography1"></script></body></html>

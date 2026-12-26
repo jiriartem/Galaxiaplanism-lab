@@ -21,6 +21,7 @@ const pages={
   "experiments/observer-halo.html": "experiments/observer-halo.js",
   "experiments/compare.html": "experiments/compare.js",
   "demo/index.html": "demo/wizard.js",
+  "cryptography/index.html": "cryptography/main.js",
   "analysis/index.html": "analysis/search.js"
 };
 

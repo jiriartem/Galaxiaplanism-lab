@@ -17,6 +17,7 @@ Aplicación estática (HTML/CSS y módulos ES de JavaScript, sin dependencias de
 - `catalog/models.json`: módulos, versiones, nombres, referencias y estado de validación. Una prueba verifica su concordancia con el registro.
 - `lib/`: contrato de ejecución, geometría, ondas, métricas, renderizado, navegación y otras utilidades compartidas.
 - `demo/`, `experiments/`, `analysis/`: guía, simuladores, comparador y búsqueda inversa de imágenes.
+- [Galaxia de incógnito](cryptography/): demostración de criptología reversible inspirada en CustomCryptography v1.2; comparte el generador sintético con el analizador.
 - `pi/`, `euclid/`, `dimensions/`, `time/`, `players/`, `laniakea/`, `cases/`: experimentos conceptuales y divulgativos.
 - `research/`: auditorías de datos, aritmética exacta/adaptativa, [El equilibrio que vemos](research/directional-balance.html), documentación, datos de terceros y sus condiciones de uso.
 - `bias/`: revisión de metodología, sesgos y autocrítica.

@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {encrypt,decrypt,makeRecipe} from '../lib/custom-cryptography.js';
+import {createSyntheticImage} from '../lib/synthetic-image.js';
+
+const recipe={odd:10,even:20,nonPrime:30,seed:2026};
+
+test('GALAXIA: regla, ruido y reconstrucción exacta',()=>{
+  const text=new TextEncoder().encode('GALAXIA');
+  const packet=encrypt(text,recipe);
+  assert.equal(String.fromCharCode(...packet.values),'Q\x60lbzXe');
+  assert.equal(packet.cipher.length,52);
+  assert.deepEqual(decrypt(packet).plain,text);
+  // Solo se necesitan el cifrado y los desplazamientos y longitudes de ruido.
+  assert.deepEqual(decrypt({cipher:packet.cipher,rows:packet.rows.map(({i,delta,noiseCount})=>({i,delta,noiseCount}))}).plain,text);
+});
+test('Todos los bytes y UTF-8 sobreviven a recetas y bloques diferentes',()=>{
+  const all=Uint8Array.from({length:256},(_,i)=>i);
+  for(const seed of [0,42,17263,4294967295]){
+    const k=makeRecipe(seed);
+    assert.deepEqual(decrypt(encrypt(all,k,7)).plain,all);
+    const text=new TextEncoder().encode('Galaxia ñ 🌌');
+    assert.deepEqual(decrypt(encrypt(text,k)).plain,text);
+  }
+  assert.deepEqual(decrypt(encrypt(new Uint8Array(),recipe)).plain,new Uint8Array());
+});
+test('El generador compartido es reproducible y permite cifrar RGB',()=>{
+  const image=createSyntheticImage(17263,{modelId:'M025'});
+  assert.equal(image.id,'M025');
+  assert.equal(image.stages.length,6);
+  assert.equal(image.rgba.length,64*64*4);
+  assert.deepEqual(image.rgba,createSyntheticImage(17263,{modelId:'M025'}).rgba);
+  assert.deepEqual(image.rgba,createSyntheticImage(17263).rgba);
+  const rgb=Uint8Array.from({length:64*64*3},(_,i)=>image.rgba[Math.floor(i/3)*4+i%3]);
+  assert.deepEqual(decrypt(encrypt(rgb,recipe,7)).plain,rgb);
+});
