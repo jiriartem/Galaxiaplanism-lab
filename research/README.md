@@ -5,3 +5,7 @@
 - [Galaxiaplanismo C#](https://github.com/jiriartem/Galaxiaplanismo): README describe perspectiva dependiente del observador; código fuente aún pendiente de revisión. M011 es implementación nueva, no port literal.
 
 M017 es una deformación de imagen por pantalla óptica parametrizada, no un trazador de rayos calibrado. No supone variación de c en vacío ni que la intensidad determine por sí sola la refracción. Comparar controles nulos, resoluciones y observaciones independientes antes de atribuir significado físico.
+
+## Sitio señalado para consulta
+
+- [Computación Ilustrada](https://computacionilustrada.duckdns.org/): referencia compartida por el usuario el 2026-12-27. Pendiente de revisar; no pude acceder al sitio desde la herramienta de consulta.
