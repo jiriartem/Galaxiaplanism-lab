@@ -40,6 +40,8 @@ SECTIONS = [
   "Compara órbitas circulares coplanares y el movimiento aparente desde la Tierra; incluye planetas conocidos, objetos hipotéticos y un halo conceptual de partículas en varios planos."),
  ("pi", "pi/", "De la derivada a la deriva", "Fundamentos", "Demostración numérica e hipótesis",
   "Explora las aproximaciones de π, la discretización, Bresenham y la acumulación de errores angulares y de propagación en la reconstrucción de trayectorias."),
+ ("integracion-orbital", "pi/orbital-integration.html", "Integración orbital y propagación del error", "Fundamentos", "Ensayo computacional",
+  "Compara Euler, Runge–Kutta y Verlet en un arco orbital sintético observado desde la Tierra, con un error experimental común en π para aislar su propagación."),
  ("sombra", "experiments/shadow.html", "Sombra que tanto me asombra", "Fundamentos", "Demostración e hipótesis abierta",
   "Explora la propagación y superposición de ondas, la dispersión óptica y la hipótesis del eclipse gravitacional mediante transformaciones geométricas y franjas orbitales."),
  ("dimensiones", "dimensions/", "Más allá del espacio-tiempo", "Fundamentos", "Demostración matemática",
@@ -199,3 +201,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

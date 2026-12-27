@@ -127,6 +127,15 @@
       "reference": "Iriarte Madurga, J. L. (s. f.). De la derivada a la deriva. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/"
     },
     {
+      "id": "integracion-orbital",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/pi/orbital-integration.html",
+      "title": "Integración orbital y propagación del error",
+      "category": "Fundamentos",
+      "kind": "Ensayo computacional",
+      "summary": "Compara Euler, Runge–Kutta y Verlet en un arco orbital sintético observado desde la Tierra, con un error experimental común en π para aislar su propagación.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). Integración orbital y propagación del error. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/orbital-integration.html"
+    },
+    {
       "id": "sombra",
       "url": "https://jiriartem.github.io/Galaxiaplanism-lab/experiments/shadow.html",
       "title": "Sombra que tanto me asombra",

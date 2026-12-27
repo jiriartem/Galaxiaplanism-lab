@@ -71,6 +71,11 @@ Explora las aproximaciones de π, la discretización, Bresenham y la acumulació
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/pi/
 Cita: Iriarte Madurga, J. L. (s. f.). De la derivada a la deriva. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/
 
+### Integración orbital y propagación del error (Ensayo computacional)
+Compara Euler, Runge–Kutta y Verlet en un arco orbital sintético observado desde la Tierra, con un error experimental común en π para aislar su propagación.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/pi/orbital-integration.html
+Cita: Iriarte Madurga, J. L. (s. f.). Integración orbital y propagación del error. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/pi/orbital-integration.html
+
 ### Sombra que tanto me asombra (Demostración e hipótesis abierta)
 Explora la propagación y superposición de ondas, la dispersión óptica y la hipótesis del eclipse gravitacional mediante transformaciones geométricas y franjas orbitales.
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/experiments/shadow.html
