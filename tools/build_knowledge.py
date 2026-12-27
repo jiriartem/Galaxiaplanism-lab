@@ -156,7 +156,7 @@ def main():
     outputs["llms.txt"] = "\n".join(llms) + "\n"
     sitemap = ET.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     urls = {s["url"].split("#")[0] for s in sections if s["url"].startswith(BASE)}
-    urls |= {url(p) for p in LIVE.values()} | {BASE+"knowledge/"}
+    urls |= {url(p) for p in LIVE.values()} | {BASE+"knowledge/", BASE+"en/", BASE+"eu/"}
     for address in sorted(urls):
         ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text = address
     ET.indent(sitemap)
