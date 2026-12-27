@@ -63,6 +63,7 @@ SECTIONS = [
   "Explora las contribuciones de la materia, la iluminación, la propagación de señales y la geometría de observación a las estructuras visibles."),
  ("mirada", "bias/", "Depurar la mirada", "Documentación", "Metodología y autocrítica",
   "Explora múltiples lenguajes para describir fenómenos y revisa sesgos de selección, autoridad, género, cultura y especie, y la procedencia del dato. Aplica la misma exigencia a las ideas propias y a modelos establecidos."),
+ ("glpm-rex", "bias/glpm-rex.html", "GLPM - REX (Galaxiaplanismo, resumen ejecutivo rex)", "Documentación", "Sátira y autocrítica", "Texto de José Luis Iriarte Madurga sobre sesgos metodológicos, exceso de acrónimos y planteamientos de investigación; publicado originalmente en LinkedIn el 7 de mayo de 2026."),
  ("autocritica", "bias/hossenfelderometro.html", "Sabine Hossenfelderómetro", "Documentación", "Autoevaluación editorial",
   "Seguimiento de investigaciones, preguntas abiertas, resultados reproducibles y próximos pasos. Homenaje editorial independiente a Sabine Hossenfelder."),
  ("datos", "research/observed-data.html", "Datos observacionales", "Investigación", "Reproducción y sensibilidades",
@@ -203,4 +204,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
