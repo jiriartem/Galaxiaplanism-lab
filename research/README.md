@@ -8,4 +8,5 @@ M017 es una deformación de imagen por pantalla óptica parametrizada, no un tra
 
 ## Sitio señalado para consulta
 
-- [Computación Ilustrada](https://computacionilustrada.duckdns.org/): referencia compartida por el usuario el 2026-12-27. Pendiente de revisar; no pude acceder al sitio desde la herramienta de consulta.
+- [Computación Ilustrada](https://computacionilustrada.duckdns.org/): Javier Arévalo-Royo. Consulta del 2026-12-27: [catálogo de algoritmos](https://computacionilustrada.duckdns.org/catalogo.html?tipo=Algoritmo&letra=TODAS&orden=anio), referencia divulgativa que motivó el [experimento de integración orbital](../pi/orbital-integration.html).
+

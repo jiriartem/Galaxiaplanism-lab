@@ -493,5 +493,16 @@
     "note": "Annals of Mathematics 141(3), 553–572. Trabajo complementario de la demostración.",
     "accessed": "2026-12-24",
     "reuseLicense": null
+  },
+  {
+    "id": "BIB-046",
+    "author": "Javier Arévalo-Royo",
+    "title": "Computación ilustrada: catálogo de algoritmos",
+    "url": "https://computacionilustrada.duckdns.org/catalogo.html?tipo=Algoritmo&letra=TODAS&orden=anio",
+    "relation": "referencia divulgativa",
+    "scope": "pi/orbital-integration.html",
+    "note": "Punto de partida para explorar Euler y Runge–Kutta y compararlos con Verlet/Leapfrog mediante una implementación propia.",
+    "accessed": "2026-12-27",
+    "reuseLicense": "CC BY-NC-ND 4.0 (textos y animaciones propios del sitio)"
   }
 ]

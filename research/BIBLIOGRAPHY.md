@@ -428,3 +428,7 @@ Referencias observacionales de la [introducción del analizador](../analysis/). 
 - ESA/Hubble (2019). [Sunburst Arc](https://esahubble.org/images/heic1920a/). Al menos doce imágenes de una galaxia de fondo distribuidas en cuatro arcos. Crédito: ESA/Hubble, NASA, Rivera-Thorsen et al.
 - ESA/Hubble (2017). [MACS2129-1](https://esahubble.org/images/opo1726a/). Observación y reconstrucción estimada de la fuente, diferenciadas en los recuadros.
 - NASA (2017). [Hubble pushed beyond limits to spot clumps of new stars in distant galaxy](https://science.nasa.gov/missions/hubble/hubble-pushed-beyond-limits-to-spot-clumps-of-new-stars-in-distant-galaxy/). Trabajo de Traci Johnson, Jane Rigby y sus equipos sobre SGAS J1110 y la reconstrucción de estructuras amplificadas por lente.
+
+## Integración orbital y propagación del error
+
+- Javier Arévalo-Royo. [Computación ilustrada: catálogo de algoritmos](https://computacionilustrada.duckdns.org/catalogo.html?tipo=Algoritmo&letra=TODAS&orden=anio). Consulta: 2026-12-27. Referencia divulgativa que motivó la comparación de Euler, Runge–Kutta y Verlet/Leapfrog en [el experimento orbital](../pi/orbital-integration.html). Implementación propia.
