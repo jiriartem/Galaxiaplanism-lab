@@ -25,13 +25,6 @@ RIGHTS = ("Los textos e ilustraciones originales de José Luis Iriarte Madurga s
 # (identifier, page path, title, category, nature, summary)
 SECTIONS = [
  ("inicio", "", "Galaxiaplanismo Lab", "Inicio", "Presentación", SCOPE),
- ("poesia", "poesia/", "Poesía y textos", "Archivo y documentación", "Poesía", "Negro, poema de José Luis Iriarte Madurga, y acceso a la recopilación de poemas."),
- ("poemarios", "poesia/poemas.html", "Recopilación de poemas", "Archivo y documentación", "Índice literario", "Índice de poemarios y textos de José Luis Iriarte Madurga: La letra pequeña, Janice pudo escribir, Poemas III y recital Museo Oteiza."),
- ("letra", "poesia/letra.html", "La letra pequeña", "Archivo y documentación", "Poemario", "Poemario de José Luis Iriarte Madurga con índice de poemas."),
- ("janice", "poesia/janice.html", "Janice pudo escribir", "Archivo y documentación", "Poemario", "Poemario de José Luis Iriarte Madurga con la ilustración de la portada original."),
- ("poemas-iii", "poesia/poemas-iii.html", "Poemas III", "Archivo y documentación", "Poemas", "Selección de poemas de José Luis Iriarte Madurga."),
- ("oteiza", "poesia/oteiza.html", "Recital Museo Oteiza", "Archivo y documentación", "Poesía y texto", "Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza."),
- ("musica", "musica/", "Música", "Archivo y documentación", "Música", "Acceso a la música de Stidiek en plataformas digitales."),
  ("analizador", "analysis/", "Analizador de imágenes", "Observación", "Herramienta experimental",
   "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."),
  ("guia", "demo/", "Demostración guiada", "Observación", "Demostración conceptual",
@@ -80,6 +73,14 @@ SECTIONS = [
   "Ingeniería inversa de trayectorias: compara modelos cosmológicos, aproximaciones numéricas y residuos de coordenadas a partir de señales sintéticas."),
  ("bibliografia", "research/bibliography.html", "Bibliografía científica y técnica", "Documentación", "Referencias",
   "Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia."),
+ ("archivo-artistico", "archivo-artistico.html", "Poesía y música", "Archivo y documentación", "Archivo artístico", "Acceso conjunto a poesía, textos y música de Stidiek."),
+ ("poesia", "poesia/", "Poesía y textos", "Archivo y documentación", "Poesía", "Negro, poema de José Luis Iriarte Madurga, y acceso a la recopilación de poemas."),
+ ("poemarios", "poesia/poemas.html", "Recopilación de poemas", "Archivo y documentación", "Índice literario", "Índice de poemarios y textos de José Luis Iriarte Madurga: La letra pequeña, Janice pudo escribir, Poemas III y recital Museo Oteiza."),
+ ("letra", "poesia/letra.html", "La letra pequeña", "Archivo y documentación", "Poemario", "Poemario de José Luis Iriarte Madurga con índice de poemas."),
+ ("janice", "poesia/janice.html", "Janice pudo escribir", "Archivo y documentación", "Poemario", "Poemario de José Luis Iriarte Madurga con la ilustración de la portada original."),
+ ("poemas-iii", "poesia/poemas-iii.html", "Poemas III", "Archivo y documentación", "Poemas", "Selección de poemas de José Luis Iriarte Madurga."),
+ ("oteiza", "poesia/oteiza.html", "Recital Museo Oteiza", "Archivo y documentación", "Poesía y texto", "Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza."),
+ ("musica", "musica/", "Música", "Archivo y documentación", "Música", "Acceso a la música de Stidiek en plataformas digitales."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
         "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html", "M027": "experiments/orbital-observer.html"}

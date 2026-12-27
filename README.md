@@ -86,6 +86,8 @@ Las referencias aportan fundamentos, consultas técnicas y antecedentes para fut
 
 ## Criterio editorial permanente
 
+Priorizar las preguntas, los contenidos, las fuentes y las aportaciones colectivas sobre el protagonismo personal. La obra artística propia se agrupa al final de Archivo y documentación en Poesía y música, conservando las atribuciones correspondientes.
+
 Cada demostración comienza por el resultado visual o la pregunta sorprendente, sin presentar una hipótesis como un descubrimiento. Después: explicación intuitiva, experimentación y finalmente fórmulas, algoritmos, referencias y límites. Mantener accesibles las fuentes y distinguir observación, simulación, metáfora e hipótesis. El humor cuestiona nuestras interpretaciones, no inferioriza especies ni colectivos. Aplicar los mismos controles a modelos propios y establecidos. Conservar resultados negativos y documentar incertidumbres.
 
 
@@ -109,3 +111,4 @@ El generador utiliza una lista explícita de publicaciones; no añadir borradore
 
 - [Fermat y los cuadrados de colores](https://jiriartem.github.io/Galaxiaplanism-lab/fermat/): Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica. Búsqueda modular acotada y comprobación exacta; no es una nueva demostración del teorema.
 - [Más allá del espacio-tiempo](https://jiriartem.github.io/Galaxiaplanism-lab/dimensions/): Fourier y frecuencia como ejemplo complementario de cambio de representación.
+

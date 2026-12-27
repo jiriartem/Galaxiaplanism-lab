@@ -16,41 +16,6 @@ Un globo sonda de ideas. Espacio de curiosidad y exploración conceptual: modelo
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/
 Cita: Iriarte Madurga, J. L. (s. f.). Galaxiaplanismo Lab. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/
 
-### Poesía y textos (Poesía)
-Negro, poema de José Luis Iriarte Madurga, y acceso a la recopilación de poemas.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/
-Cita: Iriarte Madurga, J. L. (s. f.). Poesía y textos. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/
-
-### Recopilación de poemas (Índice literario)
-Índice de poemarios y textos de José Luis Iriarte Madurga: La letra pequeña, Janice pudo escribir, Poemas III y recital Museo Oteiza.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas.html
-Cita: Iriarte Madurga, J. L. (s. f.). Recopilación de poemas. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas.html
-
-### La letra pequeña (Poemario)
-Poemario de José Luis Iriarte Madurga con índice de poemas.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/letra.html
-Cita: Iriarte Madurga, J. L. (s. f.). La letra pequeña. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/letra.html
-
-### Janice pudo escribir (Poemario)
-Poemario de José Luis Iriarte Madurga con la ilustración de la portada original.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/janice.html
-Cita: Iriarte Madurga, J. L. (s. f.). Janice pudo escribir. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/janice.html
-
-### Poemas III (Poemas)
-Selección de poemas de José Luis Iriarte Madurga.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas-iii.html
-Cita: Iriarte Madurga, J. L. (s. f.). Poemas III. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas-iii.html
-
-### Recital Museo Oteiza (Poesía y texto)
-Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/oteiza.html
-Cita: Iriarte Madurga, J. L. (s. f.). Recital Museo Oteiza. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/oteiza.html
-
-### Música (Música)
-Acceso a la música de Stidiek en plataformas digitales.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/musica/
-Cita: Iriarte Madurga, J. L. (s. f.). Música. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/musica/
-
 ### Analizador de imágenes (Herramienta experimental)
 Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales.
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/analysis/
@@ -170,6 +135,46 @@ Cita: Iriarte Madurga, J. L. (s. f.). Un objeto, tres posiciones. Galaxiaplanism
 Bibliografía científica y técnica del Galaxiaplanismo Lab. Consulta las fuentes originales por tema, título y autor, con sus notas y procedencia.
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
 Cita: Iriarte Madurga, J. L. (s. f.). Bibliografía científica y técnica. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/bibliography.html
+
+### Poesía y música (Archivo artístico)
+Acceso conjunto a poesía, textos y música de Stidiek.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/archivo-artistico.html
+Cita: Iriarte Madurga, J. L. (s. f.). Poesía y música. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/archivo-artistico.html
+
+### Poesía y textos (Poesía)
+Negro, poema de José Luis Iriarte Madurga, y acceso a la recopilación de poemas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/
+Cita: Iriarte Madurga, J. L. (s. f.). Poesía y textos. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/
+
+### Recopilación de poemas (Índice literario)
+Índice de poemarios y textos de José Luis Iriarte Madurga: La letra pequeña, Janice pudo escribir, Poemas III y recital Museo Oteiza.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas.html
+Cita: Iriarte Madurga, J. L. (s. f.). Recopilación de poemas. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas.html
+
+### La letra pequeña (Poemario)
+Poemario de José Luis Iriarte Madurga con índice de poemas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/letra.html
+Cita: Iriarte Madurga, J. L. (s. f.). La letra pequeña. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/letra.html
+
+### Janice pudo escribir (Poemario)
+Poemario de José Luis Iriarte Madurga con la ilustración de la portada original.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/janice.html
+Cita: Iriarte Madurga, J. L. (s. f.). Janice pudo escribir. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/janice.html
+
+### Poemas III (Poemas)
+Selección de poemas de José Luis Iriarte Madurga.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas-iii.html
+Cita: Iriarte Madurga, J. L. (s. f.). Poemas III. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/poemas-iii.html
+
+### Recital Museo Oteiza (Poesía y texto)
+Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/poesia/oteiza.html
+Cita: Iriarte Madurga, J. L. (s. f.). Recital Museo Oteiza. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/poesia/oteiza.html
+
+### Música (Música)
+Acceso a la música de Stidiek en plataformas digitales.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/musica/
+Cita: Iriarte Madurga, J. L. (s. f.). Música. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/musica/
 
 ## Modelos
 ### M001 — Esfera móvil · 0.2.0

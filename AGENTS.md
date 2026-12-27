@@ -18,6 +18,10 @@ Aplicar en toda modificación, investigación, referencia, ilustración y modelo
 
 Principio: no confundir la historia del reconocimiento del conocimiento con la historia del conocimiento.
 
+## Prioridad editorial permanente
+
+- Anteponer las preguntas, los contenidos, las fuentes y las aportaciones colectivas al protagonismo personal. En la portada, menús e índices, las secciones de obra artística propia se agrupan al final de Archivo y documentación, bajo Poesía y música. Mantener la atribución de cada contribución donde corresponda. Aplicar este orden a nuevas páginas y futuras reorganizaciones.
+
 Consultar también bias/index.html y research/BIBLIOGRAPHY.md.
 
 ## Lenguaje y sesgos hacia otras especies
