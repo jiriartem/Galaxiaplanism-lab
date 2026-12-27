@@ -25,6 +25,13 @@ RIGHTS = ("Los textos e ilustraciones originales de José Luis Iriarte Madurga s
 # (identifier, page path, title, category, nature, summary)
 SECTIONS = [
  ("inicio", "", "Galaxiaplanismo Lab", "Inicio", "Presentación", SCOPE),
+ ("poesia", "poesia/", "Poesía y textos", "Poesía y música", "Poesía", "Negro, poema de José Luis Iriarte Madurga, y acceso a la recopilación de poemas."),
+ ("poemarios", "poesia/poemas.html", "Recopilación de poemas", "Poesía y música", "Índice literario", "Índice de poemarios y textos de José Luis Iriarte Madurga: La letra pequeña, Janice pudo escribir, Poemas III y recital Museo Oteiza."),
+ ("letra", "poesia/letra.html", "La letra pequeña", "Poesía y música", "Poemario", "Poemario de José Luis Iriarte Madurga con índice de poemas."),
+ ("janice", "poesia/janice.html", "Janice pudo escribir", "Poesía y música", "Poemario", "Poemario de José Luis Iriarte Madurga con la ilustración de la portada original."),
+ ("poemas-iii", "poesia/poemas-iii.html", "Poemas III", "Poesía y música", "Poemas", "Selección de poemas de José Luis Iriarte Madurga."),
+ ("oteiza", "poesia/oteiza.html", "Recital Museo Oteiza", "Poesía y música", "Poesía y texto", "Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza."),
+ ("musica", "musica/", "Música", "Poesía y música", "Música", "Acceso a la música de Stidiek en plataformas digitales."),
  ("analizador", "analysis/", "Analizador de imágenes", "Observación", "Herramienta experimental",
   "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."),
  ("guia", "demo/", "Demostración guiada", "Observación", "Demostración conceptual",
