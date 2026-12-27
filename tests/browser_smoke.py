@@ -60,7 +60,7 @@ class BrowserSmoke(unittest.TestCase):
 
     def test_navigation_categories(self):
         names = ['Inicio', 'Observación', 'Fundamentos', 'Experimentación',
-                 'Investigación', 'Documentación']
+                 'Investigación', 'Archivo y documentación']
         for mobile in (False, True):
             with self.subTest(mobile=mobile):
                 page = self.open('index.html', mobile)
