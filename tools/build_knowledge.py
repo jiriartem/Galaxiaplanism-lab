@@ -80,6 +80,7 @@ SECTIONS = [
  ("janice", "poesia/janice.html", "Janice pudo escribir", "Archivo y documentación", "Poemario", "Poemario de José Luis Iriarte Madurga con la ilustración de la portada original."),
  ("poemas-iii", "poesia/poemas-iii.html", "Poemas III", "Archivo y documentación", "Poemas", "Selección de poemas de José Luis Iriarte Madurga."),
  ("oteiza", "poesia/oteiza.html", "Recital Museo Oteiza", "Archivo y documentación", "Poesía y texto", "Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza."),
+ ("en-mi-rio", "poesia/en-mi-rio.html", "En mi río", "Archivo y documentación", "Poema", "Poema de José Luis Iriarte Madurga, localizado en LinkedIn."),
  ("musica", "musica/", "Música", "Archivo y documentación", "Música", "Acceso a la música de Stidiek en plataformas digitales."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
