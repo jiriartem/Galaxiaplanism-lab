@@ -82,7 +82,7 @@ SECTIONS = [
  ("poemas-iii", "poesia/poemas-iii.html", "Poemas III", "Archivo y documentación", "Poemas", "Selección de poemas de José Luis Iriarte Madurga."),
  ("oteiza", "poesia/oteiza.html", "Recital Museo Oteiza", "Archivo y documentación", "Poesía y texto", "Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza."),
  ("en-mi-rio", "poesia/en-mi-rio.html", "En mi río", "Archivo y documentación", "Poema", "Poema de José Luis Iriarte Madurga, localizado en LinkedIn."),
- ("musica", "musica/", "Música", "Archivo y documentación", "Música", "Acceso a la música de Stidiek en plataformas digitales."),
+ ("musica", "musica/", "Música", "Archivo y documentación", "Música", "Acceso a la música de Stidiek en plataformas digitales y resumen histórico de escuchas en Jamendo y oyentes en Last.fm."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
         "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html", "M027": "experiments/orbital-observer.html"}
@@ -204,5 +204,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
