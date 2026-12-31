@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {N,scene,observe,normalize,rmse,describe,rankHypotheses,distanceHypothesis,syntheticObservation,memoryHypotheses,gameTrophies,trophies} from '../lib/inverse-observation.js';
+import {N,scene,observe,normalize,rmse,describe,rankHypotheses,distanceHypothesis,syntheticObservation,memoryHypotheses,gameTrophies,trophies,repeatedCaptureIndices,biasEvidence,historicalComparison,historyTrophy} from '../lib/inverse-observation.js';
 test('identity and deterministic controlled perturbations',()=>{
   const a=scene('combinado');assert.equal(rmse(a,observe(a)),0);
   const opts={distance:3,blur:2,noise:.03,rotation:20,seed:42};
@@ -19,7 +19,7 @@ test('angular geometry scales diameter linearly and flux luminosity quadraticall
   assert.equal(a.parallaxMas/b.parallaxMas,2);assert.equal(b.luminosityRatio/a.luminosityRatio,4);
 });
 
-test('six trophies are linked to decisions, residuals and real parameter counts',()=>{
+test('original trophies are linked to decisions, residuals and real parameter counts',()=>{
   const base={band:'visible',angle:0,time:0,distance:1,blur:0,noise:0};
   const train=[{settings:base,field:Float64Array.of(1,0,0,0)}];
   const hold=[{settings:{...base,angle:180},field:Float64Array.of(0,0,1,0)}];
@@ -35,8 +35,8 @@ test('six trophies are linked to decisions, residuals and real parameter counts'
   assert.deepEqual(awards('foto'),['punteria','houston','metedura']);
   assert.deepEqual(awards('pulpo'),['punteria','pulpo','houston','metedura']);
   assert.deepEqual(awards(''),['duda']);
-  assert.equal(trophies.length,6);
-  assert.equal(new Set(trophies.map(x=>x.id)).size,6);
+  assert.equal(trophies.length,9);
+  assert.equal(new Set(trophies.map(x=>x.id)).size,9);
 });
 test('memory models never fit reserved data and only predict supported settings',()=>{
   const base={band:'visible',angle:0,time:0,distance:1,blur:0,noise:0};
@@ -54,4 +54,37 @@ test('memory models never fit reserved data and only predict supported settings'
   // This is a different band, not an isolated change of observer.
   const got=gameTrophies({guess:'foto',truth:'emisores',train,hold,ranking:[],reserve:[],strategies:after});
   assert.ok(!got.some(x=>x.id==='houston'));
+});
+
+test('redundancy and bias trophies require an explicit supported action and retain the reservation',()=>{
+  const base={band:'visible',angle:0,time:0,distance:1,blur:0,noise:.012};
+  const train=[{settings:base,field:Float64Array.of(1,0,0,0)}];
+  const duplicate={settings:{...base,angle:360,seed:2},field:Float64Array.of(.9,.1,0,0)};
+  const hold=[{settings:{...base,band:'radio'},field:Float64Array.of(0,0,1,0),reserved:true}];
+  const records=[...train,duplicate,...hold,{settings:{...base,blur:2},field:train[0].field}];
+  assert.deepEqual(repeatedCaptureIndices(records),[1]);
+  assert.deepEqual(repeatedCaptureIndices([train[0],{...duplicate,archived:true},...hold]),[]);
+  assert.equal(biasEvidence('seleccion',train,[]),null);
+  assert.match(biasEvidence('seleccion',train,hold),/radio/);
+  assert.equal(biasEvidence('ponderacion',train,hold),null);
+  assert.match(biasEvidence('ponderacion',train,hold,[{...duplicate,archived:true}]),/1 captura/);
+  const baseArgs={guess:'',truth:'emisores',train,hold,ranking:[],reserve:[],strategies:[]};
+  assert.deepEqual(gameTrophies(baseArgs).map(a=>a.id),['duda']);
+  assert.deepEqual(gameTrophies({...baseArgs,archived:[{...duplicate,archived:true}],bias:'seleccion'}).map(a=>a.id),['empacho','sesgos','duda']);
+  assert.deepEqual(gameTrophies({...baseArgs,archived:[{...duplicate,settings:{...duplicate.settings,time:1}}],bias:'ponderacion'}).map(a=>a.id),['duda']);
+});
+test('historical comparison acknowledges dates, coverage and attribution; notes are not automatic conclusions',()=>{
+  const source={id:'a',object:'Sol',epoch:'14/02/1990',band:'visible',credit:'NASA/JPL',diskPixels:null};
+  const target={id:'b',object:'Sol',epoch:'Publicación 17/01/2017',band:'239 GHz',credit:'ALMA',diskPixels:55};
+  const c=historicalComparison(source,target);
+  assert.equal(c.eligible,true);assert.equal(c.sameBand,false);assert.equal(c.morphometry,false);assert.equal(c.publicationDate,true);
+  const notes={permanence:'Mismo objeto documentado',change:'Banda y observador diferentes',provenance:'Créditos institucionales; faltan roles individuales'};
+  assert.equal(historyTrophy(source,target,notes)?.id,'arqueologo');
+  assert.match(historyTrophy(source,target,notes).reason,/publicación/);
+  assert.equal(historyTrophy(source,{...target,id:'a'},notes),null);
+  assert.equal(historyTrophy(source,{...target,object:'Juno'},notes),null);
+  assert.equal(historyTrophy(source,{...target,epoch:source.epoch},notes),null);
+  assert.equal(historyTrophy(source,{...target,credit:'Procedencia no indicada'},notes),null);
+  assert.equal(historyTrophy(source,{...target,band:'No indicada'},notes),null);
+  assert.equal(historyTrophy(source,target,{...notes,provenance:''}),null);
 });
