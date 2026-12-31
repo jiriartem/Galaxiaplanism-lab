@@ -1,10 +1,10 @@
 import {observations} from '../lib/inverse-observation-data.js';
-import {N,normalize,rmse,observe,describe,commonFrame,seeded,families,syntheticObservation,rankHypotheses,distanceHypothesis,memoryHypotheses,gameTrophies,trophies,repeatedCaptureIndices,biasEvidence,historicalComparison,historyTrophy} from '../lib/inverse-observation.js';
+import {N,normalize,rmse,observe,describe,commonFrame,seeded,families,syntheticObservation,rankHypotheses,distanceHypothesis,memoryHypotheses,gameTrophies,trophies,repeatedCaptureIndices,biasEvidence,historicalComparison,historyTrophy,pairDefaults,comparePairScenes,fitPairScenes,evaluatePairEpochs} from '../lib/inverse-observation.js';
 const $=id=>document.getElementById(id);
 const fmt=(n,d=3)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d});
 const list=observations.map(s=>({...s,field:Float64Array.from(atob(s.pixels),c=>c.charCodeAt(0)/255)}));
 const journal=[],records=[],earned=new Set();
-let step=0,realState=null,caseIndex=0,truth='',revealed=false,rankResult=null,historyPair='';
+let step=0,realState=null,caseIndex=0,truth='',revealed=false,rankResult=null,historyPair='',pairState=null;
 const palette=[[8,6,12],[43,22,44],[106,47,51],[179,102,36],[245,193,52],[255,244,173]];
 function paint(id,field,peak=true){
   const c=$(id),ctx=c.getContext('2d'),img=ctx.createImageData(N,N),v=peak?normalize(field):field;
@@ -45,10 +45,48 @@ function renderReal(){
   metric(m,'RMSE reencuadrado y normalizado',error===null?'No evaluable':fmt(error,5));
   metric(m,'Desplazamiento del centro (muestras)',fmt(Math.hypot(a.centroidX-b.centroidX,a.centroidY-b.centroidY),2));
   $('obsStatus').textContent=!canCompare?'🧐 Doctor Honoris Duda: falta un diámetro gráfico utilizable. Voyager es una observación de campo amplio con dispersión; el contorno de brillo no mide el disco.':source.band!==target.band?'🧪 Hemos cambiado de gafas: las bandas difieren. El residuo mezcla física, instrumento y época; no es una identificación.':'🔬 Metedura de pata reproducible: las diferencias incluyen encuadre, época y respuesta instrumental. Cambia un factor cada vez.';
-  realState={kind:'imagen pública / local (tonos, no fotometría)',source:metadata(source),target:metadata(target),settings,threshold,metrics:{source:a,transformed:b,rmseNormalized:error},note:$('obsStatus').textContent,version:'1.2'};
+  realState={kind:'imagen pública / local (tonos, no fotometría)',source:metadata(source),target:metadata(target),settings,threshold,metrics:{source:a,transformed:b,rmseNormalized:error},note:$('obsStatus').textContent,version:'1.3'};
   renderHistorical(source,target);
 }
 function metadata(s){const {field,pixels,...meta}=s;return meta;}
+// Controlled visual experiment on the three archived ALMA samples.
+const pairControls={separation:'pairSeparation',angle:'pairAngle',spotWidth:'pairWidth',contrast:'pairContrast',blur:'pairBlur',mix:'pairMix',balance:'pairBalance'};
+function pairSettings(){return Object.fromEntries(Object.entries(pairControls).map(([key,id])=>[key,+$(id).value]));}
+function pairTarget(){return list.find(s=>s.id===$('pairTarget').value)||list.find(s=>s.id==='rd0');}
+function pairReference(s){return commonFrame(s.field,s.diskPixels);}
+function renderPair(fitted=null){
+  const target=pairTarget(),reference=pairReference(target),settings=pairSettings();
+  const models=fitted?.models??comparePairScenes(reference,settings),a=models[0],b=models[1];
+  paint('pairSingle',a.field);paint('pairDouble',b.field);paint('pairReference',reference);
+  credit('pairCredit',target);
+  for(const [m,id] of [[a,'pairSingleScore'],[b,'pairDoubleScore']]){
+    $(id).textContent='RMSE '+fmt(m.error,5)+' · separación '+fmt(m.settings.separation,2)+' R · giro '+fmt(m.settings.angle,0)+'°';
+  }
+  const difference=a.error-b.error,win=difference>1e-8?'dos esferas':difference< -1e-8?'una esfera':'empate';
+  $('pairResult').textContent=(fitted?'Ajuste por búsqueda: '+fitted.attempts+' configuraciones por hipótesis. ':'Mismos parámetros en ambos modelos. ')+(win==='empate'?'Los dos residuos coinciden.':'Aquí se parece más el modelo de '+win+' (diferencia de RMSE: '+fmt(Math.abs(difference),5)+').');
+  const rows=$('pairEpochRows');rows.replaceChildren();
+  const epochs=list.filter(x=>['rd0','rd1','rd2'].includes(x.id)).map(epoch=>{
+    const scores=evaluatePairEpochs(models,pairReference(epoch)),tr=document.createElement('tr');
+    for(const value of [epoch.epoch,epoch.id===target.id?'Imagen de ajuste':'Contraste sin reajustar',fmt(scores[0].error,5),fmt(scores[1].error,5)]){
+      const td=document.createElement('td');td.textContent=value;tr.append(td);
+    }
+    rows.append(tr);return {observation:metadata(epoch),role:epoch.id===target.id?'ajuste':'contraste sin reajustar',scores};
+  });
+  pairState={kind:'Comparación conceptual · una esfera frente a dos',reference:metadata(target),mode:fitted?'búsqueda de separación y giro':'manual',attemptsPerModel:fitted?.attempts??null,models:models.map(({kind,settings,error})=>({kind,settings,error})),epochs,version:'1.3',limitations:'Discos emisores proyectados, cuatro focos colocados por parejas, campo común y RMSE sobre tonos de divulgación normalizados. La geometría no demuestra multiplicidad física, fusión ni interacción. Otras épocas no se reajustan.'};
+  $('pairMessage').textContent='';
+}
+function schedulePair(){if(schedulePair.pending)return;schedulePair.pending=requestAnimationFrame(()=>{schedulePair.pending=0;renderPair();});}
+function optimizePair(){
+  const target=pairTarget(),settings=pairSettings(),button=$('pairFit');
+  button.disabled=true;$('pairMessage').textContent='Buscando separación y giro para cada modelo…';
+  // Defer the bounded grid so the status is rendered first.
+  setTimeout(()=>{
+    try{
+      if(target.id!==pairTarget().id||JSON.stringify(settings)!==JSON.stringify(pairSettings()))return;
+      renderPair(fitPairScenes(pairReference(target),settings));
+    }finally{button.disabled=false;}
+  },0);
+}
 function renderHistorical(source,target){
   const c=historicalComparison(source,target),key=source.id+'|'+target.id;
   if(key!==historyPair){
@@ -67,7 +105,7 @@ function saveHistory(){
   award.replaceChildren(trophyCard(t,result.reason,null));award.hidden=false;
   earned.add(t.id);renderTrophies();
   const error=context.morphometry?rmse(normalize(commonFrame(source.field,source.diskPixels)),normalize(commonFrame(target.field,target.diskPixels))):null;
-  record({kind:'Estudio comparativo histórico',source:metadata(source),target:metadata(target),context,notes,metrics:{rmseOriginalsNormalized:error},awards:[{...t,...result}],version:'1.2',limitations:'Compara registros visuales originales muestreados, no la imagen transformada. Las notas son aportadas por el participante; no se validan automáticamente fechas o créditos locales ni causas físicas.'});
+  record({kind:'Estudio comparativo histórico',source:metadata(source),target:metadata(target),context,notes,metrics:{rmseOriginalsNormalized:error},awards:[{...t,...result}],version:'1.3',limitations:'Compara registros visuales originales muestreados, no la imagen transformada. Las notas son aportadas por el participante; no se validan automáticamente fechas o créditos locales ni causas físicas.'});
   $('historyMessage').textContent='Estudio comparativo guardado en el cuaderno. '+(error==null?'Sin RMSE de originales utilizable.':'RMSE de originales reencuadrados: '+fmt(error,5)+'.');
 }
 function scheduleReal(){if(scheduleReal.pending)return;scheduleReal.pending=requestAnimationFrame(()=>{scheduleReal.pending=0;renderReal();});}
@@ -174,7 +212,7 @@ function reveal(){
   renderTrophies();renderCaptureAudit();
   $('guess').disabled=$('capture').disabled=$('reserve').disabled=$('reveal').disabled=$('rank').disabled=true;
   $('blindStatus').textContent='Caso revelado. Puedes iniciar otro objeto.';
-  record({kind:'Prueba sintética a ciegas',case:caseIndex,truth,guess:guess||'indeterminada',observations:records.map(x=>({settings:x.settings,reserved:x.reserved,archived:x.archived})),biasReview:{selected:bias||null,evidence:biasEvidence(bias,train,hold,archived)},...r,awards:awards.map(a=>({...trophies.find(t=>t.id===a.id),...a})),version:'1.2',limitations:'Mismo generador conceptual, bandas artificiales. Las estrategias de memoria no son familias físicas. No valida una hipótesis astrofísica.'});
+  record({kind:'Prueba sintética a ciegas',case:caseIndex,truth,guess:guess||'indeterminada',observations:records.map(x=>({settings:x.settings,reserved:x.reserved,archived:x.archived})),biasReview:{selected:bias||null,evidence:biasEvidence(bias,train,hold,archived)},...r,awards:awards.map(a=>({...trophies.find(t=>t.id===a.id),...a})),version:'1.3',limitations:'Mismo generador conceptual, bandas artificiales. Las estrategias de memoria no son familias físicas. No valida una hipótesis astrofísica.'});
 }
 function renderHyp(){
   const d=+$('hypDistance').value,result=distanceHypothesis(d),m=$('hypMetrics');m.replaceChildren();
@@ -207,6 +245,10 @@ for(const id of ['source','target','distance','blur','rotation','noise','thresho
 $('resetReal').onclick=()=>{for(const [id,value] of Object.entries({distance:1,blur:5,rotation:0,noise:0,threshold:.5}))$(id).value=value;$('zoom').checked=true;renderReal();};
 $('saveReal').onclick=()=>{renderReal();record(realState);$('obsStatus').textContent+=' · Ensayo guardado.';};
 $('addLocal').onclick=addLocal;
+for(const id of Object.values(pairControls))$(id).addEventListener('input',schedulePair);
+$('pairTarget').addEventListener('change',()=>renderPair());
+$('pairReset').onclick=()=>{for(const [key,id] of Object.entries(pairControls))$(id).value=pairDefaults[key];renderPair();};
+$('pairFit').onclick=optimizePair;$('pairSave').onclick=()=>{if(pairState){record(pairState);$('pairMessage').textContent='Comparación guardada en el cuaderno.';}};
 $('saveHistory').onclick=saveHistory;
 for(const [id,pair] of Object.entries({histSun:['voyager','mars'],histStar:['rd0','rd2']}))$(id).onclick=()=>{$('source').value=pair[0];$('target').value=pair[1];renderReal();};
 for(const id of ['band','angle','time','blindDistance','blindBlur'])$(id).addEventListener('input',renderBlind);
@@ -214,7 +256,7 @@ $('archiveRepeats').onclick=()=>archiveRepeats(false);$('restoreRepeats').onclic
 $('capture').onclick=()=>capture(false);$('reserve').onclick=()=>capture(true);$('newCase').onclick=resetBlind;$('rank').onclick=()=>rank(false);$('reveal').onclick=reveal;
 $('hypDistance').onchange=renderHyp;$('saveHyp').onclick=()=>{record({kind:'Hipótesis geométrica condicional',...distanceHypothesis(+$('hypDistance').value),comparison:$('hypStatus').textContent});$('hypStatus').textContent+=' · Registrada.';};
 $('saveNote').onclick=()=>{record({kind:'Duda razonada',behaviour:$('behaviour').value,candidates:[...document.querySelectorAll('.checks input:checked')].map(e=>e.value),notes:$('notes').value});$('notes').value='';$('journalStatus').textContent='Duda guardada.';};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({title:'Lo que permanece y lo que se pierde',version:'1.2',trophies:[...earned],records:journal},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='observacion-inversa.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({title:'Lo que permanece y lo que se pierde',version:'1.3',trophies:[...earned],records:journal},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='observacion-inversa.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 $('clearJournal').onclick=()=>{if(confirm('¿Vaciar los ensayos de esta sesión?')){journal.length=0;renderJournal();$('journalStatus').textContent='Cuaderno vacío.';}};
 document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{setStep(+el.dataset.step);$('progress').scrollIntoView({block:'start'});});$('next').onclick=()=>{setStep(step+1);$('progress').scrollIntoView({block:'start'});};$('previous').onclick=()=>{setStep(step-1);$('progress').scrollIntoView({block:'start'});};
-renderReal();resetBlind();renderHyp();renderJournal();renderTrophies();setStep(0);
+renderReal();renderPair();resetBlind();renderHyp();renderJournal();renderTrophies();setStep(0);
