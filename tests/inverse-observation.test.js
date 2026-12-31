@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {N,scene,observe,normalize,rmse,describe,rankHypotheses,distanceHypothesis,syntheticObservation} from '../lib/inverse-observation.js';
+import {N,scene,observe,normalize,rmse,describe,rankHypotheses,distanceHypothesis,syntheticObservation,memoryHypotheses,gameTrophies,trophies} from '../lib/inverse-observation.js';
 test('identity and deterministic controlled perturbations',()=>{
   const a=scene('combinado');assert.equal(rmse(a,observe(a)),0);
   const opts={distance:3,blur:2,noise:.03,rotation:20,seed:42};
@@ -17,4 +17,41 @@ test('angular geometry scales diameter linearly and flux luminosity quadraticall
   const a=distanceHypothesis(180),b=distanceHypothesis(360);
   assert.ok(Math.abs(a.diameterSolar-355)<3);assert.equal(b.diameterSolar/a.diameterSolar,2);
   assert.equal(a.parallaxMas/b.parallaxMas,2);assert.equal(b.luminosityRatio/a.luminosityRatio,4);
+});
+
+test('six trophies are linked to decisions, residuals and real parameter counts',()=>{
+  const base={band:'visible',angle:0,time:0,distance:1,blur:0,noise:0};
+  const train=[{settings:base,field:Float64Array.of(1,0,0,0)}];
+  const hold=[{settings:{...base,angle:180},field:Float64Array.of(0,0,1,0)}];
+  const strategies=memoryHypotheses(train,hold);
+  const fixed=strategies.find(x=>x.family==='foto'),pulpo=strategies.find(x=>x.family==='pulpo');
+  assert.equal(fixed.error,0);assert.ok(fixed.reserveError>.025);
+  assert.equal(pulpo.parameters,4);assert.equal(pulpo.error,0);
+  const ranking=[{family:'emisores',error:0,residuals:[0]},{family:'disco',error:.1,residuals:[.1]}];
+  const reserve=[{family:'emisores',error:0,residuals:[0]},{family:'disco',error:.1,residuals:[.1]}];
+  const awards=guess=>gameTrophies({guess,truth:'emisores',train,hold,ranking,reserve,strategies}).map(x=>x.id);
+  assert.deepEqual(awards('emisores'),['bartolo','punteria']);
+  assert.deepEqual(awards('disco'),['metedura']);
+  assert.deepEqual(awards('foto'),['punteria','houston','metedura']);
+  assert.deepEqual(awards('pulpo'),['punteria','pulpo','houston','metedura']);
+  assert.deepEqual(awards(''),['duda']);
+  assert.equal(trophies.length,6);
+  assert.equal(new Set(trophies.map(x=>x.id)).size,6);
+});
+test('memory models never fit reserved data and only predict supported settings',()=>{
+  const base={band:'visible',angle:0,time:0,distance:1,blur:0,noise:0};
+  const train=[
+    {settings:base,field:Float64Array.of(1,0,0,0)},
+    {settings:{...base,angle:360,seed:2},field:Float64Array.of(.8,.2,0,0)},
+    {settings:{...base,angle:180},field:Float64Array.of(0,0,1,0)}
+  ];
+  const hold=[{settings:{...base,band:'radio'},field:Float64Array.of(0,1,0,0)}];
+  const before=memoryHypotheses(train),after=memoryHypotheses(train,hold);
+  assert.deepEqual(before.map(x=>x.residuals),after.map(x=>x.residuals));
+  assert.equal(after[1].parameters,8);
+  assert.equal(after[0].reserveError,null);assert.equal(after[1].reserveError,null);
+  assert.deepEqual(after[0].reserveResiduals,[null]);
+  // This is a different band, not an isolated change of observer.
+  const got=gameTrophies({guess:'foto',truth:'emisores',train,hold,ranking:[],reserve:[],strategies:after});
+  assert.ok(!got.some(x=>x.id==='houston'));
 });

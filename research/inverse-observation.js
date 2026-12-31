@@ -1,9 +1,9 @@
 import {observations} from '../lib/inverse-observation-data.js';
-import {N,normalize,rmse,observe,describe,commonFrame,seeded,families,syntheticObservation,rankHypotheses,distanceHypothesis} from '../lib/inverse-observation.js';
+import {N,normalize,rmse,observe,describe,commonFrame,seeded,families,syntheticObservation,rankHypotheses,distanceHypothesis,memoryHypotheses,gameTrophies,trophies} from '../lib/inverse-observation.js';
 const $=id=>document.getElementById(id);
 const fmt=(n,d=3)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d});
 const list=observations.map(s=>({...s,field:Float64Array.from(atob(s.pixels),c=>c.charCodeAt(0)/255)}));
-const journal=[],records=[];
+const journal=[],records=[],earned=new Set();
 let step=0,realState=null,caseIndex=0,truth='',revealed=false,rankResult=null;
 const palette=[[8,6,12],[43,22,44],[106,47,51],[179,102,36],[245,193,52],[255,244,173]];
 function paint(id,field,peak=true){
@@ -45,7 +45,7 @@ function renderReal(){
   metric(m,'RMSE reencuadrado y normalizado',error===null?'No evaluable':fmt(error,5));
   metric(m,'Desplazamiento del centro (muestras)',fmt(Math.hypot(a.centroidX-b.centroidX,a.centroidY-b.centroidY),2));
   $('obsStatus').textContent=!canCompare?'🧐 Doctor Honoris Duda: falta un diámetro gráfico utilizable. Voyager es una observación de campo amplio con dispersión; el contorno de brillo no mide el disco.':source.band!==target.band?'🧪 Hemos cambiado de gafas: las bandas difieren. El residuo mezcla física, instrumento y época; no es una identificación.':'🔬 Metedura de pata reproducible: las diferencias incluyen encuadre, época y respuesta instrumental. Cambia un factor cada vez.';
-  realState={kind:'imagen pública / local (tonos, no fotometría)',source:metadata(source),target:metadata(target),settings,threshold,metrics:{source:a,transformed:b,rmseNormalized:error},note:$('obsStatus').textContent,version:'1.0'};
+  realState={kind:'imagen pública / local (tonos, no fotometría)',source:metadata(source),target:metadata(target),settings,threshold,metrics:{source:a,transformed:b,rmseNormalized:error},note:$('obsStatus').textContent,version:'1.1'};
 }
 function metadata(s){const {field,pixels,...meta}=s;return meta;}
 function scheduleReal(){if(scheduleReal.pending)return;scheduleReal.pending=requestAnimationFrame(()=>{scheduleReal.pending=0;renderReal();});}
@@ -61,7 +61,7 @@ function blindSettings(){return {band:$('band').value,angle:+$('angle').value,ti
 function renderBlind(){paint('blind',syntheticObservation(truth,blindSettings()));}
 function resetBlind(){
   caseIndex++;truth=families[Math.floor(seeded(123456+caseIndex*9191)()*families.length)];records.length=0;revealed=false;rankResult=null;
-  $('guess').value='';$('rankPanel').hidden=true;$('award').hidden=true;$('capture').disabled=false;$('reserve').disabled=false;$('reveal').disabled=false;$('rank').disabled=false;
+  $('guess').value='';$('guess').disabled=false;$('rankPanel').hidden=true;$('award').hidden=true;$('capture').disabled=false;$('reserve').disabled=false;$('reveal').disabled=false;$('rank').disabled=false;
   renderCaptures();renderBlind();$('blindStatus').textContent='Caso '+caseIndex+' · Identidad oculta. Toma observaciones de al menos dos bandas y reserva una para el contraste.';
 }
 function renderCaptures(){
@@ -75,26 +75,63 @@ function capture(reserved){
   records.push({settings,field,reserved});renderCaptures();$('rankPanel').hidden=true;rankResult=null;renderBlind();
   $('blindStatus').textContent=(reserved?'Observación reservada; no entra en el ajuste.':'Observación incorporada.')+' '+records.length+'/12.';
 }
-const names={disco:'Disco idealizado',emisores:'Fuentes múltiples',combinado:'Fuentes y modulación',irregular:'Contorno irregular'};
+const names={disco:'Disco idealizado',emisores:'Fuentes múltiples',combinado:'Fuentes y modulación',irregular:'Contorno irregular',foto:'Fotografía inmóvil',pulpo:'Ajuste libre de píxeles'};
 function rank(showReserve=false){
   const train=records.filter(r=>!r.reserved),hold=records.filter(r=>r.reserved);
   if(!train.length){$('blindStatus').textContent='Toma primero una observación no reservada.';return null;}
   const rankings=rankHypotheses(train),test=showReserve?rankHypotheses(hold):[];
+  const strategies=memoryHypotheses(train,showReserve?hold:[]);
   const table=$('rankRows'),head=$('rankHead');table.replaceChildren();head.replaceChildren();
-  const labels=['Familia','RMSE conjunto',...train.map((_,i)=>'C'+(i+1)),...(showReserve?['Reserva RMSE',...hold.map((_,i)=>'R'+(i+1))]:[])];
-  const hr=document.createElement('tr');labels.forEach(t=>{const th=document.createElement('th');th.textContent=t;hr.append(th);});head.append(hr);
-  for(const r of rankings){const held=test.find(x=>x.family===r.family),tr=document.createElement('tr');const data=[names[r.family],fmt(r.error,5),...r.residuals.map(x=>fmt(x,5)),...(showReserve?[held?.error==null?'Sin reserva':fmt(held.error,5),...(held?.residuals||[]).map(x=>fmt(x,5))]:[])];for(const d of data){const td=document.createElement('td');td.textContent=d;tr.append(td);}table.append(tr);}
-  $('rankPanel').hidden=false;rankResult={ranking:rankings,reserve:showReserve?test:null};return rankResult;
+  const labels=['Familia / estrategia','Ajuste','RMSE conjunto',...train.map((_,i)=>'C'+(i+1)),...(showReserve?['Reserva RMSE',...hold.map((_,i)=>'R'+(i+1))]:[])];
+  const hr=document.createElement('tr');labels.forEach(t=>{const th=document.createElement('th');th.scope='col';th.textContent=t;hr.append(th);});head.append(hr);
+  const residual=v=>v==null?'—':fmt(v,5);
+  const score=(v,all)=>v==null?'—':residual(v)+(all.some(e=>e==null)?' ('+all.filter(e=>e!=null).length+'/'+all.length+')':'');
+  function row(data,extra=false){
+    const tr=document.createElement('tr');if(extra)tr.className='strategy';
+    data.forEach((value,i)=>{const td=document.createElement(i===0?'th':'td');if(i===0)td.scope='row';td.textContent=value;tr.append(td);});table.append(tr);
+  }
+  for(const r of rankings){
+    const held=test.find(x=>x.family===r.family);
+    row([names[r.family],'0 ajustados',residual(r.error),...r.residuals.map(residual),...(showReserve?[held?.error==null?'Sin reserva':residual(held.error),...(held?.residuals||[]).map(residual)]:[])]);
+  }
+  for(const model of strategies){
+    row([names[model.family],model.parameters?fmt(model.parameters,0)+' coeficientes':fmt(model.storedValues,0)+' tonos copiados',score(model.error,model.residuals),...model.residuals.map(residual),...(showReserve?[score(model.reserveError,model.reserveResiduals),...model.reserveResiduals.map(residual)]:[])],true);
+  }
+  $('rankPanel').hidden=false;rankResult={ranking:rankings,reserve:showReserve?test:null,strategies};return rankResult;
+}
+function trophyCard(t,reason,obtained){
+  const card=document.createElement('article'),title=document.createElement('h4'),description=document.createElement('p');
+  card.className='trophy'+(obtained?' earned':'');title.textContent=t.icon+' '+t.title;description.textContent=t.description;card.append(title,description);
+  if(reason){const detail=document.createElement('p');detail.className='trophy-reason';detail.textContent=reason;card.append(detail);}
+  if(obtained!==null){
+    const status=document.createElement('span');status.className='trophy-state';status.textContent=obtained?'✓ Conseguido':'Por conseguir';card.append(status);
+  }
+  return card;
+}
+function renderTrophies(){
+  $('trophyCount').textContent=earned.size+' / '+trophies.length;
+  const shelf=$('trophyShelf');shelf.replaceChildren();
+  for(const t of trophies)shelf.append(trophyCard(t,null,earned.has(t.id)));
 }
 function reveal(){
   if(revealed)return;
   const r=rank(true);if(!r)return;
-  revealed=true;const guess=$('guess').value;const bandCount=new Set(records.filter(x=>!x.reserved).map(x=>x.settings.band)).size,hasHold=records.some(x=>x.reserved);
-  const award=!guess?'🎓 Doctor Honoris Duda · Reconocer que faltan datos es un resultado.':guess===truth?'🎯 La flauta de Bartolo · Has encontrado la familia sintética.':'🏅 Metedura de pata reproducible · Descarta o modifica tu hipótesis.';
-  $('award').hidden=false;$('award').textContent=award+' El objeto era: '+names[truth]+'. '+(bandCount<2?'Falta contraste entre bandas. ':'')+(!hasHold?'No hay reserva independiente. ':'Reserva evaluada sin reajuste. ')+'Todas las familias siguen visibles en la tabla.';
-  $('capture').disabled=$('reserve').disabled=$('reveal').disabled=$('rank').disabled=true;
+  revealed=true;const guess=$('guess').value,train=records.filter(x=>!x.reserved),hold=records.filter(x=>x.reserved);
+  const bandCount=new Set(train.map(x=>x.settings.band)).size,hasHold=hold.length>0;
+  const awards=gameTrophies({guess,truth,train,hold,ranking:r.ranking,reserve:r.reserve,strategies:r.strategies});
+  const award=$('award');award.replaceChildren();award.hidden=false;
+  const summary=document.createElement('p'),heading=document.createElement('strong');
+  heading.textContent='El objeto era: '+names[truth]+'. ';summary.append(heading,document.createTextNode((bandCount<2?'Falta contraste entre bandas. ':'')+(!hasHold?'No hay reserva independiente. ':'Reserva evaluada sin reajuste. ')+'Todas las familias siguen visibles en la tabla.'));award.append(summary);
+  if(awards.length){
+    const h=document.createElement('h3'),cards=document.createElement('div');h.textContent='Premios de este ensayo';cards.className='trophy-grid';award.append(h,cards);
+    for(const result of awards){const t=trophies.find(x=>x.id===result.id);earned.add(t.id);cards.append(trophyCard(t,result.reason,null));}
+  }else{
+    const p=document.createElement('p');p.textContent='Todavía sin trofeo. Prueba con otra posición reservada o con una hipótesis más concreta.';award.append(p);
+  }
+  renderTrophies();
+  $('guess').disabled=$('capture').disabled=$('reserve').disabled=$('reveal').disabled=$('rank').disabled=true;
   $('blindStatus').textContent='Caso revelado. Puedes iniciar otro objeto.';
-  record({kind:'Prueba sintética a ciegas',case:caseIndex,truth,guess:guess||'indeterminada',observations:records.map(x=>({settings:x.settings,reserved:x.reserved})),...r,limitations:'Mismo generador conceptual, bandas artificiales. No valida una hipótesis astrofísica.'});
+  record({kind:'Prueba sintética a ciegas',case:caseIndex,truth,guess:guess||'indeterminada',observations:records.map(x=>({settings:x.settings,reserved:x.reserved})),...r,awards:awards.map(a=>({...trophies.find(t=>t.id===a.id),...a})),version:'1.1',limitations:'Mismo generador conceptual, bandas artificiales. Las estrategias de memoria no son familias físicas. No valida una hipótesis astrofísica.'});
 }
 function renderHyp(){
   const d=+$('hypDistance').value,result=distanceHypothesis(d),m=$('hypMetrics');m.replaceChildren();
@@ -131,7 +168,7 @@ for(const id of ['band','angle','time','blindDistance','blindBlur'])$(id).addEve
 $('capture').onclick=()=>capture(false);$('reserve').onclick=()=>capture(true);$('newCase').onclick=resetBlind;$('rank').onclick=()=>rank(false);$('reveal').onclick=reveal;
 $('hypDistance').onchange=renderHyp;$('saveHyp').onclick=()=>{record({kind:'Hipótesis geométrica condicional',...distanceHypothesis(+$('hypDistance').value),comparison:$('hypStatus').textContent});$('hypStatus').textContent+=' · Registrada.';};
 $('saveNote').onclick=()=>{record({kind:'Duda razonada',behaviour:$('behaviour').value,candidates:[...document.querySelectorAll('.checks input:checked')].map(e=>e.value),notes:$('notes').value});$('notes').value='';$('journalStatus').textContent='Duda guardada.';};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({title:'Lo que permanece y lo que se pierde',version:'1.0',records:journal},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='observacion-inversa.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({title:'Lo que permanece y lo que se pierde',version:'1.1',trophies:[...earned],records:journal},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='observacion-inversa.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 $('clearJournal').onclick=()=>{if(confirm('¿Vaciar los ensayos de esta sesión?')){journal.length=0;renderJournal();$('journalStatus').textContent='Cuaderno vacío.';}};
 document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{setStep(+el.dataset.step);$('progress').scrollIntoView({block:'start'});});$('next').onclick=()=>{setStep(step+1);$('progress').scrollIntoView({block:'start'});};$('previous').onclick=()=>{setStep(step-1);$('progress').scrollIntoView({block:'start'});};
-renderReal();resetBlind();renderHyp();renderJournal();setStep(0);
+renderReal();resetBlind();renderHyp();renderJournal();renderTrophies();setStep(0);
