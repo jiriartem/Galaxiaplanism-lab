@@ -1,0 +1,137 @@
+import {observations} from '../lib/inverse-observation-data.js';
+import {N,normalize,rmse,observe,describe,commonFrame,seeded,families,syntheticObservation,rankHypotheses,distanceHypothesis} from '../lib/inverse-observation.js';
+const $=id=>document.getElementById(id);
+const fmt=(n,d=3)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d});
+const list=observations.map(s=>({...s,field:Float64Array.from(atob(s.pixels),c=>c.charCodeAt(0)/255)}));
+const journal=[],records=[];
+let step=0,realState=null,caseIndex=0,truth='',revealed=false,rankResult=null;
+const palette=[[8,6,12],[43,22,44],[106,47,51],[179,102,36],[245,193,52],[255,244,173]];
+function paint(id,field,peak=true){
+  const c=$(id),ctx=c.getContext('2d'),img=ctx.createImageData(N,N),v=peak?normalize(field):field;
+  for(let i=0;i<v.length;i++){
+    const t=Math.max(0,Math.min(1,v[i]))*(palette.length-1),k=Math.min(palette.length-2,Math.floor(t)),f=t-k;
+    for(let j=0;j<3;j++)img.data[4*i+j]=Math.round(palette[k][j]*(1-f)+palette[k+1][j]*f);
+    img.data[4*i+3]=255;
+  }ctx.putImageData(img,0,0);
+}
+function options(){
+  for(const id of ['source','target']){
+    const el=$(id),old=el.value;el.replaceChildren();
+    for(const s of list){const o=document.createElement('option');o.value=s.id;o.textContent=s.label;el.append(o);}
+    if(old)el.value=old;
+  }
+}
+function find(id){return list.find(s=>s.id===$(id).value)||list[0];}
+function credit(id,s,derived=false){
+  const el=$(id);el.replaceChildren();let lead=document.createElement('span');
+  lead.textContent=(derived?'Transformación de ':'')+s.label+' · '+s.band+' · '+s.epoch+' · '+s.distance+'. '+s.credit+' · '+s.license+'. '+s.method+' ';
+  el.append(lead);
+  if(s.url){const a=document.createElement('a');a.href=s.url;a.textContent='Fuente original';el.append(a);}
+}
+function vals(){return {distance:+$('distance').value,blur:+$('blur').value,rotation:+$('rotation').value,noise:+$('noise').value,seed:42};}
+function metric(el,label,value){const d=document.createElement('div'),b=document.createElement('strong');b.textContent=value;d.append(b,document.createTextNode(label));el.append(d);}
+function renderReal(){
+  const source=find('source'),target=find('target'),settings=vals(),threshold=+$('threshold').value,field=observe(source.field,settings);
+  const a=describe(source.field,threshold),b=describe(field,threshold),canCompare=source.diskPixels>0&&target.diskPixels>0;
+  let ca=field,cb=target.field,error=null;
+  if(canCompare){ca=commonFrame(field,source.diskPixels/settings.distance);cb=commonFrame(target.field,target.diskPixels);error=rmse(normalize(ca),normalize(cb));}
+  paint('original',source.field);paint('observed',$('zoom').checked&&canCompare?ca:field);paint('comparison',$('zoom').checked&&canCompare?cb:target.field);
+  credit('sourceCredit',source);credit('derivedCredit',source,true);credit('targetCredit',target);
+  const m=$('metrics');m.replaceChildren();
+  metric(m,'Diámetro angular hipotético (arcsec)',source.diameterArcsec?fmt(source.diameterArcsec/settings.distance,6):'Sin dato');
+  metric(m,'Contorno equivalente (muestras, antes → después)',fmt(a.diameter,1)+' → '+fmt(b.diameter,1));
+  metric(m,'Suma de tonos simulada / original',a.sum?fmt(b.sum/a.sum*100,1)+' %':'Sin señal');
+  metric(m,'Variación local media, antes → después',fmt(a.texture,4)+' → '+fmt(b.texture,4));
+  metric(m,'RMSE reencuadrado y normalizado',error===null?'No evaluable':fmt(error,5));
+  metric(m,'Desplazamiento del centro (muestras)',fmt(Math.hypot(a.centroidX-b.centroidX,a.centroidY-b.centroidY),2));
+  $('obsStatus').textContent=!canCompare?'🧐 Doctor Honoris Duda: falta un diámetro gráfico utilizable. Voyager es una observación de campo amplio con dispersión; el contorno de brillo no mide el disco.':source.band!==target.band?'🧪 Hemos cambiado de gafas: las bandas difieren. El residuo mezcla física, instrumento y época; no es una identificación.':'🔬 Metedura de pata reproducible: las diferencias incluyen encuadre, época y respuesta instrumental. Cambia un factor cada vez.';
+  realState={kind:'imagen pública / local (tonos, no fotometría)',source:metadata(source),target:metadata(target),settings,threshold,metrics:{source:a,transformed:b,rmseNormalized:error},note:$('obsStatus').textContent,version:'1.0'};
+}
+function metadata(s){const {field,pixels,...meta}=s;return meta;}
+function scheduleReal(){if(scheduleReal.pending)return;scheduleReal.pending=requestAnimationFrame(()=>{scheduleReal.pending=0;renderReal();});}
+function record(entry){journal.push({date:new Date().toISOString(),...entry});renderJournal();}
+function renderJournal(){
+  const el=$('journal');el.replaceChildren();
+  if(!journal.length){el.textContent='Aún no hay ensayos guardados.';return;}
+  journal.forEach((j,i)=>{const a=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');s.textContent=(i+1)+' · '+j.kind;p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';p.textContent=JSON.stringify(j,null,2);a.append(s,p);el.append(a);});
+  $('journalStatus').textContent=journal.length+' registros en esta sesión.';
+}
+function setStep(n){step=Math.max(0,Math.min(3,n));document.querySelectorAll('[data-mission]').forEach((el,i)=>el.hidden=i!==step);document.querySelectorAll('[data-step]').forEach((el,i)=>{el.classList.toggle('active',i===step);i===step?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current');});$('previous').disabled=step===0;$('next').disabled=step===3;$('progress').textContent=(step+1)+' / 4 · '+['Transformación','Prueba a ciegas','Distancias alternativas','Cuaderno'][step];}
+function blindSettings(){return {band:$('band').value,angle:+$('angle').value,time:+$('time').value,distance:+$('blindDistance').value,blur:+$('blindBlur').value,noise:.012,seed:20261231+caseIndex*31+records.length};}
+function renderBlind(){paint('blind',syntheticObservation(truth,blindSettings()));}
+function resetBlind(){
+  caseIndex++;truth=families[Math.floor(seeded(123456+caseIndex*9191)()*families.length)];records.length=0;revealed=false;rankResult=null;
+  $('guess').value='';$('rankPanel').hidden=true;$('award').hidden=true;$('capture').disabled=false;$('reserve').disabled=false;$('reveal').disabled=false;$('rank').disabled=false;
+  renderCaptures();renderBlind();$('blindStatus').textContent='Caso '+caseIndex+' · Identidad oculta. Toma observaciones de al menos dos bandas y reserva una para el contraste.';
+}
+function renderCaptures(){
+  const tbody=$('captures');tbody.replaceChildren();
+  records.forEach((r,i)=>{const tr=document.createElement('tr');for(const t of ['#'+(i+1),r.settings.band,r.settings.angle+'° / '+r.settings.time,r.reserved?'Reserva':'Comparación']){const td=document.createElement('td');td.textContent=t;tr.append(td);}tbody.append(tr);});
+}
+function capture(reserved){
+  if(revealed)return;
+  if(records.length>=12){$('blindStatus').textContent='Límite de 12 observaciones por caso. Revela o inicia otro caso.';return;}
+  const settings=blindSettings(),field=syntheticObservation(truth,settings);
+  records.push({settings,field,reserved});renderCaptures();$('rankPanel').hidden=true;rankResult=null;renderBlind();
+  $('blindStatus').textContent=(reserved?'Observación reservada; no entra en el ajuste.':'Observación incorporada.')+' '+records.length+'/12.';
+}
+const names={disco:'Disco idealizado',emisores:'Fuentes múltiples',combinado:'Fuentes y modulación',irregular:'Contorno irregular'};
+function rank(showReserve=false){
+  const train=records.filter(r=>!r.reserved),hold=records.filter(r=>r.reserved);
+  if(!train.length){$('blindStatus').textContent='Toma primero una observación no reservada.';return null;}
+  const rankings=rankHypotheses(train),test=showReserve?rankHypotheses(hold):[];
+  const table=$('rankRows'),head=$('rankHead');table.replaceChildren();head.replaceChildren();
+  const labels=['Familia','RMSE conjunto',...train.map((_,i)=>'C'+(i+1)),...(showReserve?['Reserva RMSE',...hold.map((_,i)=>'R'+(i+1))]:[])];
+  const hr=document.createElement('tr');labels.forEach(t=>{const th=document.createElement('th');th.textContent=t;hr.append(th);});head.append(hr);
+  for(const r of rankings){const held=test.find(x=>x.family===r.family),tr=document.createElement('tr');const data=[names[r.family],fmt(r.error,5),...r.residuals.map(x=>fmt(x,5)),...(showReserve?[held?.error==null?'Sin reserva':fmt(held.error,5),...(held?.residuals||[]).map(x=>fmt(x,5))]:[])];for(const d of data){const td=document.createElement('td');td.textContent=d;tr.append(td);}table.append(tr);}
+  $('rankPanel').hidden=false;rankResult={ranking:rankings,reserve:showReserve?test:null};return rankResult;
+}
+function reveal(){
+  if(revealed)return;
+  const r=rank(true);if(!r)return;
+  revealed=true;const guess=$('guess').value;const bandCount=new Set(records.filter(x=>!x.reserved).map(x=>x.settings.band)).size,hasHold=records.some(x=>x.reserved);
+  const award=!guess?'🎓 Doctor Honoris Duda · Reconocer que faltan datos es un resultado.':guess===truth?'🎯 La flauta de Bartolo · Has encontrado la familia sintética.':'🏅 Metedura de pata reproducible · Descarta o modifica tu hipótesis.';
+  $('award').hidden=false;$('award').textContent=award+' El objeto era: '+names[truth]+'. '+(bandCount<2?'Falta contraste entre bandas. ':'')+(!hasHold?'No hay reserva independiente. ':'Reserva evaluada sin reajuste. ')+'Todas las familias siguen visibles en la tabla.';
+  $('capture').disabled=$('reserve').disabled=$('reveal').disabled=$('rank').disabled=true;
+  $('blindStatus').textContent='Caso revelado. Puedes iniciar otro objeto.';
+  record({kind:'Prueba sintética a ciegas',case:caseIndex,truth,guess:guess||'indeterminada',observations:records.map(x=>({settings:x.settings,reserved:x.reserved})),...r,limitations:'Mismo generador conceptual, bandas artificiales. No valida una hipótesis astrofísica.'});
+}
+function renderHyp(){
+  const d=+$('hypDistance').value,result=distanceHypothesis(d),m=$('hypMetrics');m.replaceChildren();
+  metric(m,'Diámetro requerido',fmt(result.diameterSolar,2)+' D☉');
+  metric(m,'Paralaje esperada',fmt(result.parallaxMas,2)+' mas');
+  metric(m,'Luminosidad / referencia',fmt(result.luminosityRatio,6)+' ×');
+  metric(m,'Estructura dominante (13,1 mas)',fmt(result.cellAU,4)+' UA');
+  $('hypStatus').textContent=d>=52*3.26156&&d<=58*3.26156?'Compatible con intervalo publicado de distancia de Hipparcos (±3 pc).':'Fuera del intervalo publicado (±3 pc): la imagen angular por sí sola no basta. La hipótesis debe explicar además esta discrepancia.';
+  const tb=$('hypRows');tb.replaceChildren();
+  [.5,5,20,60,180,600,1800].forEach(ly=>{const a=distanceHypothesis(ly),tr=document.createElement('tr');for(const t of [fmt(ly,1),fmt(a.diameterSolar,2),fmt(a.parallaxMas,2),fmt(a.luminosityRatio,6),ly>=52*3.26156&&ly<=58*3.26156?'Dentro del intervalo':'Fuera del intervalo']){const td=document.createElement('td');td.textContent=t;tr.append(td);}tb.append(tr);});
+}
+async function addLocal(){
+  const file=$('upload').files[0],status=$('uploadStatus');
+  if(!file){status.textContent='Selecciona una imagen primero.';return;}
+  if(file.size>20*1024*1024){status.textContent='La imagen supera 20 MB.';return;}
+  const object=$('localObject').value.trim(),band=$('localBand').value.trim(),epoch=$('localEpoch').value.trim(),creditValue=$('localCredit').value.trim(),raw=$('localPixels').value.trim(),px=raw?Number(raw):null;
+  if(px!==null&&(!Number.isFinite(px)||px<1||px>64)){status.textContent='Diámetro gráfico: indica un número entre 1 y 64, o déjalo vacío.';return;}
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const c=document.createElement('canvas');c.width=c.height=N;const ctx=c.getContext('2d');const scale=N/Math.max(img.width,img.height),w=img.width*scale,h=img.height*scale;
+    ctx.fillStyle='black';ctx.fillRect(0,0,N,N);ctx.drawImage(img,(N-w)/2,(N-h)/2,w,h);
+    const pixels=ctx.getImageData(0,0,N,N).data,field=Float64Array.from({length:N*N},(_,i)=>(.2126*pixels[i*4]+.7152*pixels[i*4+1]+.0722*pixels[i*4+2])/255);
+    const id='local-'+Date.now();list.push({id,label:(object||'Objeto sin identificar')+' · '+file.name,object:object||'No indicado',band:band||'No indicada',epoch:epoch||'No indicada',distance:'No indicada',credit:creditValue||'Procedencia no indicada',license:'Archivo local; no publicado',url:null,diameterArcsec:null,diskPixels:px,method:'Muestreo gris 64 × 64; encuadre conservado, no fotometría.',field});
+    options();$('source').value=id;status.textContent='Imagen incorporada localmente; los datos omitidos quedan sin identificar.';renderReal();
+  }catch(e){status.textContent='No se pudo leer la imagen.';}finally{URL.revokeObjectURL(url);}
+}
+options();$('source').value='sun';$('target').value='rd0';
+for(const id of ['source','target','distance','blur','rotation','noise','threshold','zoom'])$(id).addEventListener('input',scheduleReal);
+$('resetReal').onclick=()=>{for(const [id,value] of Object.entries({distance:1,blur:5,rotation:0,noise:0,threshold:.5}))$(id).value=value;$('zoom').checked=true;renderReal();};
+$('saveReal').onclick=()=>{renderReal();record(realState);$('obsStatus').textContent+=' · Ensayo guardado.';};
+$('addLocal').onclick=addLocal;
+for(const id of ['band','angle','time','blindDistance','blindBlur'])$(id).addEventListener('input',renderBlind);
+$('capture').onclick=()=>capture(false);$('reserve').onclick=()=>capture(true);$('newCase').onclick=resetBlind;$('rank').onclick=()=>rank(false);$('reveal').onclick=reveal;
+$('hypDistance').onchange=renderHyp;$('saveHyp').onclick=()=>{record({kind:'Hipótesis geométrica condicional',...distanceHypothesis(+$('hypDistance').value),comparison:$('hypStatus').textContent});$('hypStatus').textContent+=' · Registrada.';};
+$('saveNote').onclick=()=>{record({kind:'Duda razonada',behaviour:$('behaviour').value,candidates:[...document.querySelectorAll('.checks input:checked')].map(e=>e.value),notes:$('notes').value});$('notes').value='';$('journalStatus').textContent='Duda guardada.';};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({title:'Lo que permanece y lo que se pierde',version:'1.0',records:journal},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='observacion-inversa.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+$('clearJournal').onclick=()=>{if(confirm('¿Vaciar los ensayos de esta sesión?')){journal.length=0;renderJournal();$('journalStatus').textContent='Cuaderno vacío.';}};
+document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{setStep(+el.dataset.step);$('progress').scrollIntoView({block:'start'});});$('next').onclick=()=>{setStep(step+1);$('progress').scrollIntoView({block:'start'});};$('previous').onclick=()=>{setStep(step-1);$('progress').scrollIntoView({block:'start'});};
+renderReal();resetBlind();renderHyp();renderJournal();setStep(0);

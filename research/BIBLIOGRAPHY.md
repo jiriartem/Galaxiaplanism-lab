@@ -432,3 +432,14 @@ Referencias observacionales de la [introducción del analizador](../analysis/). 
 ## Integración orbital y propagación del error
 
 - Javier Arévalo-Royo. [Computación ilustrada: catálogo de algoritmos](https://computacionilustrada.duckdns.org/catalogo.html?tipo=Algoritmo&letra=TODAS&orden=anio). Consulta: 2026-12-27. Referencia divulgativa que motivó la comparación de Euler, Runge–Kutta y Verlet/Leapfrog en [el experimento orbital](../pi/orbital-integration.html). Implementación propia.
+
+
+## Observación inversa: fuentes de calibración (31-12-2026)
+
+- ALMA (ESO/NAOJ/NRAO). [ALMA observes the Sun](https://messenger.eso.org/public/images/eso1703e-comparisonb/), 2017, 239 GHz, referencia gráfica, CC BY 4.0.
+- ALMA (NRAO/ESO/NAOJ). [Asteroid Juno Seen Traveling Through Space](https://www.almaobservatory.org/en/press-releases/asteroid-juno-seen-traveling-through-space-in-new-alma-images-and-animation/), 2015, resolución y rotación, CC BY 4.0.
+- NASA/JPL-Caltech/Space Science Institute. [Perseverance Views Sunspots](https://science.nasa.gov/photojournal/perseverance-views-sunspots/), 2024, PIA26301; observación solar desde Marte.
+- NASA/JPL. [Solar System Portrait – View of the Sun, Earth and Venus](https://science.nasa.gov/resource/solar-system-portrait-view-of-the-sun-earth-and-venus/), observación Voyager 1, 1990; PIA00450, dispersión y filtro.
+- NASA. [Pluto Solar Occultations](https://science.nasa.gov/photojournal/pluto-solar-occultations/), Alice, espectroscopia UV de ocultación; no fotografía del disco solar.
+- Vlemmings, W.; Khouri, T.; Bojnordi Arbab, B.; De Beck, E.; Maercker, M. (2024). [One month convection timescale on the surface of a giant evolved star](https://doi.org/10.1038/s41586-024-07836-9), Nature. [Secuencia ALMA de R Doradus](https://www.eso.org/public/images/eso2412b/), CC BY 4.0; contraste en distintas épocas y bandas, distancia Hipparcos.
+- ALMA Science Portal. [ALMA Basics](https://almascience.eso.org/about-alma/alma-basics), visibilidades, resolución y reconstrucción.

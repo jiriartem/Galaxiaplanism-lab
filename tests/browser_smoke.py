@@ -58,6 +58,29 @@ class BrowserSmoke(unittest.TestCase):
         self.assertTrue(response.ok)
         return page
 
+    def test_inverse_observation_game(self):
+        for mobile in (False, True):
+            with self.subTest(mobile=mobile):
+                page = self.open('research/inverse-observation.html', mobile)
+                expect(page.locator('#obsStatus')).to_contain_text('gafas')
+                original = page.locator('#observed').evaluate('(c)=>c.toDataURL()')
+                page.locator('#distance').evaluate("(el)=>{el.value=3;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                page.wait_for_function("(old)=>document.getElementById('observed').toDataURL()!==old", arg=original)
+                page.locator('#saveReal').click()
+                page.locator('#next').click()
+                page.locator('#capture').click()
+                page.locator('#band').select_option('radio')
+                page.locator('#reserve').click()
+                page.locator('#reveal').click()
+                expect(page.locator('#award')).to_contain_text('El objeto era')
+                page.locator('#next').click()
+                page.locator('#hypDistance').select_option('5')
+                expect(page.locator('#hypStatus')).to_contain_text('Fuera del intervalo')
+                page.locator('#saveHyp').click()
+                page.locator('#next').click()
+                expect(page.locator('#journal')).to_contain_text('Prueba sintética')
+                self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
+
     def test_navigation_categories(self):
         names = ['Inicio', 'Observación', 'Fundamentos', 'Experimentación',
                  'Investigación', 'Archivo y documentación']

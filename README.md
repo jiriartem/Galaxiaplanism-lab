@@ -19,6 +19,7 @@ Aplicación estática (HTML/CSS y módulos ES de JavaScript, sin dependencias de
 - `demo/`, `experiments/`, `analysis/`: guía, simuladores, comparador y búsqueda inversa de imágenes.
 - [Galaxia de incógnito](cryptography/): demostración de criptología reversible inspirada en CustomCryptography v1.2; comparte el generador sintético con el analizador.
 - `pi/`, `euclid/`, `dimensions/`, `time/`, `players/`, `laniakea/`, `cases/`: experimentos conceptuales y divulgativos.
+- [Lo que permanece y lo que se pierde](research/inverse-observation.html): juego de observación inversa, degradación de muestras públicas (Sol, Juno, R Doradus), pruebas sintéticas multibanda a ciegas, alternativas de distancia y exportación de dudas y residuos.
 - `research/`: auditorías de datos, aritmética exacta/adaptativa, [El equilibrio que vemos](research/directional-balance.html), documentación, datos de terceros y sus condiciones de uso.
 - `bias/`: revisión de metodología, sesgos y autocrítica.
 

@@ -27,6 +27,8 @@ SECTIONS = [
  ("inicio", "", "Galaxiaplanismo Lab", "Inicio", "Presentación", SCOPE),
  ("analizador", "analysis/", "Analizador de imágenes", "Observación", "Herramienta experimental",
   "Explora qué mecanismos podrían reproducir una imagen y compara sus semejanzas y diferencias mediante modelos computacionales."),
+ ("observacion-inversa", "research/inverse-observation.html", "Lo que permanece y lo que se pierde", "Observación", "Juego experimental e investigación inversa",
+  "Juego de observación inversa: transforma imágenes del Sol, Juno y R Doradus, compara frecuencias, posiciones y distancias, y contrasta hipótesis sin conocer el objeto sintético."),
  ("guia", "demo/", "Demostración guiada", "Observación", "Demostración conceptual",
   "Recorrido interactivo por diferentes mecanismos de formación de imágenes. Experimenta con algoritmos, parámetros y representaciones."),
  ("orbita", "experiments/orbital-observer.html", "La órbita que parece dar marcha atrás", "Observación", "Visualización exploratoria",

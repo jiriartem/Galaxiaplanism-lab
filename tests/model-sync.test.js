@@ -8,6 +8,7 @@ import {runModel} from '../lib/runtime.js';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const catalog=JSON.parse(read('catalog/models.json'));
 const pages={
+  "research/inverse-observation.html": "research/inverse-observation.js",
   "fermat/index.html": "fermat/main.js",
   "research/directional-balance.html": "research/directional-balance.js",
   "research/number-representations.html": "research/number-representations.js",
