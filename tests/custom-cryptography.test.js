@@ -30,9 +30,16 @@ test('El generador compartido es reproducible y permite cifrar RGB',()=>{
   assert.equal(image.stages.length,6);
   assert.equal(image.rgba.length,64*64*4);
   assert.deepEqual(image.rgba,createSyntheticImage(17263,{modelId:'M025'}).rgba);
-  assert.deepEqual(image.rgba,createSyntheticImage(17263).rgba);
-  const rgb=Uint8Array.from({length:64*64*3},(_,i)=>image.rgba[Math.floor(i/3)*4+i%3]);
-  assert.deepEqual(decrypt(encrypt(rgb,recipe,7)).plain,rgb);
+  // La selección automática depende del catálogo disponible, no de un ID fijo.
+  const automatic=createSyntheticImage(17263);
+  const repeated=createSyntheticImage(17263);
+  assert.equal(automatic.id,repeated.id);
+  assert.deepEqual(automatic.rgba,repeated.rgba);
+  assert.deepEqual(automatic.rgba,createSyntheticImage(17263,{modelId:automatic.id}).rgba);
+  for(const source of [image,automatic]){
+    const rgb=Uint8Array.from({length:source.size*source.size*3},(_,i)=>source.rgba[Math.floor(i/3)*4+i%3]);
+    assert.deepEqual(decrypt(encrypt(rgb,recipe,7)).plain,rgb);
+  }
 });
 
 test('Operación Planeta: ajuste dirigido de la regla original y regreso exacto',()=>{
