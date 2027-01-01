@@ -14,6 +14,7 @@ import unittest
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+MODEL_COUNT = len(json.loads((ROOT / 'catalog' / 'models.json').read_text(encoding='utf-8')))
 PREFIX = 'Galaxiaplanism-lab'
 MOBILE = {'viewport': {'width': 390, 'height': 844},
           'is_mobile': True, 'has_touch': True, 'device_scale_factor': 2}
@@ -380,9 +381,9 @@ class BrowserSmoke(unittest.TestCase):
         for mobile in (False, True):
             with self.subTest(mobile=mobile):
                 page = self.open('experiments/compare.html', mobile)
-                expect(page.locator('#count')).to_contain_text('16 de 16')
+                expect(page.locator('#count')).to_contain_text(f'{MODEL_COUNT} de {MODEL_COUNT}')
                 page.locator('#query').fill('M026')
-                expect(page.locator('#count')).to_contain_text('1 de 16')
+                expect(page.locator('#count')).to_contain_text(f'1 de {MODEL_COUNT}')
                 page.locator('#compare').click()
                 panels = page.locator('.twins .panel')
                 expect(panels).to_have_count(2)
@@ -488,12 +489,12 @@ class BrowserSmoke(unittest.TestCase):
         page.locator('#count').select_option('8')
         page.locator('#run').click()
         expect(page.locator('#status')).to_contain_text('Búsqueda terminada', timeout=45000)
-        expect(page.locator('#results .place')).to_have_count(16)
+        expect(page.locator('#results .place')).to_have_count(MODEL_COUNT)
         with page.expect_download() as downloaded:
             page.get_by_role('button', name='Exportar JSON', exact=True).last.click()
         record = json.loads(downloaded.value.path().read_text())
         self.assertEqual(record['state'], 'done')
-        self.assertEqual(len(record['results']), 16)
+        self.assertEqual(len(record['results']), MODEL_COUNT)
         self.assertEqual(record['failures'], [])
 
     def test_observed_data_and_wizard(self):
