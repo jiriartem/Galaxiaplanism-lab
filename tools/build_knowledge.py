@@ -86,6 +86,7 @@ SECTIONS = [
  ("en-mi-rio", "poesia/en-mi-rio.html", "En mi río", "Archivo y documentación", "Poema", "Poema de José Luis Iriarte Madurga, localizado en LinkedIn."),
  ("musica", "musica/", "Música", "Archivo y documentación", "Música", "Acceso a la música de Stidiek en plataformas digitales y resumen histórico de escuchas en Jamendo y oyentes en Last.fm."),
  ("linkedin-publicaciones", "research/linkedin-index.html", "Artículos y publicaciones en LinkedIn", "Archivo y documentación", "Índice de publicaciones", "Índice consultable de artículos y publicaciones de José Luis Iriarte Madurga en LinkedIn, con fechas, enlaces y resúmenes; las fechas relativas del feed se identifican como aproximadas."),
+ ("linkedin-destacados", "research/linkedin-featured.html", "Destacados de LinkedIn", "Archivo y documentación", "Réplica textual", "Replica en el orden visible los títulos y textos de los veinte elementos destacados del perfil de José Luis Iriarte Madurga, con enlace directo a cada publicación o medio original."),
 ]
 LIVE = {"M001": "experiments/moving-sphere.html", "M007": "experiments/medium-memory.html",
         "M025": "experiments/moving-observer.html", "M026": "experiments/observer-halo.html", "M027": "experiments/orbital-observer.html"}
