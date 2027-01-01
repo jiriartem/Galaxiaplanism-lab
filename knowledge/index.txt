@@ -335,3 +335,8 @@ Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/orbita
 - observational_data_provenance: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md
 - model_catalog: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json
 - citation_file: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/CITATION.cff
+
+### Artículos y publicaciones en LinkedIn (Índice de publicaciones)
+Índice consultable de artículos y publicaciones de José Luis Iriarte Madurga en LinkedIn, con fechas, enlaces y resúmenes; las fechas relativas del feed se identifican como aproximadas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html
+Cita: Iriarte Madurga, J. L. (s. f.). Artículos y publicaciones en LinkedIn. Galaxiaplanismo Lab.

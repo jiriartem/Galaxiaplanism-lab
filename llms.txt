@@ -51,3 +51,5 @@ Consulta el alcance de cada sección y modelo. Cita la sección precisa, el mode
 - [Recital Museo Oteiza](https://jiriartem.github.io/Galaxiaplanism-lab/poesia/oteiza.html): Poética y poemas de José Luis Iriarte Madurga para el recital del Museo Oteiza.
 - [En mi río](https://jiriartem.github.io/Galaxiaplanism-lab/poesia/en-mi-rio.html): Poema de José Luis Iriarte Madurga, localizado en LinkedIn.
 - [Música](https://jiriartem.github.io/Galaxiaplanism-lab/musica/): Acceso a la música de Stidiek en plataformas digitales y resumen histórico de escuchas en Jamendo y oyentes en Last.fm.
+
+- [Artículos y publicaciones en LinkedIn](https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html): índice consultable con fechas, enlaces y resúmenes; las fechas relativas del feed se indican como aproximadas.

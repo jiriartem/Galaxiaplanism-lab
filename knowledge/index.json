@@ -341,6 +341,15 @@
       "kind": "Música",
       "summary": "Acceso a la música de Stidiek en plataformas digitales y resumen histórico de escuchas en Jamendo y oyentes en Last.fm.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Música. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/musica/"
+    },
+    {
+      "id": "linkedin-publicaciones",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html",
+      "title": "Artículos y publicaciones en LinkedIn",
+      "category": "Archivo y documentación",
+      "kind": "Índice de publicaciones",
+      "summary": "Índice consultable de artículos y publicaciones de José Luis Iriarte Madurga en LinkedIn, con fechas, enlaces y resúmenes; las fechas relativas del feed se identifican como aproximadas.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). Artículos y publicaciones en LinkedIn. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html"
     }
   ],
   "models": [

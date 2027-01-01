@@ -113,3 +113,8 @@ El generador utiliza una lista explícita de publicaciones; no añadir borradore
 - [Fermat y los cuadrados de colores](https://jiriartem.github.io/Galaxiaplanism-lab/fermat/): Explora el último teorema de Fermat mediante cuadrados y cubos, superficies y una recta sincronizadas, recorrido inverso, paridad, residuos modulares y normalización numérica. Búsqueda modular acotada y comprobación exacta; no es una nueva demostración del teorema.
 - [Más allá del espacio-tiempo](https://jiriartem.github.io/Galaxiaplanism-lab/dimensions/): Fourier y frecuencia como ejemplo complementario de cambio de representación.
 
+
+
+## Índice de publicaciones
+
+[Artículos y publicaciones en LinkedIn](https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html): títulos, fechas, enlaces y resúmenes. Las fechas relativas que muestra LinkedIn para publicaciones del feed se conservan como aproximadas.
