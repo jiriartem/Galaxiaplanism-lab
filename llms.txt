@@ -53,3 +53,5 @@ Consulta el alcance de cada sección y modelo. Cita la sección precisa, el mode
 - [Música](https://jiriartem.github.io/Galaxiaplanism-lab/musica/): Acceso a la música de Stidiek en plataformas digitales y resumen histórico de escuchas en Jamendo y oyentes en Last.fm.
 
 - [Artículos y publicaciones en LinkedIn](https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html): índice consultable con fechas, enlaces y resúmenes; las fechas relativas del feed se indican como aproximadas.
+
+- [Destacados de LinkedIn](https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html): Replica en el orden visible los títulos y textos de los veinte elementos destacados del perfil de José Luis Iriarte Madurga, con enlace directo a cada publicación o medio original.
