@@ -350,6 +350,15 @@
       "kind": "Índice de publicaciones",
       "summary": "Índice consultable de artículos y publicaciones de José Luis Iriarte Madurga en LinkedIn, con fechas, enlaces y resúmenes; las fechas relativas del feed se identifican como aproximadas.",
       "reference": "Iriarte Madurga, J. L. (s. f.). Artículos y publicaciones en LinkedIn. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html"
+    },
+    {
+      "id": "linkedin-destacados",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html",
+      "title": "Destacados de LinkedIn",
+      "category": "Archivo y documentación",
+      "kind": "Réplica textual",
+      "summary": "Replica en el orden visible los títulos y textos de los veinte elementos destacados del perfil de José Luis Iriarte Madurga, con enlace directo a cada publicación o medio original.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). Destacados de LinkedIn. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html"
     }
   ],
   "models": [
