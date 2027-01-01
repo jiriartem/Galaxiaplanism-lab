@@ -118,3 +118,6 @@ El generador utiliza una lista explícita de publicaciones; no añadir borradore
 ## Índice de publicaciones
 
 [Artículos y publicaciones en LinkedIn](https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html): títulos, fechas, enlaces y resúmenes. Las fechas relativas que muestra LinkedIn para publicaciones del feed se conservan como aproximadas.
+
+
+[Destacados de LinkedIn](https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html): réplica textual de los veinte elementos destacados del perfil, en el orden visible, con enlace a cada original.
