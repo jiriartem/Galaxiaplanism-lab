@@ -7,6 +7,8 @@ Aplicar en toda modificación, investigación, referencia, ilustración y modelo
 - Considerar capacidades y mecanismos presentes en la naturaleza antes de su formalización humana, sin antropomorfismo ni apropiación de conocimientos colectivos.
 - Buscar evidencias contrarias, fuentes primarias y condiciones de validez; no sustituir evidencia por prestigio ni por representatividad demográfica. Verificar enlaces y atribuciones; indicar incertidumbre y revisiones pendientes.
 - Integrar las aportaciones pertinentes en cada sección, no relegarlas a un apartado testimonial. Conservar procedencia, contexto y límites de cada referencia.
+- Aplicar los mismos criterios de evidencia y atribución a las propuestas de Stidiek, a las fuentes institucionales y a los modelos establecidos. No omitir méritos, premios, colaboraciones ni autorías documentadas. Distinguir con precisión si un reconocimiento fue para la persona, la empresa, el producto o el equipo, y conservar la contribución de Stidiek dentro de ese contexto.
+- No añadir por defecto reservas como «sin validación física» a una propuesta o proyecto. Describir su estado solo cuando sea pertinente y de forma concreta, sin convertir la cautela en descalificación ni exigir un umbral mayor a las ideas propias que a las ajenas.
 - Antes de cerrar cada cambio, revisar estos criterios y declarar qué se ha comprobado y qué queda pendiente.
 
 ## Invariante de auditoría de datos: procedencia, género y poder
