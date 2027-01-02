@@ -55,6 +55,8 @@ SECTIONS = [
   "Compara dos simulaciones o parámetros de un mismo modelo, conserva la escala y exporta los ensayos."),
  ("interacciones", "players/", "Interacciones interiores y exteriores", "Experimentación", "Juego matemático e hipótesis",
   "Explora interacciones múltiples, agrupaciones, fronteras y equilibrios mediante un juego inspirado en Nash y ejemplos de dinámica orbital."),
+ ("interfaces-opticas", "research/interfaces-opticas.html", "El cielo visto a través de interfaces", "Investigación", "Hipótesis abierta y ensayo óptico",
+  "Hipótesis experimental sobre capas ópticas entre el sistema solar, los objetos galaxiaplanistas y las estrellas. Analogías, predicciones y pruebas independientes."),
  ("solar", "research/solar-outward.html", "Del sistema solar hacia fuera", "Investigación", "Líneas abiertas",
   "Propone calibrar con observaciones cercanas antes de extrapolar y explorar hipótesis sobre gravedad, ondas, energía oscura y propagación. Separa observación, reducción, interpretación, predicción, incertidumbre y residuos."),
  ("balance", "research/directional-balance.html", "El equilibrio que vemos", "Investigación", "Ingeniería inversa y balance direccional",

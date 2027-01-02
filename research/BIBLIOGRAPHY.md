@@ -479,3 +479,14 @@ Referencias observacionales de la [introducción del analizador](../analysis/). 
 - NASA. [Pluto Solar Occultations](https://science.nasa.gov/photojournal/pluto-solar-occultations/), Alice, espectroscopia UV de ocultación; no fotografía del disco solar.
 - Vlemmings, W.; Khouri, T.; Bojnordi Arbab, B.; De Beck, E.; Maercker, M. (2024). [One month convection timescale on the surface of a giant evolved star](https://doi.org/10.1038/s41586-024-07836-9), Nature. [Secuencia ALMA de R Doradus](https://www.eso.org/public/images/eso2412b/), CC BY 4.0; contraste en distintas épocas y bandas, distancia Hipparcos.
 - ALMA Science Portal. [ALMA Basics](https://almascience.eso.org/about-alma/alma-basics), visibilidades, resolución y reconstrucción.
+
+
+## Interfaces ópticas y geometría celeste (02-01-2027)
+
+- [OpenStax: imágenes por refracción](https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction) y [lentes delgadas](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses). Fundamentos de la aproximación paraxial, refracción y colimación.
+- Roshdi Rashed (1990). [A Pioneer in Anaclastics: Ibn Sahl on Burning Mirrors and Lenses](https://www.jstor.org/pss/233423). Historia de las construcciones ópticas de Ibn Sahl.
+- NOAA. [What is a thermocline?](https://oceanservice.noaa.gov/facts/thermocline.html) y [Hydrologic Optics](https://library.oarcloud.noaa.gov/noaa_documents.lib/OAR/ERL/ERL_Hydrologic-Optics_V1.pdf). Analogías de estratificación y cambios del índice de refracción.
+- NASA/Hubble. [Seeing Light Echoes](https://science.nasa.gov/mission/hubble/science/science-highlights/seeing-light-echoes/). Evolución observada de patrones de iluminación en polvo.
+- Gurnett y Kurth (2019). [Plasma densities near and beyond the heliopause from the Voyager 1 and 2 plasma wave instruments](https://www.nature.com/articles/s41550-019-0918-5). Densidad electrónica medida; contraste de una posible interfaz espacial.
+- Harvard Wolbach Library. [Henrietta Swan Leavitt: Variable Stars](https://library.cfa.harvard.edu/henrietta-swan-leavitt/variable-stars). Procedencia histórica de la relación periodo–luminosidad; contraste independiente de escalas.
+- ESA. [How does Gaia study the Milky Way?](https://www.esa.int/ga/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way). Astrometría y observaciones espectrales.

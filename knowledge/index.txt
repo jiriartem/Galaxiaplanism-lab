@@ -91,6 +91,11 @@ Explora interacciones múltiples, agrupaciones, fronteras y equilibrios mediante
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/players/
 Cita: Iriarte Madurga, J. L. (s. f.). Interacciones interiores y exteriores. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/players/
 
+### El cielo visto a través de interfaces (Hipótesis abierta y ensayo óptico)
+Hipótesis experimental sobre capas ópticas entre el sistema solar, los objetos galaxiaplanistas y las estrellas. Analogías, predicciones y pruebas independientes.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/interfaces-opticas.html
+Cita: Iriarte Madurga, J. L. (s. f.). El cielo visto a través de interfaces. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/interfaces-opticas.html
+
 ### Del sistema solar hacia fuera (Líneas abiertas)
 Propone calibrar con observaciones cercanas antes de extrapolar y explorar hipótesis sobre gravedad, ondas, energía oscura y propagación. Separa observación, reducción, interpretación, predicción, incertidumbre y residuos.
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/solar-outward.html
