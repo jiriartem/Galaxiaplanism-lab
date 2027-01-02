@@ -97,25 +97,50 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("repositorios.html", (ROOT / "lib/navigation.js").read_text(encoding="utf-8"))
         page = Tags(ROOT / "repositorios.html").tags
         links = [a["href"] for t, a in page if t == "a" and a.get("class") == "repo-link"]
-        self.assertEqual(len(links), 12)
-        self.assertEqual(len(set(links)), 12)
+        self.assertEqual(len(links), 16)
+        self.assertEqual(len(set(links)), 16)
         published = {
+            "https://jiriartem.github.io/Galaxiaplanism-lab/",
+            "https://jiriartem.github.io/BigDoubtSkyMap/",
             "https://jiriartem.github.io/html/bresenham.html",
             "https://jiriartem.github.io/FermatEvenOdds/",
-            "https://jiriartem.github.io/MidiToZoomMs/",
+            "https://jiriartem.github.io/Stidiek_Music_Lyrics/",
+            "https://jiriartem.github.io/MidiWebLab/",
         }
         self.assertEqual({x for x in links if x.startswith("https://jiriartem.github.io/")}, published)
-        self.assertTrue(all(x.startswith("https://github.com/jiriartem/") for x in links if x not in published))
+        direct = {
+            "https://github.com/jiriartem/C_sharpGalaxiaPlanism_emulator",
+            "https://github.com/jiriartem/FlatGalaxiesExorbitant",
+            "https://github.com/jiriartem/Gif_Galaxiaplanism",
+            "https://github.com/jiriartem/NavierStokesAI",
+            "https://github.com/jiriartem/CirclesButWithoutPi",
+            "https://github.com/jiriartem/pythonPiAccuracy",
+            "https://github.com/jiriartem/MathematicalMorphology",
+            "https://github.com/jiriartem/Minkowski",
+            "https://github.com/jiriartem/Gravity-Demo",
+            "https://github.com/jiriartem/FacturaE",
+        }
+        self.assertEqual(set(links) - published, direct)
         code = {a["href"] for t, a in page if t == "a" and a.get("class") == "repo-code"}
-        self.assertEqual(code, {"https://github.com/jiriartem/html",
-                                "https://github.com/jiriartem/FermatEvenOdds",
-                                "https://github.com/jiriartem/MidiToZoomMs"})
+        self.assertEqual(code, {
+            "https://github.com/jiriartem/Galaxiaplanism-lab",
+            "https://github.com/jiriartem/BigDoubtSkyMap",
+            "https://github.com/jiriartem/html",
+            "https://github.com/jiriartem/FermatEvenOdds",
+            "https://github.com/jiriartem/Stidiek_Music_Lyrics",
+            "https://github.com/jiriartem/MidiWebLab",
+        })
         additional_pages = {a["href"] for t, a in page if t == "a" and a.get("class") == "repo-web"}
         self.assertEqual(additional_pages, {
+            "https://jiriartem.github.io/BigDoubtSkyMap/optical-layers.html",
             "https://jiriartem.github.io/html/Transformada%20de%20Fourier/Fourier.html",
-            "https://jiriartem.github.io/MidiToZoomMs/casio.html",
-            "https://jiriartem.github.io/MidiToZoomMs/casio-live.html",
-            "https://jiriartem.github.io/MidiToZoomMs/casio-evolve.html",
+            "https://jiriartem.github.io/Stidiek_Music_Lyrics/#equipo",
+            "https://jiriartem.github.io/MidiWebLab/zoom.html",
+            "https://jiriartem.github.io/MidiWebLab/casio.html",
+            "https://jiriartem.github.io/MidiWebLab/casio-live.html",
+            "https://jiriartem.github.io/MidiWebLab/casio-evolve.html",
+            "https://jiriartem.github.io/MidiWebLab/ctk-671.html",
+            "https://jiriartem.github.io/MidiWebLab/midi-sound-module.html",
         })
         self.assertTrue(any(t == "a" and a.get("href") == "index.html" for t, a in page))
         self.assertTrue(any(t == "link" and a.get("href") == BASE + "repositorios.html" for t, a in page))

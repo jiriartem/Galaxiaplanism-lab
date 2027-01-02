@@ -204,19 +204,23 @@ class BrowserSmoke(unittest.TestCase):
         for mobile in (False, True):
             with self.subTest(mobile=mobile):
                 page = self.open('index.html', mobile)
-                link = page.get_by_role('link', name='Otros repositorios', exact=True)
+                link = page.get_by_role('link', name='Repositorios y proyectos', exact=True)
                 expect(link).to_have_count(1)
-                expect(page.locator('footer').get_by_role('link', name='Otros repositorios')).to_be_visible()
-                expect(page.locator('.lab-submenu').get_by_role('link', name='Otros repositorios')).to_have_count(0)
+                expect(page.locator('footer').get_by_role('link', name='Repositorios y proyectos')).to_be_visible()
+                expect(page.locator('.lab-submenu').get_by_role('link', name='Repositorios y proyectos')).to_have_count(0)
                 link.click()
                 expect(page).to_have_url(self.base + 'repositorios.html')
-                expect(page.get_by_role('heading', name='Otros repositorios')).to_be_visible()
-                expect(page.locator('.repo-link')).to_have_count(12)
-                expect(page.locator('.repo-link[href^="https://jiriartem.github.io/"]')).to_have_count(3)
-                expect(page.locator('.repo-web')).to_have_count(4)
-                expect(page.locator('.repo-code')).to_have_count(3)
+                expect(page.get_by_role('heading', name='Repositorios y proyectos')).to_be_visible()
+                expect(page.locator('.repo-link')).to_have_count(16)
+                expect(page.locator('.repo-link[href^="https://jiriartem.github.io/"]')).to_have_count(6)
+                expect(page.locator('.repo-web')).to_have_count(9)
+                expect(page.locator('.repo-code')).to_have_count(6)
                 expect(page.get_by_role('link', name='Casio Live', exact=True)).to_have_attribute(
-                    'href', 'https://jiriartem.github.io/MidiToZoomMs/casio-live.html')
+                    'href', 'https://jiriartem.github.io/MidiWebLab/casio-live.html')
+                expect(page.get_by_role('link', name='Stidiek · Music Lyrics', exact=True)).to_have_attribute(
+                    'href', 'https://jiriartem.github.io/Stidiek_Music_Lyrics/')
+                expect(page.get_by_role('link', name='FacturaE · Archivo histórico', exact=True)).to_have_attribute(
+                    'href', 'https://github.com/jiriartem/FacturaE')
                 self.assertTrue(page.locator('main').evaluate('el => el.scrollWidth <= el.clientWidth + 1'))
                 page.get_by_role('link', name='Volver a Galaxiaplanismo Lab').click()
                 expect(page).to_have_url(self.base + 'index.html')
