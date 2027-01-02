@@ -116,6 +116,11 @@ Explora múltiples lenguajes para describir fenómenos y revisa sesgos de selecc
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/bias/
 Cita: Iriarte Madurga, J. L. (s. f.). Depurar la mirada. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/
 
+### La inversión del error (Ensayo y propuesta metodológica)
+Explora cómo la corrección excesiva de un sesgo puede invertirlo, con precedentes históricos, referencias científicas y una propuesta de auditoría de la observación y los límites entre sistemas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/bias/inversion-del-error.html
+Cita: Iriarte Madurga, J. L. (s. f.). La inversión del error. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/inversion-del-error.html
+
 ### GLPM - REX (Galaxiaplanismo, resumen ejecutivo rex) (Sátira y autocrítica)
 Texto de José Luis Iriarte Madurga sobre sesgos metodológicos, exceso de acrónimos y planteamientos de investigación; publicado originalmente en LinkedIn el 7 de mayo de 2026.
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/bias/glpm-rex.html
@@ -190,6 +195,16 @@ Cita: Iriarte Madurga, J. L. (s. f.). En mi río. Galaxiaplanismo Lab. https://j
 Acceso a la música de Stidiek en plataformas digitales y resumen histórico de escuchas en Jamendo y oyentes en Last.fm.
 Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/musica/
 Cita: Iriarte Madurga, J. L. (s. f.). Música. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/musica/
+
+### Artículos y publicaciones en LinkedIn (Índice de publicaciones)
+Índice consultable de artículos y publicaciones de José Luis Iriarte Madurga en LinkedIn, con fechas, enlaces y resúmenes; las fechas relativas del feed se identifican como aproximadas.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html
+Cita: Iriarte Madurga, J. L. (s. f.). Artículos y publicaciones en LinkedIn. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html
+
+### Destacados de LinkedIn (Réplica textual)
+Replica en el orden visible los títulos y textos de los veinte elementos destacados del perfil de José Luis Iriarte Madurga, con enlace directo a cada publicación o medio original.
+Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html
+Cita: Iriarte Madurga, J. L. (s. f.). Destacados de LinkedIn. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html
 
 ## Modelos
 ### M001 — Esfera móvil · 0.2.0
@@ -335,14 +350,3 @@ Código: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/models/orbita
 - observational_data_provenance: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/research/data/README.md
 - model_catalog: https://jiriartem.github.io/Galaxiaplanism-lab/catalog/models.json
 - citation_file: https://github.com/jiriartem/Galaxiaplanism-lab/blob/main/CITATION.cff
-
-### Artículos y publicaciones en LinkedIn (Índice de publicaciones)
-Índice consultable de artículos y publicaciones de José Luis Iriarte Madurga en LinkedIn, con fechas, enlaces y resúmenes; las fechas relativas del feed se identifican como aproximadas.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-index.html
-Cita: Iriarte Madurga, J. L. (s. f.). Artículos y publicaciones en LinkedIn. Galaxiaplanismo Lab.
-
-
-### Destacados de LinkedIn (Réplica textual)
-Replica en el orden visible los títulos y textos de los veinte elementos destacados del perfil de José Luis Iriarte Madurga, con enlace directo a cada publicación o medio original.
-Fuente: https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html
-Cita: Iriarte Madurga, J. L. (s. f.). Destacados de LinkedIn. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/research/linkedin-featured.html

@@ -80,6 +80,7 @@ En Linux puede ser necesario instalar dependencias del navegador con `python -m 
 
 ## Referencias y atribución
 
+- [La inversión del error](bias/inversion-del-error.html): ensayo y referencias sobre sobrecorrección, dependencia del observador y límites de extrapolación.
 - [Bibliografía científica y técnica](research/BIBLIOGRAPHY.md)
 - [Catálogo estructurado de citas](catalog/bibliography.json)
 

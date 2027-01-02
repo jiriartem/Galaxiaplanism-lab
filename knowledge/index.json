@@ -208,6 +208,15 @@
       "reference": "Iriarte Madurga, J. L. (s. f.). Depurar la mirada. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/"
     },
     {
+      "id": "inversion-error",
+      "url": "https://jiriartem.github.io/Galaxiaplanism-lab/bias/inversion-del-error.html",
+      "title": "La inversión del error",
+      "category": "Documentación",
+      "kind": "Ensayo y propuesta metodológica",
+      "summary": "Explora cómo la corrección excesiva de un sesgo puede invertirlo, con precedentes históricos, referencias científicas y una propuesta de auditoría de la observación y los límites entre sistemas.",
+      "reference": "Iriarte Madurga, J. L. (s. f.). La inversión del error. Galaxiaplanismo Lab. https://jiriartem.github.io/Galaxiaplanism-lab/bias/inversion-del-error.html"
+    },
+    {
       "id": "glpm-rex",
       "url": "https://jiriartem.github.io/Galaxiaplanism-lab/bias/glpm-rex.html",
       "title": "GLPM - REX (Galaxiaplanismo, resumen ejecutivo rex)",

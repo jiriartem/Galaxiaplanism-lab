@@ -504,5 +504,104 @@
     "note": "Punto de partida para explorar Euler y Runge–Kutta y compararlos con Verlet/Leapfrog mediante una implementación propia.",
     "accessed": "2026-12-27",
     "reuseLicense": "CC BY-NC-ND 4.0 (textos y animaciones propios del sitio)"
+  },
+  {
+    "id": "BIB-047",
+    "author": "Brandon Carter (1974)",
+    "title": "Large Number Coincidences and the Anthropic Principle in Cosmology",
+    "url": "https://doi.org/10.1017/S0074180900235638",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Advierte de extender el principio copernicano más allá de la negación de una centralidad física privilegiada. Su principio antrópico se refiere a condiciones de existencia de observadores; defendía la cosmología relativista del Big Bang.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-048",
+    "author": "Duane T. Wegener y Richard E. Petty (1995)",
+    "title": "Flexible Correction Processes in Social Judgment: The Role of Naive Theories in Corrections for Perceived Bias",
+    "url": "https://doi.org/10.1037/0022-3514.68.1.36",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Modelo experimental: la dirección y magnitud de una corrección dependen de la teoría que se tiene del sesgo.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-049",
+    "author": "Richard E. Petty, Duane T. Wegener y Paul H. White (1998)",
+    "title": "Flexible Correction Processes in Social Judgment: Implications for Persuasion",
+    "url": "https://doi.org/10.1521/soco.1998.16.1.93",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "En ciertas condiciones, corregir un efecto percibido que no existía produjo un sesgo inverso.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-050",
+    "author": "Emily Pronin, Daniel Y. Lin y Lee Ross (2002)",
+    "title": "The Bias Blind Spot: Perceptions of Bias in Self Versus Others",
+    "url": "https://doi.org/10.1177/0146167202286008",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Estudios sobre la asimetría al reconocer sesgos propios y ajenos.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-051",
+    "author": "Chris Clarkson, Bruce Bassett y Teresa Hui-Ching Lu (2008)",
+    "title": "A General Test of the Copernican Principle",
+    "url": "https://doi.org/10.1103/PhysRevLett.101.011301",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Prueba observacional propuesta para contrastar la homogeneidad cosmológica, independiente de un modelo específico de energía oscura o teoría gravitatoria.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-052",
+    "author": "Enrique F. Schisterman, Stephen R. Cole y Robert W. Platt (2009)",
+    "title": "Overadjustment Bias and Unnecessary Adjustment in Epidemiologic Studies",
+    "url": "https://doi.org/10.1097/EDE.0b013e3181a819a1",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Distingue ajustes estadísticos que pueden introducir sesgo de ajustes innecesarios que reducen precisión.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-053",
+    "author": "George F. R. Ellis (2006)",
+    "title": "Issues in the Philosophy of Cosmology",
+    "url": "https://arxiv.org/abs/astro-ph/0602280",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Singularidad de la cosmología, horizontes observacionales, supuestos y pruebas.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-054",
+    "author": "George F. R. Ellis y Jean-Philippe Uzan (2016)",
+    "title": "Causal Structures in Cosmology",
+    "url": "https://arxiv.org/abs/1612.01084",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Distingue horizontes visuales, de partículas, de sucesos y de Hubble; examina límites de contraste observacional.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
+  },
+  {
+    "id": "BIB-055",
+    "author": "W. Alvarez, T. Hansen, P. Hut, E. G. Kauffman y E. M. Shoemaker (1989)",
+    "title": "Uniformitarianism and the response of earth scientists to the theory of impact crises",
+    "url": "https://www.ias.edu/sites/default/files/ids/imported/publ/publ_68.pdf",
+    "relation": "antecedente metodológico",
+    "scope": "bias/inversion-del-error.html",
+    "note": "Estudio del papel de la tradición uniformitarista en la recepción de hipótesis de impactos y extinciones; las leyes constantes no exigen tasas de cambio constantes.",
+    "accessed": "2027-01-02",
+    "reuseLicense": null
   }
 ]

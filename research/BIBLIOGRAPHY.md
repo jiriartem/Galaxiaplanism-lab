@@ -298,6 +298,42 @@ Consulta: 2026-12-24. Ámbito: [Fermat](../fermat/). Referencias originales veri
 - Andrew Wiles (1995). [Modular elliptic curves and Fermat’s Last Theorem](https://doi.org/10.2307/2118559). Annals of Mathematics 141(3), 443–551.
 - Richard Taylor y Andrew Wiles (1995). [Ring-theoretic properties of certain Hecke algebras](https://doi.org/10.2307/2118560). Annals of Mathematics 141(3), 553–572.
 
+## BIB-047 — Large Number Coincidences and the Anthropic Principle in Cosmology
+Brandon Carter (1974). [Fuente](https://doi.org/10.1017/S0074180900235638). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Advierte de extender el principio copernicano más allá de la negación de una centralidad física privilegiada. Su principio antrópico se refiere a condiciones de existencia de observadores; defendía la cosmología relativista del Big Bang.
+
+## BIB-048 — Flexible Correction Processes in Social Judgment: The Role of Naive Theories in Corrections for Perceived Bias
+Duane T. Wegener y Richard E. Petty (1995). [Fuente](https://doi.org/10.1037/0022-3514.68.1.36). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Modelo experimental: la dirección y magnitud de una corrección dependen de la teoría que se tiene del sesgo.
+
+## BIB-049 — Flexible Correction Processes in Social Judgment: Implications for Persuasion
+Richard E. Petty, Duane T. Wegener y Paul H. White (1998). [Fuente](https://doi.org/10.1521/soco.1998.16.1.93). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. En ciertas condiciones, corregir un efecto percibido que no existía produjo un sesgo inverso.
+
+## BIB-050 — The Bias Blind Spot: Perceptions of Bias in Self Versus Others
+Emily Pronin, Daniel Y. Lin y Lee Ross (2002). [Fuente](https://doi.org/10.1177/0146167202286008). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Estudios sobre la asimetría al reconocer sesgos propios y ajenos.
+
+## BIB-051 — A General Test of the Copernican Principle
+Chris Clarkson, Bruce Bassett y Teresa Hui-Ching Lu (2008). [Fuente](https://doi.org/10.1103/PhysRevLett.101.011301). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Prueba observacional propuesta para contrastar la homogeneidad cosmológica, independiente de un modelo específico de energía oscura o teoría gravitatoria.
+
+## BIB-052 — Overadjustment Bias and Unnecessary Adjustment in Epidemiologic Studies
+Enrique F. Schisterman, Stephen R. Cole y Robert W. Platt (2009). [Fuente](https://doi.org/10.1097/EDE.0b013e3181a819a1). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Distingue ajustes estadísticos que pueden introducir sesgo de ajustes innecesarios que reducen precisión.
+
+## BIB-053 — Issues in the Philosophy of Cosmology
+George F. R. Ellis (2006). [Fuente](https://arxiv.org/abs/astro-ph/0602280). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Singularidad de la cosmología, horizontes observacionales, supuestos y pruebas.
+
+## BIB-054 — Causal Structures in Cosmology
+George F. R. Ellis y Jean-Philippe Uzan (2016). [Fuente](https://arxiv.org/abs/1612.01084). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Distingue horizontes visuales, de partículas, de sucesos y de Hubble; examina límites de contraste observacional.
+
+## BIB-055 — Uniformitarianism and the response of earth scientists to the theory of impact crises
+W. Alvarez, T. Hansen, P. Hut, E. G. Kauffman y E. M. Shoemaker (1989). [Fuente](https://www.ias.edu/sites/default/files/ids/imported/publ/publ_68.pdf). Consulta: 2027-01-02.
+- Alcance: `bias/inversion-del-error.html`. Estudio del papel de la tradición uniformitarista en la recepción de hipótesis de impactos y extinciones; las leyes constantes no exigen tasas de cambio constantes.
+
 ## Propagación y representación
 
 - [Newton (1704) · Opticks](https://www.gutenberg.org/ebooks/33504). Fuente histórica sobre prismas y colores. Ámbito: experiments/shadow.html. Consulta: 2026-12-16.
